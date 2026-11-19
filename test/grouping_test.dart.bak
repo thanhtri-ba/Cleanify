@@ -1,0 +1,46 @@
+import 'dart:typed_data';
+import 'package:cleanify_new/core/grouping.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+PhotoFeatures photo(
+  String id,
+  List<double> embedding,
+  List<double> visual, {
+  bool screenshot = false,
+  int seconds = 0,
+}) => PhotoFeatures(
+  id: id,
+  embedding: Float32List.fromList(embedding),
+  visual: Float32List.fromList(visual),
+  taken: DateTime(2026).add(Duration(seconds: seconds)),
+  screenshot: screenshot,
+);
+
+void main() {
+  test('groups similar photos captured together', () {
+    final groups = groupPhotos([
+      photo('a', [1, 0], [1, 0]),
+      photo('b', [0.99, 0.01], [0.98, 0.02], seconds: 2),
+      photo('different', [0, 1], [0, 1], seconds: 3),
+    ]);
+    expect(groups, [
+      [0, 1],
+    ]);
+  });
+
+  test('keeps screenshots and camera photos in separate groups', () {
+    final groups = groupPhotos([
+      photo('a', [1, 0], [1, 0]),
+      photo('b', [1, 0], [1, 0], screenshot: true),
+    ]);
+    expect(groups, isEmpty);
+  });
+
+  test('does not group distant camera capture times', () {
+    final groups = groupPhotos([
+      photo('a', [1, 0], [1, 0]),
+      photo('b', [1, 0], [1, 0], seconds: 20),
+    ]);
+    expect(groups, isEmpty);
+  });
+}

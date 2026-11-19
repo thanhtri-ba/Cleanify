@@ -1,0 +1,539 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+/// Đặc trưng của một ảnh.
+///
+/// [embedding] là class token DINOv2 đã L2-normalize (384 chiều).
+/// [visual] là feature print của Apple Vision (chưa normalize).
+/// [contentHash] là SHA-256 của file gốc nếu đã tính; null khi chưa có.
+class PhotoFeatures {
+  const PhotoFeatures({
+    required this.id,
+    required this.embedding,
+    required this.visual,
+    required this.taken,
+    required this.screenshot,
+    this.contentHash,
+  });
+  final String id;
+  final Float32List embedding;
+  final Float32List visual;
+  final DateTime taken;
+  final bool screenshot;
+  final String? contentHash;
+}
+
+/// Ngưỡng gom ảnh.
+///
+/// Ngưỡng cho ảnh camera giữ đúng mức của luật cũ (cosine 0,75 / Vision 0,5 /
+/// 15 giây) vì ở mức đó bộ 153 ảnh bắt được 216/255 cặp cùng nhóm. Thay đổi so
+/// với luật cũ nằm ở cách nối nhóm (complete linkage đúng) và ở ngưỡng riêng
+/// cho ảnh chụp màn hình, không nằm ở việc siết ngưỡng cặp.
+///
+/// Mọi giá trị mặc định ở đây vẫn là ngưỡng thử nghiệm, chưa hiệu chỉnh trên
+/// dữ liệu có nhãn. Dùng tool/eval_grouping.dart để dò lại ngưỡng rồi cập nhật.
+class GroupingConfig {
+  const GroupingConfig({
+    this.cameraMinCosine = 0.75,
+    this.cameraMaxVisual = 0.5,
+    this.cameraWindow = const Duration(seconds: 15),
+    this.screenshotMinCosine = 0.80,
+    this.screenshotMaxVisual = 0.45,
+    this.screenshotWindow,
+    this.cosineOnlyMinCosine = 1.01, // mặc định tắt: tự gom thêm nhóm sai
+    this.strongMinCosine = 0.97,
+    this.strongMaxVisual = 0.20,
+    this.mergeMaxVisual,
+    this.exhaustiveLimit = 2000,
+    this.fallbackWindow = const Duration(minutes: 10),
+    this.autoVisualLimit = true,
+    this.calibrationCosine = 0.94,
+    this.calibrationMinPairs = 5,
+    this.calibrationMargin = 1.3,
+  });
+
+  /// Luật gom của bản trước (cosine 0,75 / Vision 0,5 / 15 giây, nối nhóm khi
+  /// mọi cặp có khoảng cách Vision <= 0,9). Giữ lại để so sánh số đo.
+  const GroupingConfig.legacy()
+    : cameraMinCosine = 0.75,
+      cameraMaxVisual = 0.5,
+      cameraWindow = const Duration(seconds: 15),
+      screenshotMinCosine = 0.75,
+      screenshotMaxVisual = 0.5,
+      screenshotWindow = null,
+      cosineOnlyMinCosine = 2,
+      strongMinCosine = 2,
+      strongMaxVisual = -1,
+      mergeMaxVisual = 0.9,
+      exhaustiveLimit = 2000,
+      fallbackWindow = const Duration(minutes: 10),
+      autoVisualLimit = false,
+      calibrationCosine = 0.94,
+      calibrationMinPairs = 5,
+      calibrationMargin = 1.3;
+
+  /// Ngưỡng cho ảnh camera.
+  final double cameraMinCosine;
+  final double cameraMaxVisual;
+
+  /// Khoảng thời gian tối đa giữa hai ảnh camera; null là không giới hạn.
+  final Duration? cameraWindow;
+
+  /// Ngưỡng cho ảnh chụp màn hình. Ảnh màn hình trùng nhau thường giống nhau
+  /// gần như từng điểm ảnh, nên ngưỡng ở đây chặt hơn ảnh camera.
+  final double screenshotMinCosine;
+  final double screenshotMaxVisual;
+
+  /// Khoảng thời gian tối đa giữa hai ảnh màn hình; null là không giới hạn.
+  final Duration? screenshotWindow;
+
+  /// Từ mức cosine này trở lên thì không cần khoảng cách Vision xác nhận nữa.
+  ///
+  /// Thang khoảng cách của feature print không chuẩn hóa và đổi theo phiên bản
+  /// iOS, nên để nó phủ quyết ở mọi mức cosine là cách chắc chắn bỏ sót ảnh
+  /// trùng. Ảnh thiếu feature print cũng chỉ gom được qua đường này. Đặt > 1 để
+  /// tắt, tức luôn đòi Vision xác nhận.
+  final double cosineOnlyMinCosine;
+
+  /// Cặp gần như trùng thì bỏ qua cửa sổ thời gian. Đặt [strongMinCosine] > 1
+  /// để tắt luật này.
+  final double strongMinCosine;
+  final double strongMaxVisual;
+
+  /// Khi khác null: nối hai nhóm chỉ cần mọi cặp có khoảng cách Vision không
+  /// quá giá trị này (luật cũ). Khi null: mọi cặp giữa hai nhóm phải đạt đúng
+  /// điều kiện ứng viên, tức complete linkage thật.
+  final double? mergeMaxVisual;
+
+  /// Số ảnh tối đa còn chạy so sánh tất-cả-các-cặp. Vượt mức này thì chỉ so
+  /// sánh trong cửa sổ thời gian [fallbackWindow], nên thư viện lớn vẫn quét
+  /// được nhưng bỏ qua cặp trùng cách nhau quá xa về thời gian.
+  final int exhaustiveLimit;
+  final Duration fallbackWindow;
+
+  /// Tự nới ngưỡng Vision theo dữ liệu của máy.
+  ///
+  /// Thang khoảng cách feature print đổi theo phiên bản iOS nên một con số cố
+  /// định là chỗ dễ làm bỏ sót nhất. Cách làm: lấy các cặp có cosine >=
+  /// [calibrationCosine] — mức mà DINOv2 Small chỉ đạt khi hai ảnh gần như là
+  /// một (đo trên ảnh thật: biến thể cùng ảnh >= 0,94, ảnh khác nhau <= 0,21) —
+  /// rồi đặt ngưỡng ở phân vị 90 khoảng cách Vision của chúng, nhân
+  /// [calibrationMargin]. Ngưỡng chỉ được nới ra, không bao giờ siết lại.
+  final bool autoVisualLimit;
+  final double calibrationCosine;
+  final int calibrationMinPairs;
+  final double calibrationMargin;
+
+  GroupingConfig withVisualLimit(double limit) => GroupingConfig(
+    cameraMinCosine: cameraMinCosine,
+    cameraMaxVisual: limit,
+    cameraWindow: cameraWindow,
+    screenshotMinCosine: screenshotMinCosine,
+    screenshotMaxVisual: limit,
+    screenshotWindow: screenshotWindow,
+    cosineOnlyMinCosine: cosineOnlyMinCosine,
+    strongMinCosine: strongMinCosine,
+    strongMaxVisual: strongMaxVisual,
+    mergeMaxVisual: mergeMaxVisual,
+    exhaustiveLimit: exhaustiveLimit,
+    fallbackWindow: fallbackWindow,
+    autoVisualLimit: false,
+    calibrationCosine: calibrationCosine,
+    calibrationMinPairs: calibrationMinPairs,
+    calibrationMargin: calibrationMargin,
+  );
+
+  bool get strongEnabled => strongMinCosine <= 1 && strongMaxVisual >= 0;
+}
+
+/// Số liệu tự kiểm tra của một lần gom.
+class ScanReport {
+  const ScanReport({
+    required this.photos,
+    required this.missingVisual,
+    required this.randomPairs,
+    required this.meanCosine,
+    required this.p95Cosine,
+    required this.nearDuplicatePairs,
+    required this.configuredVisualLimit,
+    this.visualP50,
+    this.visualP90,
+    this.visualLimit,
+  });
+
+  final int photos;
+  final int missingVisual;
+  final int randomPairs;
+
+  /// Cosine của các cặp ảnh lấy ngẫu nhiên. Trên ảnh thật, hai ảnh khác nhau
+  /// cho khoảng 0,03 tới 0,21. Trung bình cao hơn nhiều là dấu hiệu đặc trưng
+  /// bị lỗi, không phải ngưỡng sai.
+  final double meanCosine;
+  final double p95Cosine;
+
+  /// Số cặp có cosine >= calibrationCosine, tức gần như cùng một ảnh.
+  final int nearDuplicatePairs;
+
+  /// Khoảng cách Vision của các cặp đó, cho biết thang đo thật của máy.
+  final double? visualP50;
+  final double? visualP90;
+
+  /// Ngưỡng Vision đã dùng, và ngưỡng ghi trong cấu hình.
+  final double? visualLimit;
+  final double configuredVisualLimit;
+
+  bool get featuresLookBroken => randomPairs >= 50 && meanCosine > 0.6;
+}
+
+/// Gom ảnh kèm số liệu tự kiểm tra.
+({List<List<int>> groups, ScanReport report}) groupPhotosWithReport(
+  List<PhotoFeatures> photos, {
+  GroupingConfig config = const GroupingConfig(),
+}) {
+  final report = _buildReport(photos, config);
+  final limit = report.visualLimit;
+  final applied = (config.autoVisualLimit && limit != null)
+      ? config.withVisualLimit(limit)
+      : config;
+  return (groups: groupPhotos(photos, config: applied), report: report);
+}
+
+ScanReport _buildReport(List<PhotoFeatures> photos, GroupingConfig config) {
+  final n = photos.length;
+  var missing = 0;
+  for (final photo in photos) {
+    if (photo.visual.isEmpty) missing++;
+  }
+  final configured = math.max(config.cameraMaxVisual, config.screenshotMaxVisual);
+  if (n < 2) {
+    return ScanReport(
+      photos: n,
+      missingVisual: missing,
+      randomPairs: 0,
+      meanCosine: 0,
+      p95Cosine: 0,
+      nearDuplicatePairs: 0,
+      configuredVisualLimit: configured,
+    );
+  }
+
+  final random = math.Random(7);
+  final cosines = <double>[];
+  final wanted = math.min(3000, n * (n - 1) ~/ 2);
+  for (var k = 0; k < wanted * 4 && cosines.length < wanted; k++) {
+    final i = random.nextInt(n);
+    final j = random.nextInt(n);
+    if (i == j) continue;
+    cosines.add(_cosine(photos[i].embedding, photos[j].embedding));
+  }
+
+  final visuals = <double>[];
+  var nearPairs = 0;
+  void consider(int i, int j) {
+    final a = photos[i];
+    final b = photos[j];
+    if (_cosine(a.embedding, b.embedding) < config.calibrationCosine) return;
+    nearPairs++;
+    if (a.visual.isEmpty || a.visual.length != b.visual.length) return;
+    visuals.add(visualDistance(a.visual, b.visual));
+  }
+
+  // Giới hạn 800 ảnh cho bước so tất cả các cặp: chỉ cần đủ cặp để biết thang
+  // đo, không cần quét hết thư viện lớn.
+  if (n <= math.min(config.exhaustiveLimit, 800)) {
+    for (var i = 0; i < n; i++) {
+      for (var j = i + 1; j < n; j++) {
+        consider(i, j);
+      }
+    }
+  } else {
+    final order = [for (var i = 0; i < n; i++) i]
+      ..sort((a, b) => photos[a].taken.compareTo(photos[b].taken));
+    for (var p = 0; p < n; p++) {
+      for (var q = p + 1; q < n; q++) {
+        if (photos[order[q]].taken.difference(photos[order[p]].taken).abs() >
+            config.fallbackWindow) {
+          break;
+        }
+        consider(order[p], order[q]);
+      }
+    }
+  }
+
+  visuals.sort();
+  double? percentile(double q) => visuals.isEmpty
+      ? null
+      : visuals[math.min(visuals.length - 1, (q * visuals.length).floor())];
+  final p90 = percentile(0.9);
+  final limit = (visuals.length >= config.calibrationMinPairs && p90 != null)
+      ? math.max(configured, p90 * config.calibrationMargin)
+      : null;
+
+  var sum = 0.0;
+  for (final c in cosines) {
+    sum += c;
+  }
+  final sorted = [...cosines]..sort();
+  return ScanReport(
+    photos: n,
+    missingVisual: missing,
+    randomPairs: cosines.length,
+    meanCosine: cosines.isEmpty ? 0 : sum / cosines.length,
+    p95Cosine: sorted.isEmpty
+        ? 0
+        : sorted[math.min(sorted.length - 1, (0.95 * sorted.length).floor())],
+    nearDuplicatePairs: nearPairs,
+    visualP50: percentile(0.5),
+    visualP90: p90,
+    visualLimit: limit,
+    configuredVisualLimit: configured,
+  );
+}
+
+/// Kết quả gom: mỗi phần tử là danh sách chỉ số ảnh trong cùng một nhóm,
+/// sắp theo thời gian chụp. Nhóm một ảnh bị loại.
+List<List<int>> groupPhotos(
+  List<PhotoFeatures> photos, {
+  GroupingConfig config = const GroupingConfig(),
+}) {
+  final n = photos.length;
+  if (n < 2) return const [];
+
+  final parent = List<int>.generate(n, (i) => i);
+  final members = List.generate(n, (i) => <int>[i]);
+
+  int find(int x) {
+    var r = x;
+    while (parent[r] != r) {
+      parent[r] = parent[parent[r]];
+      r = parent[r];
+    }
+    return r;
+  }
+
+  void unite(int rootA, int rootB) {
+    parent[rootB] = rootA;
+    members[rootA].addAll(members[rootB]);
+    members[rootB] = <int>[];
+  }
+
+  // Bước 1: ảnh trùng từng byte thì gom ngay, không cần ngưỡng nào.
+  final byHash = <String, int>{};
+  for (var i = 0; i < n; i++) {
+    final hash = photos[i].contentHash;
+    if (hash == null || hash.isEmpty) continue;
+    final first = byHash[hash];
+    if (first == null) {
+      byHash[hash] = i;
+      continue;
+    }
+    final rootA = find(first);
+    final rootB = find(i);
+    if (rootA != rootB) unite(rootA, rootB);
+  }
+
+  // Điểm vượt ngưỡng của một cặp: >= 0 là đạt, -1 là không đạt. Có cache vì
+  // bước nối nhóm hỏi lại cùng một cặp nhiều lần.
+  final cache = <int, double>{};
+
+  double gate(int i, int j) {
+    final key = i < j ? i * n + j : j * n + i;
+    final cached = cache[key];
+    if (cached != null) return cached;
+    final result = _evaluate(photos[i], photos[j], config);
+    cache[key] = result;
+    return result;
+  }
+
+  final candidates = <_Candidate>[];
+  void consider(int i, int j) {
+    final margin = gate(i, j);
+    if (margin >= 0) candidates.add(_Candidate(i, j, margin));
+  }
+
+  final camera = <int>[];
+  final screens = <int>[];
+  for (var i = 0; i < n; i++) {
+    (photos[i].screenshot ? screens : camera).add(i);
+  }
+  int byTaken(int x, int y) {
+    final c = photos[x].taken.compareTo(photos[y].taken);
+    return c != 0 ? c : x.compareTo(y);
+  }
+
+  camera.sort(byTaken);
+  screens.sort(byTaken);
+
+  void scan(List<int> group, Duration? window) {
+    final limited = window ??
+        (group.length > config.exhaustiveLimit ? config.fallbackWindow : null);
+    for (var p = 0; p < group.length; p++) {
+      for (var q = p + 1; q < group.length; q++) {
+        if (limited != null &&
+            photos[group[q]].taken.difference(photos[group[p]].taken).abs() >
+                limited) {
+          break; // danh sách đã sắp theo thời gian nên các cặp sau cũng xa hơn
+        }
+        consider(group[p], group[q]);
+      }
+    }
+  }
+
+  scan(camera, config.cameraWindow);
+  scan(screens, config.screenshotWindow);
+
+  // Cặp gần như trùng nhưng cách xa thời gian: chỉ quét khi thư viện đủ nhỏ.
+  if (config.strongEnabled) {
+    if (config.cameraWindow != null && camera.length <= config.exhaustiveLimit) {
+      scan(camera, null);
+    }
+    if (config.screenshotWindow != null &&
+        screens.length <= config.exhaustiveLimit) {
+      scan(screens, null);
+    }
+  }
+
+  candidates.sort((x, y) {
+    final c = y.margin.compareTo(x.margin);
+    if (c != 0) return c;
+    final a = x.a.compareTo(y.a);
+    return a != 0 ? a : x.b.compareTo(y.b);
+  });
+
+  final mergeLimit = config.mergeMaxVisual;
+  for (final candidate in candidates) {
+    final rootA = find(candidate.a);
+    final rootB = find(candidate.b);
+    if (rootA == rootB) continue;
+    final left = members[rootA];
+    final right = members[rootB];
+    var canMerge = true;
+    outer:
+    for (final a in left) {
+      for (final b in right) {
+        final ok = mergeLimit == null
+            ? gate(a, b) >= 0
+            : _distanceWithin(photos[a].visual, photos[b].visual, mergeLimit) <=
+                mergeLimit;
+        if (!ok) {
+          canMerge = false;
+          break outer;
+        }
+      }
+    }
+    if (canMerge) unite(rootA, rootB);
+  }
+
+  final result = <List<int>>[];
+  for (var i = 0; i < n; i++) {
+    if (find(i) != i || members[i].length < 2) continue;
+    result.add(members[i]..sort(byTaken));
+  }
+  result.sort((a, b) {
+    final c = b.length.compareTo(a.length);
+    return c != 0 ? c : a.first.compareTo(b.first);
+  });
+  return result;
+}
+
+class _Candidate {
+  const _Candidate(this.a, this.b, this.margin);
+  final int a;
+  final int b;
+  final double margin;
+}
+
+/// Trả về biên vượt ngưỡng trong [0, 1] nếu cặp đạt điều kiện, -1 nếu không.
+double _evaluate(PhotoFeatures a, PhotoFeatures b, GroupingConfig config) {
+  final hashA = a.contentHash;
+  if (hashA != null && hashA.isNotEmpty && hashA == b.contentHash) return 1;
+  if (a.screenshot != b.screenshot) return -1;
+
+  final minCosine = a.screenshot
+      ? config.screenshotMinCosine
+      : config.cameraMinCosine;
+  final maxVisual = a.screenshot
+      ? config.screenshotMaxVisual
+      : config.cameraMaxVisual;
+  final window = a.screenshot ? config.screenshotWindow : config.cameraWindow;
+
+  final cosine = _cosine(a.embedding, b.embedding);
+  final cosineFloor = config.strongEnabled
+      ? math.min(minCosine, config.strongMinCosine)
+      : minCosine;
+  if (cosine < cosineFloor) return -1; // khỏi tính khoảng cách Vision
+
+  // Ảnh thiếu feature print vẫn được xét, chỉ là phải dựa hẳn vào cosine.
+  final hasVisual =
+      a.visual.isNotEmpty && a.visual.length == b.visual.length;
+  final visualCeiling = config.strongEnabled
+      ? math.max(maxVisual, config.strongMaxVisual)
+      : maxVisual;
+  final visual = hasVisual
+      ? _distanceWithin(a.visual, b.visual, visualCeiling)
+      : double.infinity;
+
+  final visualOk = visual <= maxVisual;
+  final cosineOnly = cosine >= config.cosineOnlyMinCosine;
+  if (!visualOk && !cosineOnly) return -1;
+
+  final strong =
+      config.strongEnabled &&
+      cosine >= config.strongMinCosine &&
+      (!hasVisual || visual <= config.strongMaxVisual);
+  if (!strong) {
+    if (cosine < minCosine) return -1;
+    if (window != null && a.taken.difference(b.taken).abs() > window) return -1;
+  }
+  if (!visualOk) {
+    // Chỉ có cosine để xếp hạng cặp này.
+    if (minCosine >= 1) return 1;
+    final byCosine = (cosine - minCosine) / (1 - minCosine);
+    return math.min(1.0, math.max(0.0, byCosine));
+  }
+  return _margin(cosine, visual, minCosine, maxVisual);
+}
+
+/// Biên vượt ngưỡng đã chuẩn hóa: lấy phía yếu hơn giữa cosine và Vision để
+/// xếp thứ tự các cặp. Không trộn hai đơn vị đo khác thang với nhau.
+double _margin(double cosine, double visual, double minCosine, double maxVisual) {
+  final byCosine = minCosine >= 1 ? 1.0 : (cosine - minCosine) / (1 - minCosine);
+  final byVisual = maxVisual <= 0 ? 1.0 : (maxVisual - visual) / maxVisual;
+  final margin = math.min(byCosine, byVisual);
+  if (!margin.isFinite) return 0;
+  return math.min(1.0, math.max(0.0, margin));
+}
+
+double _cosine(Float32List a, Float32List b) {
+  if (a.length != b.length || a.isEmpty) return -1;
+  var dot = 0.0;
+  var a2 = 0.0;
+  var b2 = 0.0;
+  for (var i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    a2 += a[i] * a[i];
+    b2 += b[i] * b[i];
+  }
+  if (a2 == 0 || b2 == 0) return -1;
+  return dot / math.sqrt(a2 * b2);
+}
+
+/// Khoảng cách Euclid, dừng sớm khi đã chắc chắn vượt [limit].
+double _distanceWithin(Float32List a, Float32List b, double limit) {
+  if (a.length != b.length || a.isEmpty) return double.infinity;
+  final ceiling = limit <= 0 ? 0.0 : limit * limit;
+  var sum = 0.0;
+  for (var i = 0; i < a.length; i++) {
+    final delta = a[i] - b[i];
+    sum += delta * delta;
+    if ((i & 63) == 63 && sum > ceiling) return double.infinity;
+  }
+  return math.sqrt(sum);
+}
+
+/// Khoảng cách Euclid đầy đủ, để dùng trong tool đo và test.
+double visualDistance(Float32List a, Float32List b) =>
+    _distanceWithin(a, b, double.infinity);
+
+/// Cosine giữa hai embedding, để dùng trong tool đo và test.
+double embeddingCosine(Float32List a, Float32List b) => _cosine(a, b);

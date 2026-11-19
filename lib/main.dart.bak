@@ -1,0 +1,301 @@
+import 'dart:io' show Platform;
+import 'dart:isolate';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:photo_manager/photo_manager.dart';
+
+import 'core/dino_engine.dart';
+import 'core/grouping.dart';
+
+void main() => runApp(const PhotoReviewApp());
+
+class PhotoReviewApp extends StatelessWidget {
+  const PhotoReviewApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    title: 'Nhóm ảnh',
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff416b5c)),
+      useMaterial3: true,
+    ),
+    home: const ScanPage(),
+  );
+}
+
+class ScanPage extends StatefulWidget {
+  const ScanPage({super.key});
+
+  @override
+  State<ScanPage> createState() => _ScanPageState();
+}
+
+class _ScanPageState extends State<ScanPage> {
+  static const _vision = MethodChannel('cleanify_new/vision');
+  bool scanning = false;
+  int done = 0;
+  int total = 0;
+  String status = '';
+  List<List<AssetEntity>> groups = [];
+  List<AssetEntity> ungrouped = [];
+  int unreadable = 0;
+
+  Future<void> scan() async {
+    if (scanning) return;
+    setState(() {
+      scanning = true;
+      done = 0;
+      total = 0;
+      status = 'Đang xin quyền truy cập ảnh';
+      groups = [];
+      ungrouped = [];
+      unreadable = 0;
+    });
+    DinoEmbedder? model;
+    try {
+      if (!Platform.isIOS) {
+        throw StateError('Phiên bản thử nghiệm này hỗ trợ iPhone.');
+      }
+      final permission = await PhotoManager.requestPermissionExtend();
+      if (!permission.hasAccess) {
+        throw StateError('Cần cấp quyền đọc ảnh trong phần Cài đặt.');
+      }
+      final albums = await PhotoManager.getAssetPathList(
+        type: RequestType.image,
+        onlyAll: true,
+      );
+      if (albums.isEmpty) {
+        if (mounted) setState(() => status = 'Không tìm thấy ảnh.');
+        return;
+      }
+      final count = await albums.first.assetCountAsync;
+      if (count > 2000) {
+        throw StateError(
+          'Thư viện có $count ảnh. Bản thử nghiệm hiện hỗ trợ tối đa 2.000 ảnh.',
+        );
+      }
+      final assets = await albums.first.getAssetListRange(start: 0, end: count);
+      if (mounted) {
+        setState(() {
+          total = assets.length;
+          status = 'Đang đọc mô hình';
+        });
+      }
+      model = DinoEmbedder(useDinoV2: true);
+      await model.load();
+      final features = <PhotoFeatures>[];
+      final accepted = <AssetEntity>[];
+      const batchSize = 4;
+      for (var start = 0; start < assets.length; start += batchSize) {
+        if (!mounted) return;
+        final batch = assets.skip(start).take(batchSize).toList();
+        final ids = batch.map((a) => a.id).toList();
+        final rawVision =
+            await _vision.invokeMapMethod<String, Uint8List>(
+              'featurePrints',
+              ids,
+            ) ??
+            {};
+        final bytes = await Future.wait(
+          batch.map(
+            (a) => a.thumbnailDataWithSize(const ThumbnailSize(224, 224)),
+          ),
+        );
+        final inputs = await dinoPreprocessBatch(bytes);
+        final valid = <int>[
+          for (var i = 0; i < batch.length; i++)
+            if (inputs[i] != null && rawVision[batch[i].id] != null) i,
+        ];
+        if (valid.isNotEmpty) {
+          final vectors = await model.embed([
+            for (final i in valid) inputs[i]!,
+          ]);
+          for (var k = 0; k < valid.length; k++) {
+            final i = valid[k];
+            final asset = batch[i];
+            final data = rawVision[asset.id]!;
+            if (data.lengthInBytes % 4 != 0) continue;
+            final view = ByteData.sublistView(data);
+            final visual = Float32List(data.lengthInBytes ~/ 4);
+            for (var j = 0; j < visual.length; j++) {
+              visual[j] = view.getFloat32(j * 4, Endian.little);
+            }
+            accepted.add(asset);
+            features.add(
+              PhotoFeatures(
+                id: asset.id,
+                embedding: vectors[k],
+                visual: visual,
+                taken: asset.createDateTime,
+                screenshot: (asset.subtype & 4) != 0,
+              ),
+            );
+          }
+        }
+        if (mounted) {
+          setState(() {
+            done = start + batch.length;
+            status = 'Đang phân tích ảnh';
+          });
+        }
+      }
+      final partitions = await Isolate.run(() => groupPhotos(features));
+      if (mounted) {
+        setState(() {
+          unreadable = assets.length - accepted.length;
+          groups = [
+            for (final group in partitions)
+              [for (final i in group) accepted[i]],
+          ];
+          final groupedIds = groups
+              .expand((group) => group)
+              .map((a) => a.id)
+              .toSet();
+          ungrouped = [
+            for (final asset in assets)
+              if (!groupedIds.contains(asset.id)) asset,
+          ];
+          status = 'Hoàn tất phân tích';
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => status = e.toString().replaceFirst('Bad state: ', ''));
+      }
+    } finally {
+      await model?.close();
+      if (mounted) setState(() => scanning = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Nhóm ảnh gần giống')),
+    body: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Tìm ảnh cùng cảnh',
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 8),
+              const Text('Xem các nhóm ảnh và tự kiểm tra từng tấm.'),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: scanning ? null : scan,
+                icon: const Icon(Icons.photo_library_outlined),
+                label: Text(scanning ? 'Đang quét' : 'Quét thư viện ảnh'),
+              ),
+              if (status.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(total > 0 && scanning ? '$status · $done/$total' : status),
+              ],
+              if (scanning && total > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: LinearProgressIndicator(value: done / total),
+                ),
+              if (!scanning && groups.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text('${groups.length} nhóm · kết quả cần được xem lại'),
+              ],
+              if (!scanning && unreadable > 0)
+                Text('$unreadable ảnh chưa phân tích được.'),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            itemCount: groups.length + (ungrouped.isEmpty ? 0 : 1),
+            itemBuilder: (context, index) => index < groups.length
+                ? _GroupCard(number: index + 1, assets: groups[index])
+                : _GroupCard(number: null, assets: ungrouped),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _GroupCard extends StatelessWidget {
+  const _GroupCard({required this.number, required this.assets});
+  final int? number;
+  final List<AssetEntity> assets;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            number == null
+                ? 'Ảnh chưa xếp nhóm · ${assets.length} ảnh'
+                : 'Nhóm $number · ${assets.length} ảnh',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 120,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: assets.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (context, i) => FutureBuilder<Uint8List?>(
+                future: assets[i].thumbnailDataWithSize(
+                  const ThumbnailSize(240, 240),
+                ),
+                builder: (context, snapshot) => GestureDetector(
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => Dialog(
+                      child: FutureBuilder<Uint8List?>(
+                        future: assets[i].thumbnailDataWithSize(
+                          const ThumbnailSize(1200, 1200),
+                        ),
+                        builder: (context, image) => image.data == null
+                            ? const SizedBox(
+                                height: 240,
+                                child: Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              )
+                            : InteractiveViewer(
+                                child: Image.memory(
+                                  image.data!,
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                      ),
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: snapshot.data == null
+                        ? Container(width: 110, color: Colors.black12)
+                        : Image.memory(
+                            snapshot.data!,
+                            width: 110,
+                            height: 120,
+                            fit: BoxFit.cover,
+                          ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
