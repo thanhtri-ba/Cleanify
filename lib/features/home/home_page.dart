@@ -689,9 +689,18 @@ class _StageRow extends StatelessWidget {
             color: mau,
           ),
         ),
-        const Spacer(),
-        if (trailing != null)
-          Text(trailing!, style: TextStyle(fontSize: 13, color: x.mute)),
+        // Cùng lý do với thẻ nhóm: chữ bên phải phải co được, không thì hàng
+        // tràn. Dòng này giờ còn dài thêm vì có thể kèm "· quyền hạn chế".
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            trailing ?? '',
+            textAlign: TextAlign.right,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 13, color: x.mute),
+          ),
+        ),
       ],
     );
   }
@@ -921,40 +930,62 @@ class _AfterCleanCard extends StatelessWidget {
         color: x.card,
         borderRadius: BorderRadius.circular(20),
       ),
+      // Cả hai bên đều phải co được. Trước đây là Column + Spacer + ba widget
+      // bề ngang tự do: trên màn Android hẹp, "80,8 → 80,9 GB" tràn 41px.
       child: Row(
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Còn trống sau khi dọn',
-                style: TextStyle(fontSize: 12, color: x.mute),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                _dungLuong(sau),
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  color: x.ink,
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Còn trống sau khi dọn',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12, color: x.mute),
                 ),
+                const SizedBox(height: 3),
+                Text(
+                  _dungLuong(sau),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: x.ink,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          // Cụm số bên phải thu nhỏ đều thay vì bị cắt: ba phần "cũ → mới"
+          // phải đọc được cùng nhau mới có nghĩa.
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    _chiSo(data.freeBytes),
+                    style: TextStyle(fontSize: 14, color: x.mute),
+                  ),
+                  const SizedBox(width: 8),
+                  AppIcon(AppIcons.arrowForwardRounded,
+                      size: 18, color: x.ink),
+                  const SizedBox(width: 8),
+                  Text(
+                    _dungLuong(sau),
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: x.ink,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-          const Spacer(),
-          Text(
-            _chiSo(data.freeBytes),
-            style: TextStyle(fontSize: 14, color: x.mute),
-          ),
-          const SizedBox(width: 8),
-          AppIcon(AppIcons.arrowForwardRounded, size: 18, color: x.ink),
-          const SizedBox(width: 8),
-          Text(
-            _dungLuong(sau),
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: x.ink,
             ),
           ),
         ],

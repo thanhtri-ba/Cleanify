@@ -399,14 +399,28 @@ class TheNhom extends StatelessWidget {
             children: [
               Row(
                 children: [
+                  // Tên nhóm giữ nguyên bề rộng tự nhiên; dòng bằng chứng co
+                  // lại và cắt bằng "…" nếu không đủ chỗ.
+                  //
+                  // Trước đây là `Spacer()` + `Text` không giới hạn: trên
+                  // Android, chữ Roboto rộng hơn San Francisco của iOS nên
+                  // "cách nhau 1 ngày" đẩy hàng tràn 40px — ra sọc vàng-đen
+                  // RenderFlex và hai dòng chữ đè lên nhau.
                   Text('Nhóm $thuTu · ${nhom.items.length} ảnh',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: t.ink)),
-                  const Spacer(),
-                  Text(_bangChung(nhom),
-                      style: TextStyle(fontSize: 12, color: t.mute)),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(_bangChung(nhom),
+                        textAlign: TextAlign.right,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 12, color: t.mute)),
+                  ),
                   if (onTap != null) ...[
                     const SizedBox(width: 6),
                     AppIcon(AppIcons.chevronRight, size: 18, color: t.mute),

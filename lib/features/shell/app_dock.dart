@@ -483,8 +483,12 @@ class _DockShellState extends State<DockShell>
         // không thì bốn tab chỉ chiếm 4/5,5 bề ngang và dồn hết sang trái,
         // chừa một mảng trống bên phải trông như dock bị vỡ.
         final lit = active != null && active >= 0 && active < tabs.length;
-        final unit =
-            (box.maxWidth - 14 - 6) / (tabs.length - 1 + (lit ? 2.5 : 1.0));
+        // Trừ thêm 2px DƯ. Công thức cũ chia vừa khít tới từng pixel
+        // (unit x 5,5 + 6 khoảng cách + 14 padding = đúng bề ngang), nên không
+        // còn một pixel nào để sai số làm tròn — chỉ cần lệch 0,5px là
+        // RenderFlex kêu tràn và nháy sọc vàng-đen vài khung hình.
+        final unit = (box.maxWidth - 14 - 6 - 2) /
+            (tabs.length - 1 + (lit ? 2.5 : 1.0));
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 7),
           child: Row(children: [
@@ -508,7 +512,14 @@ class _DockShellState extends State<DockShell>
                     },
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 500),
-                      curve: Curves.easeOutBack,
+                      // KHÔNG dùng easeOutBack cho BỀ NGANG: đường cong này
+                      // vọt quá đích rồi mới lùi về, nên tab đang sáng có lúc
+                      // rộng hơn cả bề ngang đích của nó. Lúc hai tab đổi vai
+                      // trò, phần vọt của tab này chỉ bù đúng phần hụt của tab
+                      // kia khi cả hai bắt đầu cùng một khung hình — hễ một
+                      // lần chạm bị cắt ngang giữa chừng là tổng vượt quá chỗ
+                      // trống và hàng tràn. easeOutCubic không vọt.
+                      curve: kMotionCurve,
                       width: unit * (i == active ? 2.5 : 1),
                       height: 54,
                       decoration: BoxDecoration(

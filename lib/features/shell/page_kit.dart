@@ -217,11 +217,21 @@ class _PageScaffoldState extends State<PageScaffold> {
                     // Chưa cuộn tới thì bỏ hẳn BackdropFilter khỏi cây widget.
                     if (v == 0) return const SizedBox.shrink();
                     return IgnorePointer(
-                      child: Opacity(
-                        opacity: v,
-                        child: ClipRect(
-                          child: BackdropFilter(
-                            filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                      // Opacity KHÔNG được bọc NGOÀI BackdropFilter: Opacity
+                      // dựng một saveLayer, và BackdropFilter nằm trong đó lấy
+                      // mẫu chính lớp trống ấy thay vì màn hình phía sau — trên
+                      // Android ra đúng một khối chữ nhật xám/đen. Rõ nhất lúc
+                      // chuyển trang, vì cả trang khi đó đã nằm trong lớp của
+                      // hiệu ứng chuyển (xem ghi chú ở `motion.dart`).
+                      //
+                      // Thứ tự đúng: ClipRect > BackdropFilter > Opacity. Sigma
+                      // cũng tăng dần theo v nên lúc mới hiện không bị cộm.
+                      child: ClipRect(
+                        child: BackdropFilter(
+                          filter: ui.ImageFilter.blur(
+                              sigmaX: 18 * v, sigmaY: 18 * v),
+                          child: Opacity(
+                            opacity: v,
                             child: Container(
                               height: pad.top + 52,
                               padding: EdgeInsets.fromLTRB(20, pad.top, 20, 0),

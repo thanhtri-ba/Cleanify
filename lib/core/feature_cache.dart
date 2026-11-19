@@ -18,7 +18,14 @@ class FeatureCache {
   FeatureCache._(this._file, this._entries);
 
   static const int _magic = 0x434c4659; // 'CLFY'
-  static const int _version = 1;
+  /// 2 (19/11/2026): cờ `screenshot` giờ do MediaStore suy ra trên Android,
+  /// không còn đoán theo đường dẫn. Đệm của bản cũ mang cờ tính theo luật cũ,
+  /// mà `grouping` tách camera với ảnh màn hình thành hai danh sách không so
+  /// chéo — một cặp lệch cờ thì không bao giờ gom được, dù cosine bằng 1,0.
+  /// Nâng version là `_read` bỏ file cũ, một lần quét chậm rồi cờ thống nhất.
+  /// 4 (19/11/2026): gỡ dấu vân tay bốn chiều xoay, trở lại định dạng cũ.
+  /// Nâng số để bỏ mọi file đệm của các bản thử chiều nay.
+  static const int _version = 4;
 
   /// Null khi không lấy được thư mục hỗ trợ: cache vẫn chạy trong bộ nhớ,
   /// chỉ không lưu ra đĩa.

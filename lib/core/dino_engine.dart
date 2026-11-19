@@ -131,16 +131,26 @@ Uint8List dHashBits(img.Image source) {
   return bits;
 }
 
+/// Số bit 1 của từng giá trị byte. Bước gom so O(n²) cặp và giờ mỗi cặp xét
+/// bốn góc xoay, nên đếm bằng tra bảng thay vì lặp từng bit.
+final List<int> _soBit = [
+  for (var v = 0; v < 256; v++)
+    (v & 1) +
+        ((v >> 1) & 1) +
+        ((v >> 2) & 1) +
+        ((v >> 3) & 1) +
+        ((v >> 4) & 1) +
+        ((v >> 5) & 1) +
+        ((v >> 6) & 1) +
+        ((v >> 7) & 1),
+];
+
 /// Số bit khác nhau giữa hai dấu vân tay; 256 nếu thiếu dữ liệu.
 int hashDistance(List<int> a, List<int> b) {
   if (a.length != b.length || a.isEmpty) return 256;
   var total = 0;
   for (var i = 0; i < a.length; i++) {
-    var x = a[i] ^ b[i];
-    while (x != 0) {
-      total += x & 1;
-      x >>= 1;
-    }
+    total += _soBit[(a[i] ^ b[i]) & 0xFF];
   }
   return total;
 }

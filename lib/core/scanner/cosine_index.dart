@@ -71,6 +71,8 @@ GroupingConfig nguongMoi(GroupingConfig g, double sessionCosine) => GroupingConf
       anyTimeCosine: g.anyTimeCosine,
       anyTimeStrongCosine: g.anyTimeStrongCosine,
       anyTimeWindow: g.anyTimeWindow,
+      burstCosine: g.burstCosine,
+      burstWindow: g.burstWindow,
       screenshotHashDistance: g.screenshotHashDistance,
       screenshotCosine: g.screenshotCosine,
       maxSpan: g.maxSpan,

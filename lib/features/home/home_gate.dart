@@ -135,13 +135,6 @@ class _HomeGateState extends State<HomeGate> with WidgetsBindingObserver {
                 right: 20,
                 bottom: 120,
                 child: _Loi(chu: s.loi!),
-              )
-            else if (s.quyenHanChe && !s.dangChay)
-              Positioned(
-                left: 20,
-                right: 20,
-                bottom: 120,
-                child: _HanChe(onChon: s.chonThemAnh),
               ),
           ],
         );
@@ -167,18 +160,27 @@ class _KhuNhom extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
           child: Row(
             children: [
-              Text(
-                service.dangChay ? 'ĐANG TÌM THẤY' : 'NHÓM TÌM ĐƯỢC',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.4,
-                  color: t.mute,
+              // Hai nhãn đều phải co được: "ĐANG TÌM THẤY" có letterSpacing
+              // nên rộng hơn trên Roboto của Android, cộng "chưa có nhóm nào"
+              // là tràn 5px.
+              Flexible(
+                child: Text(
+                  service.dangChay ? 'ĐANG TÌM THẤY' : 'NHÓM TÌM ĐƯỢC',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.4,
+                    color: t.mute,
+                  ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 8),
               Text(
                 ds.isEmpty ? 'chưa có nhóm nào' : '${ds.length} nhóm',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 13, color: t.mute),
               ),
             ],
@@ -217,41 +219,6 @@ class _KhuNhom extends StatelessWidget {
 
 /// Quyền ảnh hạn chế: nói thẳng là kết quả chỉ phủ tập ảnh đã chọn, kèm đường
 /// mở lại bảng chọn. Không tự xin quyền đầy đủ — người dùng đã cố ý giới hạn.
-class _HanChe extends StatelessWidget {
-  const _HanChe({required this.onChon});
-  final Future<void> Function() onChon;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(18, 14, 10, 8),
-      decoration: BoxDecoration(
-        color: t.card,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: t.line),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Quyền ảnh đang hạn chế: app chỉ đọc được những ảnh bạn đã chọn, '
-            'nên số liệu trên đây không phải của cả thư viện.',
-            style: TextStyle(fontSize: 14, height: 1.45, color: t.ink),
-          ),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(
-              onPressed: () => onChon(),
-              child: const Text('Chọn thêm ảnh'),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _Loi extends StatelessWidget {
   const _Loi({required this.chu});
   final String chu;

@@ -72,6 +72,8 @@ class GroupingConfig {
     this.anyTimeCosine = 0.94,
     this.anyTimeStrongCosine = 0.99,
     this.anyTimeWindow = const Duration(hours: 1),
+    this.burstCosine = 0.85,
+    this.burstWindow = const Duration(minutes: 5),
     this.screenshotHashDistance = 20,
     this.screenshotCosine = 0.88,
     this.maxSpan = const Duration(minutes: 10),
@@ -119,6 +121,22 @@ class GroupingConfig {
   final double anyTimeCosine;
   final double anyTimeStrongCosine;
   final Duration anyTimeWindow;
+
+  /// Bậc thứ ba, cho cặp chụp SÁT NHAU: chỉ cần giống [burstCosine] là nối,
+  /// nhưng phải trong vòng [burstWindow].
+  ///
+  /// Đo trên máy thật (19/11/2026): hai tấm cùng một loạt tự sướng, chụp cách
+  /// nhau 9 giây, cosine 0,8529 — dưới [anyTimeCosine] nên bị tách thành hai
+  /// nhóm, dù mắt người thấy rõ là cùng một loạt. Chuỗi thời gian ở bước 2
+  /// không cứu được vì nó chỉ nối hai ảnh LIỀN KỀ nhau theo thời gian.
+  ///
+  /// Hạ thẳng [anyTimeCosine] xuống 0,85 cũng gom được cặp đó, nhưng mở luôn
+  /// cho mọi cặp cách nhau tới một tiếng — mà chú thích trên đã ghi: hai tài
+  /// liệu KHÁC NHAU vẫn cho cosine 0,921. Bậc này giữ mức lỏng đó trong đúng
+  /// 5 phút, tức trong một loạt chụp, nên không đụng tới các cặp xa nhau.
+  final double burstCosine;
+  final Duration burstWindow;
+
 
   /// Ảnh chụp màn hình không so bằng cosine mà bằng dấu vân tay điểm ảnh: hai
   /// ảnh màn hình khác nội dung vẫn cho cosine 0,99, trong khi dHash lệch tới
@@ -325,10 +343,17 @@ class _Run {
           final j = items[q];
           final score = cosine(i, j);
           if (score < threshold) continue;
-          if (score < config.anyTimeStrongCosine &&
-              photos[j].taken.difference(photos[i].taken).abs() >
-                  config.anyTimeWindow) {
-            continue;
+          // Ba bậc: càng ít giống thì cửa sổ thời gian càng phải hẹp.
+          //   >= anyTimeStrongCosine : bất kể thời gian
+          //   >= anyTimeCosine       : trong anyTimeWindow
+          //   >= burstCosine         : trong burstWindow (cùng loạt chụp)
+          if (score < config.anyTimeStrongCosine) {
+            final cuaSo = score >= config.anyTimeCosine
+                ? config.anyTimeWindow
+                : config.burstWindow;
+            if (photos[j].taken.difference(photos[i].taken).abs() > cuaSo) {
+              continue;
+            }
           }
           if (!visionOk(i, j)) continue;
           join(i, j, limitSpan: false);
@@ -359,8 +384,36 @@ class _Run {
       }
     }
 
-    pairPass(camera, config.anyTimeCosine);
+    // 4. Cặp gần như trùng NẰM HAI BÊN ranh giới camera / ảnh màn hình.
+    //
+    // Hai bước trên chia ảnh làm hai danh sách không bao giờ so chéo, nên chỉ
+    // cần cờ `screenshot` của một ảnh sai là bản gần y hệt của nó nằm ở nhóm
+    // khác vĩnh viễn. Đo trên máy thật: một cặp cosine 0,9979 vẫn bị tách, chỉ
+    // vì một tấm bị nhận là ảnh màn hình. Cờ đó trên Android là suy từ đường
+    // dẫn (`isScreenshotAsset`), không đáng tin tới mức chặn cả một cặp gần
+    // như trùng.
+    //
+    // Chỉ nối từ [GroupingConfig.anyTimeStrongCosine] trở lên — mức mà repo
+    // này vốn coi là "gần như chắc chắn cùng một ảnh", và là mức duy nhất
+    // được nối bất kể thời gian. Vẫn đi qua meanGuard như mọi lần nhập khác,
+    // nên không mở đường cho nối lan.
+    void nhapCheoCo() {
+      if (n > config.exhaustiveLimit) return;
+      for (var i = 0; i < n; i++) {
+        for (var j = i + 1; j < n; j++) {
+          if (photos[i].screenshot == photos[j].screenshot) continue;
+          if (cosine(i, j) < config.anyTimeStrongCosine) continue;
+          if (!visionOk(i, j)) continue;
+          join(i, j, limitSpan: false);
+        }
+      }
+    }
+
+    // Sàn của pairPass giờ là burstCosine; chính trong vòng lặp mới quyết
+    // cửa sổ thời gian nào áp cho từng mức cosine.
+    pairPass(camera, config.burstCosine);
     screenshotPass(screens);
+    nhapCheoCo();
 
     final result = <List<int>>[];
     for (var i = 0; i < n; i++) {
@@ -518,3 +571,4 @@ double visualDistance(Float32List a, Float32List b) =>
 
 /// Cosine giữa hai embedding, dùng cho tool đo và bảng chẩn đoán.
 double embeddingCosine(Float32List a, Float32List b) => _cosine(a, b);
+

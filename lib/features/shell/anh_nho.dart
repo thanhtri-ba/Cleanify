@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:photo_manager/photo_manager.dart';
 
+import '../../theme/app_icon.dart';
+import '../../theme/app_icons.dart';
 import '../../theme/pastel_scheme.dart';
 
 /// Ảnh nhỏ từ thư viện, có bộ nhớ đệm chung.
@@ -30,7 +32,22 @@ class AnhNho extends StatelessWidget {
     final co = _dem[khoa];
     if (co != null) return co;
     if (_dem.length >= _gioiHan) _dem.remove(_dem.keys.first);
-    final f = a.thumbnailDataWithSize(ThumbnailSize(px, px));
+    // KHÔNG giữ lần tải thất bại trong đệm. Trên Android thumbnail trả null khi
+    // ảnh nằm ngoài tập quyền hạn chế, khi file đã mất, hoặc khi MediaStore
+    // chưa ghi xong. Giữ lại cái future null đó thì ô ảnh trống nằm luôn tới
+    // hết phiên, kể cả khi lần sau đã đọc được — đúng hiện tượng "thẻ nhóm có
+    // mấy ô trống".
+    late final Future<Uint8List?> f;
+    f = a.thumbnailDataWithSize(ThumbnailSize(px, px)).then((bytes) {
+      if (bytes == null || bytes.isEmpty) {
+        if (_dem[khoa] == f) _dem.remove(khoa);
+        return null;
+      }
+      return bytes;
+    }).onError<Object>((_, _) {
+      if (_dem[khoa] == f) _dem.remove(khoa);
+      return null;
+    });
     _dem[khoa] = f;
     return f;
   }
@@ -51,8 +68,21 @@ class AnhNho extends StatelessWidget {
         child: FutureBuilder<Uint8List?>(
           future: _tai(asset, px),
           builder: (context, snap) {
-            if (snap.data == null) {
+            if (snap.connectionState != ConnectionState.done) {
               return Container(color: t.chip);
+            }
+            if (snap.data == null) {
+              // Nói rõ là KHÔNG ĐỌC ĐƯỢC, đừng để một ô màu trống trông như
+              // lỗi giao diện. Cuộn qua rồi cuộn lại là thử tải lần nữa.
+              return Container(
+                color: t.chip,
+                alignment: Alignment.center,
+                child: AppIcon(
+                  AppIcons.warningAmberRounded,
+                  size: canh < 64 ? 14 : 18,
+                  color: t.mute,
+                ),
+              );
             }
             return Image.memory(
               snap.data!,
