@@ -47,5 +47,3 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Model ONNX (88 MB, không đưa lên git; tải riêng vào assets/models/)
-assets/models/*.onnx
