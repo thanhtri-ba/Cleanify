@@ -48,6 +48,12 @@ final List<Float32List> _lut = [
 Float32List? dinoPreprocess(Uint8List bytes) {
   final decoded = img.decodeImage(bytes);
   if (decoded == null) return null;
+  return dinoPreprocessImage(decoded);
+}
+
+/// Như [dinoPreprocess] nhưng nhận ảnh đã giải mã sẵn — để chỗ gọi kịp xoay
+/// lại ảnh trước khi tính đặc trưng, và để không phải giải mã hai lần.
+Float32List? dinoPreprocessImage(img.Image decoded) {
   final rgb = decoded.numChannels == 3
       ? decoded
       : decoded.convert(numChannels: 3);
@@ -155,21 +161,76 @@ int hashDistance(List<int> a, List<int> b) {
   return total;
 }
 
+/// Tensor của ba góc xoay 90/180/270 cho MỘT ảnh, theo thứ tự đó.
+///
+/// Dùng để thử lại một tấm bị chụp xoay ngang: embedding của DINOv2 không bất
+/// biến với xoay (cùng một cảnh xoay 90° chỉ cho cosine 0,3-0,6), nên cách duy
+/// nhất để nhận ra là xoay ảnh về rồi tính lại. Đắt gấp ba, vì vậy chỉ gọi cho
+/// những ảnh không vào được nhóm nào.
+Future<List<Float32List?>> dinoPreprocessRotations(Uint8List bytes) =>
+    Isolate.run<List<Float32List?>>(() {
+      try {
+        final decoded = img.decodeImage(bytes);
+        if (decoded == null) return const [null, null, null];
+        return [
+          for (final goc in const [90, 180, 270])
+            dinoPreprocessImage(img.copyRotate(decoded, angle: goc)),
+        ];
+      } catch (_) {
+        return const [null, null, null];
+      }
+    });
+
+/// Khổ thật của ảnh theo MediaStore/PhotoKit, kèm góc xoay cần áp.
+///
+/// [orientation] là `AssetEntity.orientation` (độ). Xem [_xoayLaiNeuLech].
+typedef KhoAnh = ({int w, int h, int orientation});
+
 /// Tiền xử lý cả batch trong isolate riêng, kèm dấu vân tay điểm ảnh.
+///
+/// [kho] nếu có thì phải cùng độ dài với [thumbs]; dùng để sửa lại những
+/// thumbnail bị trả về chưa xoay (xem [_xoayLaiNeuLech]).
 Future<List<({Float32List? input, Uint8List hash})>> dinoPreprocessBatch(
-  List<Uint8List?> thumbs,
-) => Isolate.run(
+  List<Uint8List?> thumbs, {
+  List<KhoAnh?>? kho,
+}) => Isolate.run(
   () => [
-    for (final t in thumbs)
-      if (t == null) (input: null, hash: Uint8List(0)) else _safePreprocess(t),
+    for (var i = 0; i < thumbs.length; i++)
+      if (thumbs[i] == null)
+        (input: null, hash: Uint8List(0))
+      else
+        _safePreprocess(thumbs[i]!, kho == null ? null : kho[i]),
   ],
 );
 
-({Float32List? input, Uint8List hash}) _safePreprocess(Uint8List t) {
+/// Xoay lại ảnh khi thumbnail trả về chưa áp cờ xoay của hệ thống.
+///
+/// Trên Android, `thumbnailDataWithOption` có thể trả về điểm ảnh THEO FILE
+/// GỐC, bỏ qua cột ORIENTATION của MediaStore — trong khi app Ảnh của máy thì
+/// áp cờ đó nên hiện ảnh đứng. Hậu quả: một tấm chụp dọc vào đây thành ngang,
+/// embedding lệch hẳn (cosine với bản đứng chỉ 0,3-0,6) nên không bao giờ gom
+/// chung với chính loạt của nó.
+///
+/// Chỉ xoay khi có BẰNG CHỨNG lệch: khổ của asset là dọc mà ảnh giải mã ra
+/// ngang, hoặc ngược lại. Nhờ vậy máy nào đã xoay sẵn thumbnail thì ở đây
+/// không xoay thêm lần nữa.
+img.Image _xoayLaiNeuLech(img.Image anh, KhoAnh? kho) {
+  if (kho == null) return anh;
+  final goc = kho.orientation % 360;
+  if (goc % 180 == 0 || kho.w <= 0 || kho.h <= 0) return anh;
+  if ((kho.w > kho.h) == (anh.width > anh.height)) return anh;
+  return img.copyRotate(anh, angle: goc);
+}
+
+({Float32List? input, Uint8List hash}) _safePreprocess(
+  Uint8List t,
+  KhoAnh? kho,
+) {
   try {
     final decoded = img.decodeImage(t);
     if (decoded == null) return (input: null, hash: Uint8List(0));
-    return (input: dinoPreprocess(t), hash: dHashBits(decoded));
+    final dung = _xoayLaiNeuLech(decoded, kho);
+    return (input: dinoPreprocessImage(dung), hash: dHashBits(dung));
   } catch (_) {
     return (input: null, hash: Uint8List(0));
   }

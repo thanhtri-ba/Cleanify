@@ -25,7 +25,9 @@ class FeatureCache {
   /// Nâng version là `_read` bỏ file cũ, một lần quét chậm rồi cờ thống nhất.
   /// 4 (19/11/2026): gỡ dấu vân tay bốn chiều xoay, trở lại định dạng cũ.
   /// Nâng số để bỏ mọi file đệm của các bản thử chiều nay.
-  static const int _version = 4;
+  /// 5 (19/11/2026): thumbnail bị xoay sai giờ được xoay lại trước khi tính
+  /// đặc trưng, nên embedding của mấy ảnh đó khác hẳn bản đang nằm trong đệm.
+  static const int _version = 5;
 
   /// Null khi không lấy được thư mục hỗ trợ: cache vẫn chạy trong bộ nhớ,
   /// chỉ không lưu ra đĩa.

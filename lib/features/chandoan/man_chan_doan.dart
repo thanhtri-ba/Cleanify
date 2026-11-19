@@ -320,7 +320,13 @@ class _ScanPageState extends State<ScanPage> {
               ),
             ),
           );
-          final inputs = await dinoPreprocessBatch(bytes);
+          final inputs = await dinoPreprocessBatch(
+            bytes,
+            kho: [
+              for (final a in pending)
+                (w: a.width, h: a.height, orientation: a.orientation),
+            ],
+          );
           final valid = <int>[
             for (var i = 0; i < pending.length; i++)
               if (inputs[i].input != null) i,

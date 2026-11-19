@@ -66,14 +66,13 @@ class GroupingConfig {
   const GroupingConfig({
     this.sessionGap = const Duration(seconds: 15),
     this.screenshotGap = const Duration(seconds: 30),
+    this.screenshotSessionCosine = 0.50,
     this.sessionCosine = 0.73,
     this.meanGuard = 0.55,
     this.memberFloor = 0.65,
     this.anyTimeCosine = 0.94,
     this.anyTimeStrongCosine = 0.99,
     this.anyTimeWindow = const Duration(hours: 1),
-    this.burstCosine = 0.85,
-    this.burstWindow = const Duration(minutes: 5),
     this.screenshotHashDistance = 20,
     this.screenshotCosine = 0.88,
     this.maxSpan = const Duration(minutes: 10),
@@ -97,6 +96,19 @@ class GroupingConfig {
   /// nhóm dựng theo cách này không bị [meanGuard] hay [memberFloor] cắt.
   final Duration screenshotGap;
 
+  /// SÀN nội dung cho luật thời gian của ảnh màn hình ở trên.
+  ///
+  /// Luật đó cố tình không xét cosine, vì hai ảnh màn hình cùng một việc có
+  /// thể khác hẳn nội dung. Nhưng nối lại có tính bắc cầu và nhóm ảnh màn hình
+  /// KHÔNG bị [_prune] cắt, nên không có sàn nào thì một chuỗi chụp liên tiếp
+  /// kéo mọi thứ vào chung — người dùng báo thấy ảnh giống 25% nằm cùng nhóm
+  /// (19/11/2026, chụp màn hình liên tục khi thử app).
+  ///
+  /// 0,50 nằm dưới mọi cặp ảnh màn hình thật sự cùng một việc (cuộn thêm một
+  /// đoạn, chụp lại cùng màn hình) nhưng trên mức của hai ảnh màn hình khác
+  /// hẳn nhau. Đặt 0 là trở về hành vi cũ.
+  final double screenshotSessionCosine;
+
   /// Phanh chống nối lan: chỉ nhập hai nhóm khi cosine trung bình của mọi cặp
   /// giữa hai nhóm đạt mức này.
   final double meanGuard;
@@ -118,24 +130,14 @@ class GroupingConfig {
   /// cho cosine 0,921, nên mức 0,91 cũ gom nhầm. Hai ảnh cùng một màn hình máy
   /// tính chụp cách nhau 7 tiếng cho 0,977, nên mức 0,96 vẫn cần cửa sổ thời
   /// gian đi kèm.
+  ///
+  /// 0,94 là mức cho máy KHÔNG có tín hiệu thứ hai. Trên iOS,
+  /// [ScanService.cauHinh] hạ xuống 0,90 vì ở đó còn [useVisionGate] canh —
+  /// xem chú thích tại đó. Thử 0,90 cho cả hai nền ngày 19/11/2026: iOS ổn,
+  /// Android gom lan thành một nhóm 23 ảnh.
   final double anyTimeCosine;
   final double anyTimeStrongCosine;
   final Duration anyTimeWindow;
-
-  /// Bậc thứ ba, cho cặp chụp SÁT NHAU: chỉ cần giống [burstCosine] là nối,
-  /// nhưng phải trong vòng [burstWindow].
-  ///
-  /// Đo trên máy thật (19/11/2026): hai tấm cùng một loạt tự sướng, chụp cách
-  /// nhau 9 giây, cosine 0,8529 — dưới [anyTimeCosine] nên bị tách thành hai
-  /// nhóm, dù mắt người thấy rõ là cùng một loạt. Chuỗi thời gian ở bước 2
-  /// không cứu được vì nó chỉ nối hai ảnh LIỀN KỀ nhau theo thời gian.
-  ///
-  /// Hạ thẳng [anyTimeCosine] xuống 0,85 cũng gom được cặp đó, nhưng mở luôn
-  /// cho mọi cặp cách nhau tới một tiếng — mà chú thích trên đã ghi: hai tài
-  /// liệu KHÁC NHAU vẫn cho cosine 0,921. Bậc này giữ mức lỏng đó trong đúng
-  /// 5 phút, tức trong một loạt chụp, nên không đụng tới các cặp xa nhau.
-  final double burstCosine;
-  final Duration burstWindow;
 
 
   /// Ảnh chụp màn hình không so bằng cosine mà bằng dấu vân tay điểm ảnh: hai
@@ -321,8 +323,10 @@ class _Run {
       if (photos[i].screenshot != photos[j].screenshot) continue;
       final gap = photos[j].taken.difference(photos[i].taken).abs();
       if (photos[i].screenshot) {
-        // Ảnh màn hình: chỉ cần chụp liền nhau, không xét hình ảnh.
+        // Ảnh màn hình: chủ yếu dựa vào chụp liền nhau, nhưng vẫn phải vượt
+        // một sàn nội dung tối thiểu — xem [GroupingConfig.screenshotSessionCosine].
         if (gap > config.screenshotGap) continue;
+        if (cosine(i, j) < config.screenshotSessionCosine) continue;
         if (join(i, j, limitSpan: true, checkMean: false)) sessionLinks++;
         continue;
       }
@@ -343,17 +347,10 @@ class _Run {
           final j = items[q];
           final score = cosine(i, j);
           if (score < threshold) continue;
-          // Ba bậc: càng ít giống thì cửa sổ thời gian càng phải hẹp.
-          //   >= anyTimeStrongCosine : bất kể thời gian
-          //   >= anyTimeCosine       : trong anyTimeWindow
-          //   >= burstCosine         : trong burstWindow (cùng loạt chụp)
-          if (score < config.anyTimeStrongCosine) {
-            final cuaSo = score >= config.anyTimeCosine
-                ? config.anyTimeWindow
-                : config.burstWindow;
-            if (photos[j].taken.difference(photos[i].taken).abs() > cuaSo) {
-              continue;
-            }
+          if (score < config.anyTimeStrongCosine &&
+              photos[j].taken.difference(photos[i].taken).abs() >
+                  config.anyTimeWindow) {
+            continue;
           }
           if (!visionOk(i, j)) continue;
           join(i, j, limitSpan: false);
@@ -409,9 +406,7 @@ class _Run {
       }
     }
 
-    // Sàn của pairPass giờ là burstCosine; chính trong vòng lặp mới quyết
-    // cửa sổ thời gian nào áp cho từng mức cosine.
-    pairPass(camera, config.burstCosine);
+    pairPass(camera, config.anyTimeCosine);
     screenshotPass(screens);
     nhapCheoCo();
 

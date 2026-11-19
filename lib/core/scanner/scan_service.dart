@@ -25,6 +25,16 @@ class ScanService extends ChangeNotifier {
   /// Bước so tất cả các cặp là O(n²), nên bản thử nghiệm chặn ở đây.
   static const gioiHanAnh = 2000;
 
+  /// Bật lại [_suaAnhChupXoay]: thử xoay 90/180/270 cho ảnh không vào nhóm
+  /// nào, và THAY embedding nếu một góc đạt cosine ≥ anyTimeCosine.
+  ///
+  /// BẬT. Đo trên máy thật 19/11/2026: một tấm chụp xoay ngang có cosine
+  /// 0,5651 với loạt của nó, xoay lại thì lên 0,9838 và vào đúng nhóm.
+  ///
+  /// Đây là thứ duy nhất trong lần quét ghi đè đặc trưng của một ảnh, nên khi
+  /// nghi gom sai thì đổi thành false là loại được một biến.
+  static const bool thuXoayAnhLe = true;
+
   PhaQuet pha = PhaQuet.chuaQuet;
   String? loi;
 
@@ -84,7 +94,21 @@ class ScanService extends ChangeNotifier {
   bool _dangGom = false;
   int _daApDung = 0;
 
-  GroupingConfig get cauHinh => nguongMoi(const GroupingConfig(), nguong);
+  /// Ngưỡng nối cặp ngoài loạt chụp, KHÁC NHAU theo nền.
+  ///
+  /// iOS có hai tín hiệu độc lập: cosine của DINOv2 và feature print của Apple
+  /// Vision ([GroupingConfig.useVisionGate], `visionLimit` 1,10). Android chỉ
+  /// có cosine — `_vision()` trả rỗng nên `visionOk` luôn cho qua.
+  ///
+  /// Đo ngày 19/11/2026: đặt 0,90 cho cả hai thì iOS gom đúng và gom thêm được
+  /// mấy cặp đáng lẽ phải chung nhóm, còn Android gom lan thành một nhóm 23
+  /// ảnh. Cùng một con số, hai kết quả, vì Android thiếu lớp canh thứ hai.
+  static double get _nguongNgoaiLoat => Platform.isIOS ? 0.90 : 0.94;
+
+  GroupingConfig get cauHinh => nguongMoi(
+    GroupingConfig(anyTimeCosine: _nguongNgoaiLoat),
+    nguong,
+  );
 
   bool get dangChay => pha == PhaQuet.dangQuet;
 
@@ -246,6 +270,14 @@ class ScanService extends ChangeNotifier {
           taiSuDung++;
         }
 
+        // Một lô hỏng thì BỎ LÔ ĐÓ, không để chết cả lần quét.
+        //
+        // Rời app giữa lúc quét là chuyện bình thường, và khi đó iOS treo tiến
+        // trình: PhotoKit trả null hoặc ném lỗi, phiên Core ML có thể bị thu
+        // hồi, `Isolate.run` bị cắt ngang. Trước đây mọi lỗi đó rơi thẳng vào
+        // catch ngoài cùng, nên quay lại app là thấy màn báo lỗi và mất sạch
+        // kết quả của mấy trăm ảnh đã xử lý xong.
+        try {
         if (chuaCoTrongDem.isNotEmpty) {
           // Feature print là API của Apple Vision, Android không có. Thiếu nó
           // thì gom bằng cosine + thời gian như thường: `useVisionGate` chỉ
@@ -260,7 +292,13 @@ class ScanService extends ChangeNotifier {
               (a) => a.thumbnailDataWithOption(_tuyChonAnhNho()),
             ),
           );
-          final dauVao = await dinoPreprocessBatch(bytes);
+          final dauVao = await dinoPreprocessBatch(
+            bytes,
+            kho: [
+              for (final a in chuaCoTrongDem)
+                (w: a.width, h: a.height, orientation: a.orientation),
+            ],
+          );
           final hopLe = <int>[
             for (var i = 0; i < chuaCoTrongDem.length; i++)
               if (dauVao[i].input != null) i,
@@ -296,6 +334,10 @@ class ScanService extends ChangeNotifier {
             }
           }
         }
+        } catch (e) {
+          // Giữ nguyên những ảnh đã xong, bỏ qua lô này.
+          debugPrint('[quet] bỏ lô ${dau ~/ coLo}: $e');
+        }
 
         daQuet = dau + lo.length;
         khongDocDuoc = daQuet - _anh.length;
@@ -318,6 +360,7 @@ class ScanService extends ChangeNotifier {
       notifyListeners();
       _daApDung = 0;
       await _gomLai();
+      if (thuXoayAnhLe) await _suaAnhChupXoay(daTai);
       await _docKichThuoc();
 
       khongDocDuoc = assets.length - _anh.length;
@@ -325,8 +368,29 @@ class ScanService extends ChangeNotifier {
       lanQuetGanNhat = DateTime.now();
       pha = PhaQuet.xong;
     } catch (e) {
-      loi = e.toString().replaceFirst('Bad state: ', '');
-      pha = PhaQuet.loi;
+      // Đã có đủ đặc trưng để gom thì CỨU lấy kết quả thay vì báo lỗi trắng:
+      // lỗi ở đoạn cuối (đọc kích thước, sửa ảnh xoay, hoặc app bị treo lúc
+      // rời đi) không làm hỏng những gì đã tính xong.
+      if (_dacTrung.length >= 2) {
+        debugPrint('[quet] lỗi ở đoạn cuối, vẫn trả kết quả đã có: $e');
+        try {
+          _daApDung = 0;
+          await _gomLai();
+        } catch (_) {
+          // Gom cũng hỏng nốt thì mới chịu thua.
+        }
+        if (nhom.isNotEmpty) {
+          loi = null;
+          lanQuetGanNhat = DateTime.now();
+          pha = PhaQuet.xong;
+        } else {
+          loi = e.toString().replaceFirst('Bad state: ', '');
+          pha = PhaQuet.loi;
+        }
+      } else {
+        loi = e.toString().replaceFirst('Bad state: ', '');
+        pha = PhaQuet.loi;
+      }
     } finally {
       await model?.close();
       notifyListeners();
@@ -387,7 +451,9 @@ class ScanService extends ChangeNotifier {
       debugPrint(
         '[gom] ${_anh[i].title ?? id} · '
         '${trongNhom.contains(id) ? "ĐÃ vào nhóm" : "CHƯA vào nhóm"} · '
-        'screenshot ${f.screenshot} · chụp ${f.taken}',
+        'screenshot ${f.screenshot} · chụp ${f.taken} · '
+        'asset ${_anh[i].width}x${_anh[i].height} · '
+        'orientation ${_anh[i].orientation}',
       );
       for (final g in gan.take(3)) {
         final khac = _dacTrung[g.j];
@@ -399,6 +465,98 @@ class ScanService extends ChangeNotifier {
         );
       }
     }
+  }
+
+  /// Ảnh bị CHỤP XOAY so với loạt của nó: thử lại ở 90/180/270 độ.
+  ///
+  /// Embedding của DINOv2 không bất biến với xoay — cùng một cảnh xoay 90° chỉ
+  /// cho cosine 0,3-0,6, dưới mọi ngưỡng gom. Đo trên máy thật: một tấm tự
+  /// sướng chụp xoay ngang cho cosine 0,5651 với chính loạt của nó. Không
+  /// ngưỡng nào chạm tới được, và dHash cũng vô dụng vì đây không phải bản sao
+  /// mà là một kiểu chụp khác.
+  ///
+  /// Nên: quét xong bình thường, rồi CHỈ những ảnh không vào nhóm nào mới chạy
+  /// lại model ở ba góc còn lại. Thường chỉ vài tấm nên gần như không tốn thêm
+  /// thời gian; chặn ở 40 ảnh để thư viện toàn ảnh lẻ không kéo dài vô hạn.
+  ///
+  /// Chỉ nhận góc xoay nào đạt ít nhất [GroupingConfig.anyTimeCosine] với một
+  /// ảnh ĐÃ nằm trong nhóm — tức có bằng chứng rõ là cùng cảnh. Sau đó chỉ
+  /// thay embedding rồi gom lại như thường, KHÔNG mở thêm đường nối nào: mọi
+  /// luật thời gian, meanGuard và _prune vẫn quyết như cũ.
+  Future<void> _suaAnhChupXoay(DinoEmbedder model) async {
+    final trongNhom = <String>{
+      for (final g in nhom)
+        for (final e in g.items) e.asset.id,
+    };
+    if (trongNhom.isEmpty) {
+      debugPrint('[xoay] bỏ qua: chưa có nhóm nào để đối chiếu');
+      return;
+    }
+    final le = <int>[
+      for (var i = 0; i < _anh.length; i++)
+        if (!trongNhom.contains(_anh[i].id)) i,
+    ];
+    debugPrint('[xoay] ${le.length} ảnh chưa vào nhóm nào');
+    if (le.isEmpty) return;
+    if (le.length > 40) {
+      debugPrint('[xoay] bỏ qua: quá 40 ảnh lẻ, sẽ quá chậm');
+      return;
+    }
+
+    var daSua = 0;
+    for (final i in le) {
+      if (_huy) return;
+      final bytes = await _anh[i].thumbnailDataWithOption(_tuyChonAnhNho());
+      if (bytes == null) {
+        debugPrint('[xoay] ${_anh[i].title}: không đọc được ảnh nhỏ');
+        continue;
+      }
+      final quay = await dinoPreprocessRotations(bytes);
+      final hopLe = [
+        for (final t in quay) ?t,
+      ];
+      if (hopLe.isEmpty) continue;
+      final vectors = await model.embed(hopLe);
+      var tot = -1.0;
+      Float32List? thay;
+      for (final v in vectors) {
+        for (var j = 0; j < _dacTrung.length; j++) {
+          if (!trongNhom.contains(_anh[j].id)) continue;
+          final c = embeddingCosine(v, _dacTrung[j].embedding);
+          if (c > tot) {
+            tot = c;
+            thay = v;
+          }
+        }
+      }
+      if (thay == null || tot < cauHinh.anyTimeCosine) {
+        // In cả khi KHÔNG đạt: con số này cho biết xoay về rồi còn thiếu bao
+        // nhiêu, tức có phải chuyện xoay hay không.
+        debugPrint(
+          '[xoay] ${_anh[i].title ?? _dacTrung[i].id}: xoay rồi cos cao nhất '
+          '${tot.toStringAsFixed(4)} < ${cauHinh.anyTimeCosine} — bỏ qua',
+        );
+        continue;
+      }
+      final cu = _dacTrung[i];
+      _dacTrung[i] = PhotoFeatures(
+        id: cu.id,
+        embedding: thay,
+        visual: cu.visual,
+        taken: cu.taken,
+        screenshot: cu.screenshot,
+        perceptualHash: cu.perceptualHash,
+        contentHash: cu.contentHash,
+      );
+      daSua++;
+      debugPrint(
+        '[xoay] ${_anh[i].title ?? cu.id}: xoay lại thì cos lên '
+        '${tot.toStringAsFixed(4)} — thay embedding',
+      );
+    }
+    if (daSua == 0) return;
+    _daApDung = 0;
+    await _gomLai();
   }
 
   /// TẠM — với từng cặp nhóm, in cặp ảnh GIỐNG NHẤT giữa hai nhóm và điều
