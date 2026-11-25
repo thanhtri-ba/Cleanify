@@ -1,0 +1,14 @@
+CLEANIFY — BỘ THIẾT KẾ UI
+
+18 SVG: 9 màn hình, mỗi màn hình có bản sáng và tối.
+Kích thước: 390 × 844. Số liệu là dữ liệu minh họa. Ảnh là hình vector giữ chỗ.
+
+Cách chỉnh trong Figma:
+1. Mở file thiết kế Figma.
+2. Kéo các file SVG vào canvas.
+3. Ungroup để chọn chữ, thẻ, nút hoặc biểu tượng riêng.
+4. Nếu thiếu font Inter, dùng Arial hoặc cài Inter.
+
+SVG giữ các phần tử vector và text, không phải ảnh chụp màn hình.
+Các thành phần chưa phải Figma Auto Layout hoặc component có variants.
+Mở preview.html để xem toàn bộ bộ thiết kế.

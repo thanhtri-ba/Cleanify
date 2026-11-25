@@ -92,8 +92,9 @@ class AppDock {
   }
 
   /// Tên các trang đang trong ngăn xếp (dùng cho test).
-  static List<String?> get routeNames =>
-      [for (final r in (observer as _DockObserver)._stack) r.settings.name];
+  static List<String?> get routeNames => [
+    for (final r in (observer as _DockObserver)._stack) r.settings.name,
+  ];
 
   static void say(String msg, {bool warn = false}) =>
       AppToast.show(msg, warn: warn);
@@ -185,7 +186,9 @@ class DockShell extends StatefulWidget {
 class _DockShellState extends State<DockShell>
     with SingleTickerProviderStateMixin {
   late final AnimationController _menu = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 700));
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
 
   bool get _open =>
       _menu.status == AnimationStatus.forward ||
@@ -238,8 +241,9 @@ class _DockShellState extends State<DockShell>
         // Dock nằm trên Navigator nên không có Material tổ tiên: không bọc thì Text bị
         // gạch chân vàng (kiểu chữ mặc định khi thiếu Material).
         return Material(
-            type: MaterialType.transparency,
-            child: Stack(children: [
+          type: MaterialType.transparency,
+          child: Stack(
+            children: [
               widget.child,
               // Phủ mờ dần phía trên dock để nội dung cuộn xuống không bị cắt cứng.
               Positioned(
@@ -258,7 +262,7 @@ class _DockShellState extends State<DockShell>
                           end: Alignment.bottomCenter,
                           colors: [
                             t.page.withValues(alpha: 0),
-                            t.page.withValues(alpha: 0.92)
+                            t.page.withValues(alpha: 0.92),
                           ],
                         ),
                       ),
@@ -276,10 +280,13 @@ class _DockShellState extends State<DockShell>
                     child: GestureDetector(
                       onTap: _close,
                       child: BackdropFilter(
-                        filter:
-                            ui.ImageFilter.blur(sigmaX: 9 * m, sigmaY: 9 * m),
+                        filter: ui.ImageFilter.blur(
+                          sigmaX: 9 * m,
+                          sigmaY: 9 * m,
+                        ),
                         child: ColoredBox(
-                            color: Color.fromRGBO(10, 10, 14, 0.45 * m)),
+                          color: Color.fromRGBO(10, 10, 14, 0.45 * m),
+                        ),
                       ),
                     ),
                   );
@@ -304,53 +311,55 @@ class _DockShellState extends State<DockShell>
                   ),
                 ),
               ),
-            ]));
+            ],
+          ),
+        );
       },
     );
   }
 
   List<(AppIconData, String, VoidCallback)> _tools() => [
-        (AppIcons.scan, 'Quét', () => AppDock.go(AppDock.onScan)),
-        (
-          AppIcons.videocamOutlined,
-          'Video lớn',
-          () => AppDock.goReplace(AppDock.onVideos)
-        ),
-        (
-          AppIcons.screenshotOutlined,
-          'Màn hình',
-          () => AppDock.goReplace(AppDock.onScreenshots)
-        ),
-        (
-          AppIcons.pieChartOutline,
-          'Bộ nhớ',
-          () => AppDock.goReplace(AppDock.onStorage)
-        ),
-        (
-          AppIcons.copyOutlined,
-          'Kết quả',
-          () => AppDock.goReplace(AppDock.onResults)
-        ),
-        (
-          AppIcons.settingsOutlined,
-          'Cài đặt',
-          () => AppDock.goReplace(AppDock.onSettings)
-        ),
-        (
-          AppIcons.shieldOutlined,
-          'Riêng tư',
-          () => AppDock.say('Ảnh được quét ngay trên máy, không gửi đi đâu.')
-        ),
-        (
-          switch (Appearance.mode.value) {
-            ThemeMode.system => AppIcons.autoMode,
-            ThemeMode.light => AppIcons.sun,
-            ThemeMode.dark => AppIcons.moon,
-          },
-          Appearance.label(Appearance.mode.value),
-          () => Appearance.set(Appearance.next(Appearance.mode.value)),
-        ),
-      ];
+    (AppIcons.scan, 'Quét', () => AppDock.go(AppDock.onScan)),
+    (
+      AppIcons.videocamOutlined,
+      'Video lớn',
+      () => AppDock.goReplace(AppDock.onVideos),
+    ),
+    (
+      AppIcons.screenshotOutlined,
+      'Màn hình',
+      () => AppDock.goReplace(AppDock.onScreenshots),
+    ),
+    (
+      AppIcons.pieChartOutline,
+      'Bộ nhớ',
+      () => AppDock.goReplace(AppDock.onStorage),
+    ),
+    (
+      AppIcons.copyOutlined,
+      'Kết quả',
+      () => AppDock.goReplace(AppDock.onResults),
+    ),
+    (
+      AppIcons.settingsOutlined,
+      'Cài đặt',
+      () => AppDock.goReplace(AppDock.onSettings),
+    ),
+    (
+      AppIcons.shieldOutlined,
+      'Riêng tư',
+      () => AppDock.say('Ảnh được quét ngay trên máy, không gửi đi đâu.'),
+    ),
+    (
+      switch (Appearance.mode.value) {
+        ThemeMode.system => AppIcons.autoMode,
+        ThemeMode.light => AppIcons.sun,
+        ThemeMode.dark => AppIcons.moon,
+      },
+      Appearance.label(Appearance.mode.value),
+      () => Appearance.set(Appearance.next(Appearance.mode.value)),
+    ),
+  ];
 
   Widget _dock(PastelScheme t) {
     final calm = reduceMotion(context);
@@ -360,16 +369,18 @@ class _DockShellState extends State<DockShell>
 
     final pillDeco = BoxDecoration(
       gradient: LinearGradient(
-          colors: [t.dockTop, t.dockBottom],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter),
+        colors: [t.dockTop, t.dockBottom],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      ),
       border: Border.all(color: t.dockRing),
       boxShadow: [
         BoxShadow(
-            color: t.dockShadow,
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-            spreadRadius: -8),
+          color: t.dockShadow,
+          blurRadius: 24,
+          offset: const Offset(0, 10),
+          spreadRadius: -8,
+        ),
       ],
     );
 
@@ -382,59 +393,64 @@ class _DockShellState extends State<DockShell>
         final lin = _menu.value;
         final h = DockShell.dockHeight + (panelH - DockShell.dockHeight) * m;
         final radius = 34 + 6 * lin;
-        return Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Expanded(
-            child: Container(
-              height: h,
-              decoration: pillDeco.copyWith(
-                  borderRadius: BorderRadius.circular(radius)),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(radius),
-                child: Stack(children: [
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 0,
-                    child: IgnorePointer(
-                      ignoring: lin < 0.6,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(10, 18, 10, 0),
-                        child: GridView.count(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          crossAxisCount: 4,
-                          mainAxisExtent: 92,
-                          padding: EdgeInsets.zero,
-                          children: [
-                            for (var i = 0; i < tools.length; i++)
-                              _toolTile(t, tools[i], i, lin),
-                          ],
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Container(
+                height: h,
+                decoration: pillDeco.copyWith(
+                  borderRadius: BorderRadius.circular(radius),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(radius),
+                  child: Stack(
+                    children: [
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        child: IgnorePointer(
+                          ignoring: lin < 0.6,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(10, 18, 10, 0),
+                            child: GridView.count(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              crossAxisCount: 4,
+                              mainAxisExtent: 92,
+                              padding: EdgeInsets.zero,
+                              children: [
+                                for (var i = 0; i < tools.length; i++)
+                                  _toolTile(t, tools[i], i, lin),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    height: DockShell.dockHeight,
-                    child: IgnorePointer(
-                      ignoring: lin > 0.05,
-                      child: Opacity(
-                        opacity: (1 - lin * 3).clamp(0.0, 1.0),
-                        child: Transform.translate(
-                          offset: Offset(0, 26 * lin),
-                          child: _tabBar(t),
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: DockShell.dockHeight,
+                        child: IgnorePointer(
+                          ignoring: lin > 0.05,
+                          child: Opacity(
+                            opacity: (1 - lin * 3).clamp(0.0, 1.0),
+                            child: Transform.translate(
+                              offset: Offset(0, 26 * lin),
+                              child: _tabBar(t),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                ]),
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 12),
-          Semantics(
+            const SizedBox(width: 12),
+            Semantics(
               button: true,
               label: _open ? 'Đóng bảng công cụ' : 'Mở bảng công cụ',
               excludeSemantics: true,
@@ -447,23 +463,31 @@ class _DockShellState extends State<DockShell>
                   decoration: pillDeco.copyWith(
                     shape: BoxShape.circle,
                     border: Border.all(
-                        color: Color.lerp(
-                            t.dockRing,
-                            t.dark
-                                ? const Color(0xFF8E8E8E)
-                                : const Color(0xFF111111),
-                            lin)!),
+                      color: Color.lerp(
+                        t.dockRing,
+                        t.dark
+                            ? const Color(0xFF8E8E8E)
+                            : const Color(0xFF111111),
+                        lin,
+                      )!,
+                    ),
                   ),
                   child: Transform.rotate(
                     angle: (calm ? lin.roundToDouble() : m) * math.pi * 0.75,
                     child: Center(
-                      child: AppIcon(AppIcons.plus,
-                          size: 28, color: t.dockIconOn, accent: t.dockIconOn),
+                      child: AppIcon(
+                        AppIcons.plus,
+                        size: 28,
+                        color: t.dockIconOn,
+                        accent: t.dockIconOn,
+                      ),
                     ),
                   ),
                 ),
-              )),
-        ]);
+              ),
+            ),
+          ],
+        );
       },
     );
   }
@@ -477,30 +501,19 @@ class _DockShellState extends State<DockShell>
     ];
     return ValueListenableBuilder<int?>(
       valueListenable: AppDock.tab,
-      builder: (context, active, _) => LayoutBuilder(builder: (context, box) {
-        // Tab đang sáng rộng gấp 2,5 lần để chứa thêm nhãn chữ. Nhưng khi
-        // KHÔNG tab nào sáng (trang không thuộc tab nào) thì mẫu số phải đổi,
-        // không thì bốn tab chỉ chiếm 4/5,5 bề ngang và dồn hết sang trái,
-        // chừa một mảng trống bên phải trông như dock bị vỡ.
-        final lit = active != null && active >= 0 && active < tabs.length;
-        // Trừ thêm 2px DƯ. Công thức cũ chia vừa khít tới từng pixel
-        // (unit x 5,5 + 6 khoảng cách + 14 padding = đúng bề ngang), nên không
-        // còn một pixel nào để sai số làm tròn — chỉ cần lệch 0,5px là
-        // RenderFlex kêu tràn và nháy sọc vàng-đen vài khung hình.
-        final unit = (box.maxWidth - 14 - 6 - 2) /
-            (tabs.length - 1 + (lit ? 2.5 : 1.0));
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 7),
-          child: Row(children: [
-            for (var i = 0; i < tabs.length; i++) ...[
-              if (i > 0) const SizedBox(width: 2),
-              Semantics(
+      builder: (context, active, _) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: Row(
+          children: [
+            for (var i = 0; i < tabs.length; i++)
+              Expanded(
+                child: Semantics(
                   button: true,
                   selected: i == active,
                   label: tabs[i].$2,
                   excludeSemantics: true,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
                     onTap: () {
                       HapticFeedback.selectionClick();
                       if (i == 0) {
@@ -511,77 +524,76 @@ class _DockShellState extends State<DockShell>
                       }
                     },
                     child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 500),
-                      // KHÔNG dùng easeOutBack cho BỀ NGANG: đường cong này
-                      // vọt quá đích rồi mới lùi về, nên tab đang sáng có lúc
-                      // rộng hơn cả bề ngang đích của nó. Lúc hai tab đổi vai
-                      // trò, phần vọt của tab này chỉ bù đúng phần hụt của tab
-                      // kia khi cả hai bắt đầu cùng một khung hình — hễ một
-                      // lần chạm bị cắt ngang giữa chừng là tổng vượt quá chỗ
-                      // trống và hàng tràn. easeOutCubic không vọt.
-                      curve: kMotionCurve,
-                      width: unit * (i == active ? 2.5 : 1),
-                      height: 54,
+                      duration: const Duration(milliseconds: 220),
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 2,
+                        vertical: 6,
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 7),
                       decoration: BoxDecoration(
                         color: i == active ? t.tileActive : Colors.transparent,
-                        borderRadius: BorderRadius.circular(27),
-                        boxShadow: i == active && t.dark
-                            ? const [
-                                BoxShadow(
-                                    color: Color(0x33FFFFFF),
-                                    blurRadius: 12,
-                                    spreadRadius: -4)
-                              ]
-                            : null,
+                        borderRadius: BorderRadius.circular(18),
                       ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          child: Row(mainAxisSize: MainAxisSize.min, children: [
-                            AppIcon(tabs[i].$1,
-                                size: 23,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AppIcon(
+                            tabs[i].$1,
+                            size: 21,
+                            color: i == active ? t.dockIconOn : t.dockIcon,
+                            accent: i == active ? t.dockIconOn : t.dockIcon,
+                          ),
+                          const SizedBox(height: 4),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              tabs[i].$2,
+                              style: TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w600,
                                 color: i == active ? t.dockIconOn : t.dockIcon,
-                                accent:
-                                    i == active ? t.dockIconOn : t.dockIcon),
-                            if (i == active) ...[
-                              const SizedBox(width: 7),
-                              Text(tabs[i].$2,
-                                  style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                      color: t.dockIconOn)),
-                            ],
-                          ]),
-                        ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  )),
-            ],
-          ]),
-        );
-      }),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 
-  Widget _toolTile(PastelScheme t, (AppIconData, String, VoidCallback) tool,
-      int i, double lin) {
+  Widget _toolTile(
+    PastelScheme t,
+    (AppIconData, String, VoidCallback) tool,
+    int i,
+    double lin,
+  ) {
     final start = (0.16 + i * 0.045).clamp(0.0, 0.8);
-    final p = Interval(start, (start + 0.4).clamp(0.0, 1.0),
-            curve: Curves.easeOutBack)
-        .transform(lin);
-    final lab =
-        Interval((start + 0.15).clamp(0.0, 1.0), (start + 0.4).clamp(0.0, 1.0))
-            .transform(lin);
+    final p = Interval(
+      start,
+      (start + 0.4).clamp(0.0, 1.0),
+      curve: Curves.easeOutBack,
+    ).transform(lin);
+    final lab = Interval(
+      (start + 0.15).clamp(0.0, 1.0),
+      (start + 0.4).clamp(0.0, 1.0),
+    ).transform(lin);
     final isTheme = i == tools8 - 1;
     return Opacity(
       opacity: p.clamp(0.0, 1.0),
       child: Transform.scale(
         scale: 0.4 + 0.6 * p,
         child: Semantics(
-            button: true,
-            label: tool.$2,
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
+          button: true,
+          label: tool.$2,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
               Container(
                 width: 56,
                 height: 56,
@@ -589,9 +601,10 @@ class _DockShellState extends State<DockShell>
                   color: t.menuTile,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                      color: t.dark
-                          ? const Color(0x14FFFFFF)
-                          : const Color(0x0F000000)),
+                    color: t.dark
+                        ? const Color(0x14FFFFFF)
+                        : const Color(0x0F000000),
+                  ),
                 ),
                 child: Material(
                   type: MaterialType.transparency,
@@ -607,11 +620,17 @@ class _DockShellState extends State<DockShell>
                       HapticFeedback.lightImpact();
                       if (!isTheme) _menu.reverse();
                       Future<void>.delayed(
-                          Duration(milliseconds: isTheme ? 0 : 260), tool.$3);
+                        Duration(milliseconds: isTheme ? 0 : 260),
+                        tool.$3,
+                      );
                     },
                     child: Center(
-                      child: AppIcon(tool.$1,
-                          size: 25, color: t.menuIcon, accent: t.menuIcon),
+                      child: AppIcon(
+                        tool.$1,
+                        size: 25,
+                        color: t.menuIcon,
+                        accent: t.menuIcon,
+                      ),
                     ),
                   ),
                 ),
@@ -620,13 +639,17 @@ class _DockShellState extends State<DockShell>
               ExcludeSemantics(
                 child: Opacity(
                   opacity: lab.clamp(0.0, 1.0),
-                  child: Text(tool.$2,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 10.5, color: t.menuIcon)),
+                  child: Text(
+                    tool.$2,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 10.5, color: t.menuIcon),
+                  ),
                 ),
               ),
-            ])),
+            ],
+          ),
+        ),
       ),
     );
   }

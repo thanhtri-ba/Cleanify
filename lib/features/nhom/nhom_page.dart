@@ -28,13 +28,18 @@ class _NhomPageState extends State<NhomPage> {
     final tatCa = widget.service.nhom;
     return switch (_loc) {
       LocNhom.tatCa => tatCa,
-      LocNhom.trungTuyetDoi => [for (final g in tatCa) if (g.allExact) g],
-      LocNhom.ganGiong => [for (final g in tatCa) if (!g.allExact) g],
+      LocNhom.trungTuyetDoi => [
+        for (final g in tatCa)
+          if (g.allExact) g,
+      ],
+      LocNhom.ganGiong => [
+        for (final g in tatCa)
+          if (!g.allExact) g,
+      ],
     };
   }
 
-  int get _anhXoaDuoc =>
-      _nhom.fold(0, (n, g) => n + g.items.length - 1);
+  int get _anhXoaDuoc => _nhom.fold(0, (n, g) => n + g.items.length - 1);
 
   Future<void> _xoa() async {
     final ds = <AssetEntity>[];
@@ -65,7 +70,9 @@ class _NhomPageState extends State<NhomPage> {
     final n = await widget.service.xoa(ds);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(n == 0 ? 'Không xóa được ảnh nào.' : 'Đã xóa $n ảnh.')),
+      SnackBar(
+        content: Text(n == 0 ? 'Không xóa được ảnh nào.' : 'Đã xóa $n ảnh.'),
+      ),
     );
   }
 
@@ -91,7 +98,8 @@ class _NhomPageState extends State<NhomPage> {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   settings: const RouteSettings(name: 'nodock'),
-                  builder: (_) => ChiTietPage(service: s, nhom: ds[i], thuTu: i + 1),
+                  builder: (_) =>
+                      ChiTietPage(service: s, nhom: ds[i], thuTu: i + 1),
                 ),
               ),
             ),
@@ -107,7 +115,10 @@ class _NhomPageState extends State<NhomPage> {
                   child: Text(
                     'Xóa $_anhXoaDuoc ảnh'
                     '${s.byteXoaDuoc > 0 ? ' · ${dungLuong(s.byteXoaDuoc)}' : ''}',
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
           children: [
@@ -120,10 +131,7 @@ class _NhomPageState extends State<NhomPage> {
               soTrung: s.nhomTrungTuyetDoi.length,
             ),
             const SizedBox(height: 12),
-            _ChonMuc(
-              gia: s.nguong,
-              doi: s.datNguong,
-            ),
+            _ChonMuc(gia: s.nguong, doi: s.datNguong),
             if (ds.isEmpty) ...[
               const SizedBox(height: 28),
               _TrongRong(loc: _loc, daQuet: s.pha == PhaQuet.xong),
@@ -154,16 +162,21 @@ class _TomTat extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = PastelScheme.of(context);
     Widget o(String so, String nhan) => Expanded(
-          child: Column(
-            children: [
-              Text(so,
-                  style: TextStyle(
-                      fontSize: 19, fontWeight: FontWeight.w700, color: t.ink)),
-              const SizedBox(height: 3),
-              Text(nhan, style: TextStyle(fontSize: 12, color: t.mute)),
-            ],
+      child: Column(
+        children: [
+          Text(
+            so,
+            style: TextStyle(
+              fontSize: 19,
+              fontWeight: FontWeight.w700,
+              color: t.ink,
+            ),
           ),
-        );
+          const SizedBox(height: 3),
+          Text(nhan, style: TextStyle(fontSize: 12, color: t.mute)),
+        ],
+      ),
+    );
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
       decoration: BoxDecoration(
@@ -185,32 +198,32 @@ class _TomTat extends StatelessWidget {
 }
 
 class _HangLoc extends StatelessWidget {
-  const _HangLoc({required this.dang, required this.doi, required this.soTrung});
+  const _HangLoc({
+    required this.dang,
+    required this.doi,
+    required this.soTrung,
+  });
   final LocNhom dang;
   final ValueChanged<LocNhom> doi;
   final int soTrung;
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            for (final x in const [
-              (LocNhom.tatCa, 'Tất cả'),
-              (LocNhom.trungTuyetDoi, 'Trùng tuyệt đối'),
-              (LocNhom.ganGiong, 'Gần giống'),
-            ])
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: PillChip(
-                  x.$2,
-                  on: dang == x.$1,
-                  onTap: () => doi(x.$1),
-                ),
-              ),
-          ],
-        ),
-      );
+    scrollDirection: Axis.horizontal,
+    child: Row(
+      children: [
+        for (final x in const [
+          (LocNhom.tatCa, 'Tất cả'),
+          (LocNhom.trungTuyetDoi, 'Trùng tuyệt đối'),
+          (LocNhom.ganGiong, 'Gần giống'),
+        ])
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: PillChip(x.$2, on: dang == x.$1, onTap: () => doi(x.$1)),
+          ),
+      ],
+    ),
+  );
 }
 
 class _ChonMuc extends StatelessWidget {
@@ -233,9 +246,14 @@ class _ChonMuc extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text('Độ giống tối thiểu',
-                style: TextStyle(
-                    fontSize: 14, fontWeight: FontWeight.w600, color: t.ink)),
+            child: Text(
+              'Độ giống tối thiểu',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: t.ink,
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           Row(
@@ -255,8 +273,10 @@ class _ChonMuc extends StatelessWidget {
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(moTaNguong(gia),
-                style: TextStyle(fontSize: 12, height: 1.4, color: t.mute)),
+            child: Text(
+              moTaNguong(gia),
+              style: TextStyle(fontSize: 12, height: 1.4, color: t.mute),
+            ),
           ),
         ],
       ),
@@ -349,18 +369,52 @@ class _TrongRong extends StatelessWidget {
     final t = PastelScheme.of(context);
     final chu = switch (loc) {
       LocNhom.trungTuyetDoi =>
-        'Chưa nhận ra ảnh trùng từng byte. Lõi hiện chưa tính SHA-256 trên '
-            'thiết bị, nên mọi nhóm đều do mô hình dựng — ảnh trùng vẫn vào '
-            'đúng nhóm, chỉ là chưa có nhãn "trùng tuyệt đối".',
+        'Chưa tìm thấy ảnh trùng hoàn toàn trong kết quả hiện tại.',
       LocNhom.ganGiong => 'Không nhóm gần giống nào ở mức này.',
-      LocNhom.tatCa => daQuet
-          ? 'Không nhóm nào đạt mức này. Kéo thanh độ giống xuống thấp hơn.'
-          : 'Chưa quét. Về trang chủ và bấm quét.',
+      LocNhom.tatCa =>
+        daQuet
+            ? 'Không nhóm nào đạt mức này. Kéo thanh độ giống xuống thấp hơn.'
+            : 'Chưa quét. Về trang chủ và bấm quét.',
     };
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Text(chu,
-          style: TextStyle(fontSize: 13, height: 1.5, color: t.mute)),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: t.card,
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: t.line),
+      ),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(color: t.limeBg, shape: BoxShape.circle),
+            child: Icon(
+              daQuet
+                  ? Icons.check_circle_outline
+                  : Icons.photo_library_outlined,
+              size: 32,
+              color: t.limeText,
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            daQuet ? 'Chưa có nhóm phù hợp' : 'Bắt đầu với thư viện của bạn',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: t.ink,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            chu,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, height: 1.6, color: t.mute),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -392,7 +446,8 @@ class TheNhom extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: t.card,
-            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: t.line),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -406,20 +461,25 @@ class TheNhom extends StatelessWidget {
                   // Android, chữ Roboto rộng hơn San Francisco của iOS nên
                   // "cách nhau 1 ngày" đẩy hàng tràn 40px — ra sọc vàng-đen
                   // RenderFlex và hai dòng chữ đè lên nhau.
-                  Text('Nhóm $thuTu · ${nhom.items.length} ảnh',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: t.ink)),
+                  Text(
+                    'Nhóm $thuTu · ${nhom.items.length} ảnh',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: t.ink,
+                    ),
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(_bangChung(nhom),
-                        textAlign: TextAlign.right,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 12, color: t.mute)),
+                    child: Text(
+                      _bangChung(nhom),
+                      textAlign: TextAlign.right,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: t.mute),
+                    ),
                   ),
                   if (onTap != null) ...[
                     const SizedBox(width: 6),

@@ -70,8 +70,13 @@ class _PageScaffoldState extends State<PageScaffold> {
   /// sống, là đủ để cả app rớt khung hình. Vẽ thẳng gradient cho ra cùng hình
   /// ảnh với không một lượt lọc nào.
   Widget _blob(
-      double? left, double top, double size, Color color, PastelScheme t,
-      {double? right}) {
+    double? left,
+    double top,
+    double size,
+    Color color,
+    PastelScheme t, {
+    double? right,
+  }) {
     final r = size / 2;
     final outer = r + _blobFeather;
     final a = t.blobAlpha;
@@ -111,153 +116,180 @@ class _PageScaffoldState extends State<PageScaffold> {
       value: t.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: t.page,
-        body: Column(children: [
-          Expanded(
-            child: Stack(children: [
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: RepaintBoundary(
-                    child: Stack(children: [
-                      _blob(-60, -50, 240, const Color(0xFFBDBDBD), t),
-                      _blob(null, 40, 220, const Color(0xFF9A9A9A), t,
-                          right: -70),
-                      _blob(40, 520, 200, const Color(0xFFD0D0D0), t),
-                    ]),
-                  ),
-                ),
-              ),
-              CustomScrollView(
-                controller: _scroll,
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(20, pad.top + 10, 20, 0),
-                      child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+        body: Column(
+          children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: RepaintBoundary(
+                        child: Stack(
                           children: [
-                            if (widget.showBack && canPop)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 10),
-                                child: Row(children: [
-                                  RoundIconButton(
-                                      AppIcons.arrowBackIosNewRounded,
-                                      label: 'Quay lại',
-                                      onTap: () =>
-                                          Navigator.of(context).maybePop()),
-                                  const Spacer(),
-                                  if (widget.trailing != null) widget.trailing!,
-                                ]),
-                              ),
-                            Reveal(
-                                index: 0,
-                                child:
-                                    PageTitle(widget.title, widget.subtitle)),
-                            ...widget.children,
-                          ]),
-                    ),
-                  ),
-                  if (widget.listBuilder != null)
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-                      sliver: widget.gridDelegate != null
-                          ? SliverGrid.builder(
-                              gridDelegate: widget.gridDelegate!,
-                              itemCount: widget.listCount,
-                              itemBuilder: widget.listBuilder!,
-                            )
-                          : SliverList.builder(
-                              itemCount: widget.listCount,
-                              itemBuilder: widget.listBuilder!,
-                            ),
-                    ),
-                  // Chỗ cuộn thêm ở đáy để dòng cuối không nằm dưới thanh
-                  // hành động và dock. Thanh hành động cao nhất (hai nút, chữ
-                  // xếp trên) khoảng 120, cộng 34 padding trên và chỗ chừa dock.
-                  SliverToBoxAdapter(
-                      child: SizedBox(
-                          height: widget.bottomBar != null
-                              ? pad.bottom + dock + 152
-                              : pad.bottom + dock + 24)),
-                ],
-              ),
-              // Thanh hành động nổi trên nội dung, nền mờ dần lên để chữ phía sau không đè nút.
-              if (widget.bottomBar != null)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: Container(
-                    padding: EdgeInsets.fromLTRB(
-                        16, 34, 16, (pad.bottom + dock - 2).clamp(0.0, 400.0)),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                        stops: const [0, 0.62, 1],
-                        colors: [
-                          t.page,
-                          t.page,
-                          t.page.withValues(alpha: 0),
-                        ],
+                            _blob(-60, -50, 240, t.limeBg2, t),
+                            _blob(null, 40, 220, t.blueBg2, t, right: -70),
+                            _blob(40, 520, 200, t.lilacBg2, t),
+                          ],
+                        ),
                       ),
                     ),
-                    child: widget.bottomBar!,
                   ),
-                ),
-              // Thanh tiêu đề thu gọn khi cuộn.
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                child: AnimatedBuilder(
-                  animation: _scroll,
-                  builder: (_, _) {
-                    final off = _scroll.hasClients ? _scroll.offset : 0.0;
-                    final v = ((off - 50) / 40).clamp(0.0, 1.0);
-                    // Chưa cuộn tới thì bỏ hẳn BackdropFilter khỏi cây widget.
-                    if (v == 0) return const SizedBox.shrink();
-                    return IgnorePointer(
-                      // Opacity KHÔNG được bọc NGOÀI BackdropFilter: Opacity
-                      // dựng một saveLayer, và BackdropFilter nằm trong đó lấy
-                      // mẫu chính lớp trống ấy thay vì màn hình phía sau — trên
-                      // Android ra đúng một khối chữ nhật xám/đen. Rõ nhất lúc
-                      // chuyển trang, vì cả trang khi đó đã nằm trong lớp của
-                      // hiệu ứng chuyển (xem ghi chú ở `motion.dart`).
-                      //
-                      // Thứ tự đúng: ClipRect > BackdropFilter > Opacity. Sigma
-                      // cũng tăng dần theo v nên lúc mới hiện không bị cộm.
-                      child: ClipRect(
-                        child: BackdropFilter(
-                          filter: ui.ImageFilter.blur(
-                              sigmaX: 18 * v, sigmaY: 18 * v),
-                          child: Opacity(
-                            opacity: v,
-                            child: Container(
-                              height: pad.top + 52,
-                              padding: EdgeInsets.fromLTRB(20, pad.top, 20, 0),
-                              alignment: Alignment.centerLeft,
-                              decoration: BoxDecoration(
-                                color: t.page.withValues(alpha: 0.92),
-                                border:
-                                    Border(bottom: BorderSide(color: t.line)),
+                  CustomScrollView(
+                    controller: _scroll,
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(20, pad.top + 10, 20, 0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (widget.showBack && canPop)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 10),
+                                  child: Row(
+                                    children: [
+                                      RoundIconButton(
+                                        AppIcons.arrowBackIosNewRounded,
+                                        label: 'Quay lại',
+                                        onTap: () =>
+                                            Navigator.of(context).maybePop(),
+                                      ),
+                                      const Spacer(),
+                                      if (widget.trailing != null)
+                                        widget.trailing!,
+                                    ],
+                                  ),
+                                ),
+                              Reveal(
+                                index: 0,
+                                child: PageTitle(widget.title, widget.subtitle),
                               ),
-                              child: Text(widget.title,
-                                  style: TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: -0.1,
-                                      color: t.ink)),
-                            ),
+                              ...widget.children,
+                            ],
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
+                      if (widget.listBuilder != null)
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                          sliver: widget.gridDelegate != null
+                              ? SliverGrid.builder(
+                                  gridDelegate: widget.gridDelegate!,
+                                  itemCount: widget.listCount,
+                                  itemBuilder: widget.listBuilder!,
+                                )
+                              : SliverList.builder(
+                                  itemCount: widget.listCount,
+                                  itemBuilder: widget.listBuilder!,
+                                ),
+                        ),
+                      // Chỗ cuộn thêm ở đáy để dòng cuối không nằm dưới thanh
+                      // hành động và dock. Thanh hành động cao nhất (hai nút, chữ
+                      // xếp trên) khoảng 120, cộng 34 padding trên và chỗ chừa dock.
+                      SliverToBoxAdapter(
+                        child: SizedBox(
+                          height: widget.bottomBar != null
+                              ? pad.bottom + dock + 152
+                              : pad.bottom + dock + 24,
+                        ),
+                      ),
+                    ],
+                  ),
+                  // Thanh hành động nổi trên nội dung, nền mờ dần lên để chữ phía sau không đè nút.
+                  if (widget.bottomBar != null)
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: Container(
+                        padding: EdgeInsets.fromLTRB(
+                          16,
+                          34,
+                          16,
+                          (pad.bottom + dock - 2).clamp(0.0, 400.0),
+                        ),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.bottomCenter,
+                            end: Alignment.topCenter,
+                            stops: const [0, 0.62, 1],
+                            colors: [
+                              t.page,
+                              t.page,
+                              t.page.withValues(alpha: 0),
+                            ],
+                          ),
+                        ),
+                        child: widget.bottomBar!,
+                      ),
+                    ),
+                  // Thanh tiêu đề thu gọn khi cuộn.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    child: AnimatedBuilder(
+                      animation: _scroll,
+                      builder: (_, _) {
+                        final off = _scroll.hasClients ? _scroll.offset : 0.0;
+                        final v = ((off - 50) / 40).clamp(0.0, 1.0);
+                        // Chưa cuộn tới thì bỏ hẳn BackdropFilter khỏi cây widget.
+                        if (v == 0) return const SizedBox.shrink();
+                        return IgnorePointer(
+                          // Opacity KHÔNG được bọc NGOÀI BackdropFilter: Opacity
+                          // dựng một saveLayer, và BackdropFilter nằm trong đó lấy
+                          // mẫu chính lớp trống ấy thay vì màn hình phía sau — trên
+                          // Android ra đúng một khối chữ nhật xám/đen. Rõ nhất lúc
+                          // chuyển trang, vì cả trang khi đó đã nằm trong lớp của
+                          // hiệu ứng chuyển (xem ghi chú ở `motion.dart`).
+                          //
+                          // Thứ tự đúng: ClipRect > BackdropFilter > Opacity. Sigma
+                          // cũng tăng dần theo v nên lúc mới hiện không bị cộm.
+                          child: ClipRect(
+                            child: BackdropFilter(
+                              filter: ui.ImageFilter.blur(
+                                sigmaX: 18 * v,
+                                sigmaY: 18 * v,
+                              ),
+                              child: Opacity(
+                                opacity: v,
+                                child: Container(
+                                  height: pad.top + 52,
+                                  padding: EdgeInsets.fromLTRB(
+                                    20,
+                                    pad.top,
+                                    20,
+                                    0,
+                                  ),
+                                  alignment: Alignment.centerLeft,
+                                  decoration: BoxDecoration(
+                                    color: t.page.withValues(alpha: 0.92),
+                                    border: Border(
+                                      bottom: BorderSide(color: t.line),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    widget.title,
+                                    style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: -0.1,
+                                      color: t.ink,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
-            ]),
-          ),
-        ]),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -270,25 +302,36 @@ class PageTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = PastelScheme.of(context);
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(title,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
           style: TextStyle(
-              fontSize: 34,
-              height: 1.18,
-              fontWeight: FontWeight.w500,
-              letterSpacing: -0.6,
-              color: t.ink)),
-      if (subtitle != null) ...[
-        const SizedBox(height: 4),
-        Text(subtitle!, style: TextStyle(fontSize: 13, color: t.mute)),
+            fontSize: 34,
+            height: 1.18,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -1.1,
+            color: t.ink,
+          ),
+        ),
+        if (subtitle != null) ...[
+          const SizedBox(height: 4),
+          Text(subtitle!, style: TextStyle(fontSize: 13, color: t.mute)),
+        ],
       ],
-    ]);
+    );
   }
 }
 
 class RoundIconButton extends StatelessWidget {
-  const RoundIconButton(this.icon,
-      {super.key, required this.onTap, this.size = 44, this.label});
+  const RoundIconButton(
+    this.icon, {
+    super.key,
+    required this.onTap,
+    this.size = 44,
+    this.label,
+  });
   final AppIconData icon;
   final VoidCallback? onTap;
   final double size;
@@ -299,32 +342,42 @@ class RoundIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = PastelScheme.of(context);
     return Semantics(
-        button: true,
-        label: label,
-        excludeSemantics: label != null,
-        child: Container(
-          width: size,
-          height: size,
-          decoration:
-              BoxDecoration(color: t.glass, shape: BoxShape.circle, boxShadow: [
+      button: true,
+      label: label,
+      excludeSemantics: label != null,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: t.glass,
+          shape: BoxShape.circle,
+          boxShadow: [
             BoxShadow(color: t.line, offset: const Offset(0, 1)),
             const BoxShadow(
-                color: Color(0x1F000000),
-                blurRadius: 10,
-                offset: Offset(0, 4),
-                spreadRadius: -5),
-          ]),
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: onTap,
-              child: Center(
-                  child: AppIcon(icon,
-                      size: size * 0.44, color: t.ink, accent: t.ink)),
+              color: Color(0x1F000000),
+              blurRadius: 10,
+              offset: Offset(0, 4),
+              spreadRadius: -5,
+            ),
+          ],
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: Center(
+              child: AppIcon(
+                icon,
+                size: size * 0.44,
+                color: t.ink,
+                accent: t.ink,
+              ),
             ),
           ),
-        ));
+        ),
+      ),
+    );
   }
 }
 
@@ -351,16 +404,17 @@ class GlassCard extends StatelessWidget {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: gradient == null ? t.glass : null,
+        color: gradient == null ? t.card : null,
         gradient: gradient,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(24),
         border: gradient == null ? Border.all(color: t.glassBorder) : null,
         boxShadow: const [
           BoxShadow(
-              color: Color(0x33000000),
-              blurRadius: 18,
-              offset: Offset(0, 8),
-              spreadRadius: -12),
+            color: Color(0x100D4932),
+            blurRadius: 18,
+            offset: Offset(0, 8),
+            spreadRadius: -12,
+          ),
         ],
       ),
       child: child,
@@ -374,20 +428,26 @@ class GlassCard extends StatelessWidget {
 
 /// Biểu tượng nằm trong vòng tròn pastel.
 class IconBubble extends StatelessWidget {
-  const IconBubble(this.icon,
-      {super.key, required this.bg, required this.fg, this.size = 42});
+  const IconBubble(
+    this.icon, {
+    super.key,
+    required this.bg,
+    required this.fg,
+    this.size = 42,
+  });
   final AppIconData icon;
   final Color bg;
   final Color fg;
   final double size;
   @override
   Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-        child: Center(
-            child: AppIcon(icon, size: size * 0.46, color: fg, accent: fg)),
-      );
+    width: size,
+    height: size,
+    decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+    child: Center(
+      child: AppIcon(icon, size: size * 0.46, color: fg, accent: fg),
+    ),
+  );
 }
 
 /// Một hàng trong thẻ danh sách: biểu tượng + tiêu đề/phụ đề + trailing.
@@ -421,49 +481,67 @@ class ListRow extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
-            border: first ? null : Border(top: BorderSide(color: t.line))),
-        child: Row(children: [
-          leading,
-          const SizedBox(width: 12),
-          Expanded(
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title,
-                  style: TextStyle(
-                      fontSize: 15, fontWeight: FontWeight.w500, color: t.ink)),
-              if (subtitle != null)
-                Text(subtitle!, style: TextStyle(fontSize: 12, color: t.mute)),
-              if (bar != null) ...[
-                const SizedBox(height: 6),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(3),
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0, end: bar!.$1.clamp(0.0, 1.0)),
-                    duration: reduceMotion(context)
-                        ? Duration.zero
-                        : const Duration(milliseconds: 1000),
-                    curve: Curves.easeOutCubic,
-                    builder: (_, v, _) => LinearProgressIndicator(
-                      value: v,
-                      minHeight: 5,
-                      color: bar!.$2,
-                      backgroundColor: t.track,
+          border: first ? null : Border(top: BorderSide(color: t.line)),
+        ),
+        child: Row(
+          children: [
+            leading,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: t.ink,
                     ),
                   ),
-                ),
-              ],
-            ]),
-          ),
-          if (trailing != null) ...[const SizedBox(width: 10), trailing!],
-        ]),
+                  if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      style: TextStyle(fontSize: 12, color: t.mute),
+                    ),
+                  if (bar != null) ...[
+                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(3),
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0, end: bar!.$1.clamp(0.0, 1.0)),
+                        duration: reduceMotion(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 1000),
+                        curve: Curves.easeOutCubic,
+                        builder: (_, v, _) => LinearProgressIndicator(
+                          value: v,
+                          minHeight: 5,
+                          color: bar!.$2,
+                          backgroundColor: t.track,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (trailing != null) ...[const SizedBox(width: 10), trailing!],
+          ],
+        ),
       ),
     );
   }
 }
 
 class PillChip extends StatelessWidget {
-  const PillChip(this.label,
-      {super.key, this.on = false, this.onTap, this.icon});
+  const PillChip(
+    this.label, {
+    super.key,
+    this.on = false,
+    this.onTap,
+    this.icon,
+  });
   final String label;
   final bool on;
   final VoidCallback? onTap;
@@ -472,36 +550,47 @@ class PillChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = PastelScheme.of(context);
     return Semantics(
-        button: onTap != null,
-        selected: on,
-        child: GestureDetector(
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            // Vùng chạm tối thiểu ~44pt khi chip bấm được.
-            padding: EdgeInsets.symmetric(
-                horizontal: 15, vertical: onTap != null ? 13.5 : 9),
-            decoration: BoxDecoration(
-              color: on ? t.ink : t.glass,
-              borderRadius: BorderRadius.circular(99),
-              border: Border.all(color: on ? t.ink : t.glassBorder),
-            ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
+      button: onTap != null,
+      selected: on,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          // Vùng chạm tối thiểu ~44pt khi chip bấm được.
+          padding: EdgeInsets.symmetric(
+            horizontal: 15,
+            vertical: onTap != null ? 13.5 : 9,
+          ),
+          decoration: BoxDecoration(
+            color: on ? t.ink : t.glass,
+            borderRadius: BorderRadius.circular(99),
+            border: Border.all(color: on ? t.ink : t.glassBorder),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
               if (icon != null) ...[
-                AppIcon(icon!,
-                    size: 15,
-                    color: on ? t.page : t.ink,
-                    accent: on ? t.page : t.ink),
+                AppIcon(
+                  icon!,
+                  size: 15,
+                  color: on ? t.page : t.ink,
+                  accent: on ? t.page : t.ink,
+                ),
                 const SizedBox(width: 6),
               ],
-              Text(label,
-                  style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: on ? FontWeight.w600 : FontWeight.w500,
-                      color: on ? t.page : t.ink)),
-            ]),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: on ? FontWeight.w600 : FontWeight.w500,
+                  color: on ? t.page : t.ink,
+                ),
+              ),
+            ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 }
 
@@ -514,37 +603,42 @@ class PastelToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = PastelScheme.of(context);
     return Semantics(
-        toggled: value,
+      toggled: value,
+      onTap: onChanged == null ? null : () => onChanged!(!value),
+      child: GestureDetector(
         onTap: onChanged == null ? null : () => onChanged!(!value),
-        child: GestureDetector(
-          onTap: onChanged == null ? null : () => onChanged!(!value),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            width: 50,
-            height: 30,
-            padding: const EdgeInsets.all(3),
-            alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-            decoration: BoxDecoration(
-                color: value ? t.accent : t.track,
-                borderRadius: BorderRadius.circular(15)),
-            child: Container(
-                width: 24,
-                height: 24,
-                decoration: BoxDecoration(
-                    color: value ? t.onAccent : Colors.white,
-                    shape: BoxShape.circle)),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          width: 50,
+          height: 30,
+          padding: const EdgeInsets.all(3),
+          alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+          decoration: BoxDecoration(
+            color: value ? t.accent : t.track,
+            borderRadius: BorderRadius.circular(15),
           ),
-        ));
+          child: Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              color: value ? t.onAccent : Colors.white,
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
 /// Chọn một trong vài mục dạng viên thuốc (Tự động / Sáng / Tối).
 class SegmentedPills<T> extends StatelessWidget {
-  const SegmentedPills(
-      {super.key,
-      required this.items,
-      required this.value,
-      required this.onChanged});
+  const SegmentedPills({
+    super.key,
+    required this.items,
+    required this.value,
+    required this.onChanged,
+  });
   final List<(T, String)> items;
   final T value;
   final ValueChanged<T> onChanged;
@@ -553,40 +647,49 @@ class SegmentedPills<T> extends StatelessWidget {
     final t = PastelScheme.of(context);
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration:
-          BoxDecoration(color: t.chip, borderRadius: BorderRadius.circular(18)),
-      child: Row(children: [
-        for (final it in items)
-          Expanded(
-            child: GestureDetector(
-              onTap: () => onChanged(it.$1),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: it.$1 == value ? t.card : Colors.transparent,
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: it.$1 == value
-                      ? const [
-                          BoxShadow(
+      decoration: BoxDecoration(
+        color: t.chip,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          for (final it in items)
+            Expanded(
+              child: GestureDetector(
+                onTap: () => onChanged(it.$1),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: it.$1 == value ? t.card : Colors.transparent,
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: it.$1 == value
+                        ? const [
+                            BoxShadow(
                               color: Color(0x40000000),
                               blurRadius: 6,
                               offset: Offset(0, 2),
-                              spreadRadius: -2)
-                        ]
-                      : null,
-                ),
-                child: Text(it.$2,
+                              spreadRadius: -2,
+                            ),
+                          ]
+                        : null,
+                  ),
+                  child: Text(
+                    it.$2,
                     style: TextStyle(
-                        fontSize: 13,
-                        fontWeight:
-                            it.$1 == value ? FontWeight.w600 : FontWeight.w500,
-                        color: it.$1 == value ? t.ink : t.mute)),
+                      fontSize: 13,
+                      fontWeight: it.$1 == value
+                          ? FontWeight.w600
+                          : FontWeight.w500,
+                      color: it.$1 == value ? t.ink : t.mute,
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -622,23 +725,28 @@ class ActionBar extends StatelessWidget {
     final hasSecond = secondary != null && onSecondary != null;
 
     final text = Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0,
-                  color: fg)),
-          Text(subtitle,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style:
-                  TextStyle(fontSize: 12, color: fg.withValues(alpha: 0.7))),
-        ]);
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0,
+            color: fg,
+          ),
+        ),
+        Text(
+          subtitle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 12, color: fg.withValues(alpha: 0.7)),
+        ),
+      ],
+    );
 
     final ghost = GestureDetector(
       onTap: () {
@@ -652,11 +760,16 @@ class ActionBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(23),
           border: Border.all(color: fg.withValues(alpha: 0.45)),
         ),
-        child: Text(secondary ?? '',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-                fontSize: 14, fontWeight: FontWeight.w600, color: fg)),
+        child: Text(
+          secondary ?? '',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: fg,
+          ),
+        ),
       ),
     );
 
@@ -674,26 +787,35 @@ class ActionBar extends StatelessWidget {
         // cha cho ràng buộc rộng thoải mái thì nó tự giãn hết chỗ.
         alignment: hasSecond ? Alignment.center : null,
         decoration: BoxDecoration(
-            color: on ? (t.dark ? Pastel.ink : Colors.white) : t.track,
-            borderRadius: BorderRadius.circular(23)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (!hasSecond) ...[
-            AppIcon(icon,
+          color: on ? (t.dark ? Pastel.ink : Colors.white) : t.track,
+          borderRadius: BorderRadius.circular(23),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!hasSecond) ...[
+              AppIcon(
+                icon,
                 size: 18,
                 color: on ? (t.dark ? Colors.white : Pastel.ink) : t.mute,
-                accent: on ? (t.dark ? Colors.white : Pastel.ink) : t.mute),
-            const SizedBox(width: 6),
-          ],
-          Flexible(
-            child: Text(button,
+                accent: on ? (t.dark ? Colors.white : Pastel.ink) : t.mute,
+              ),
+              const SizedBox(width: 6),
+            ],
+            Flexible(
+              child: Text(
+                button,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: on ? (t.dark ? Colors.white : Pastel.ink) : t.mute)),
-          ),
-        ]),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: on ? (t.dark ? Colors.white : Pastel.ink) : t.mute,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
 
@@ -708,10 +830,11 @@ class ActionBar extends StatelessWidget {
         boxShadow: on
             ? const [
                 BoxShadow(
-                    color: Color(0x99000000),
-                    blurRadius: 20,
-                    offset: Offset(0, 10),
-                    spreadRadius: -9)
+                  color: Color(0x99000000),
+                  blurRadius: 20,
+                  offset: Offset(0, 10),
+                  spreadRadius: -9,
+                ),
               ]
             : null,
       ),
@@ -719,16 +842,26 @@ class ActionBar extends StatelessWidget {
       // hai nút vào một hàng, trên máy 320-390px phần chữ chỉ còn vài chục
       // pixel nên tiêu đề bị cắt hoặc xuống dòng làm thanh phình cao.
       child: hasSecond
-          ? Column(mainAxisSize: MainAxisSize.min, children: [
-              SizedBox(width: double.infinity, child: text),
-              const SizedBox(height: 12),
-              Row(children: [
-                Expanded(child: ghost),
-                const SizedBox(width: 8),
-                Expanded(flex: 2, child: primary),
-              ]),
-            ])
-          : Row(children: [Expanded(child: text), primary]),
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(width: double.infinity, child: text),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(child: ghost),
+                    const SizedBox(width: 8),
+                    Expanded(flex: 2, child: primary),
+                  ],
+                ),
+              ],
+            )
+          : Row(
+              children: [
+                Expanded(child: text),
+                primary,
+              ],
+            ),
     );
   }
 }
@@ -753,136 +886,187 @@ Future<bool?> showConfirmDialog(
     transitionDuration: const Duration(milliseconds: 420),
     pageBuilder: (ctx, _, _) {
       var ticked = tickLabel == null;
-      return StatefulBuilder(builder: (ctx, setD) {
-        final t = PastelScheme.of(ctx);
-        final danger = t.ink;
-        return Center(
-          child: Material(
-            color: Colors.transparent,
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 28),
-              padding: const EdgeInsets.fromLTRB(22, 26, 22, 18),
-              decoration: BoxDecoration(
-                color: t.dark ? t.card : const Color(0xFFFAFAFA),
-                borderRadius: BorderRadius.circular(28),
-                border: t.dark ? Border.all(color: t.glassBorder) : null,
-              ),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                IconBubble(icon, size: 72, bg: t.chip, fg: danger),
-                const SizedBox(height: 16),
-                Text(title,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
+      return StatefulBuilder(
+        builder: (ctx, setD) {
+          final t = PastelScheme.of(ctx);
+          final danger = t.ink;
+          return Center(
+            child: Material(
+              color: Colors.transparent,
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 28),
+                padding: const EdgeInsets.fromLTRB(22, 26, 22, 18),
+                decoration: BoxDecoration(
+                  color: t.dark ? t.card : const Color(0xFFFAFAFA),
+                  borderRadius: BorderRadius.circular(28),
+                  border: t.dark ? Border.all(color: t.glassBorder) : null,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconBubble(icon, size: 72, bg: t.chip, fg: danger),
+                    const SizedBox(height: 16),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w500,
                         letterSpacing: -0.4,
-                        color: t.ink)),
-                const SizedBox(height: 6),
-                Text(message,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14, height: 1.5, color: t.mute)),
-                if (warning != null) ...[
-                  const SizedBox(height: 14),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                        color: t.amberBg,
-                        borderRadius: BorderRadius.circular(18)),
-                    child: Row(children: [
-                      AppIcon(AppIcons.warningAmberRounded,
-                          size: 20, color: t.amberText, accent: t.amberText),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(warning,
-                            style: TextStyle(
-                                fontSize: 12.5,
-                                height: 1.35,
-                                color: t.amberText)),
+                        color: t.ink,
                       ),
-                    ]),
-                  ),
-                ],
-                if (tickLabel != null) ...[
-                  const SizedBox(height: 12),
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => setD(() => ticked = !ticked),
-                    child: Row(children: [
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 220),
-                        width: 26,
-                        height: 26,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      message,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.5,
+                        color: t.mute,
+                      ),
+                    ),
+                    if (warning != null) ...[
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: ticked ? t.accent : Colors.transparent,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              color: ticked ? t.accent : t.track, width: 2),
+                          color: t.amberBg,
+                          borderRadius: BorderRadius.circular(18),
                         ),
-                        child: ticked
-                            ? AppIcon(AppIcons.check,
-                                size: 15, color: t.onAccent, accent: t.onAccent)
-                            : null,
+                        child: Row(
+                          children: [
+                            AppIcon(
+                              AppIcons.warningAmberRounded,
+                              size: 20,
+                              color: t.amberText,
+                              accent: t.amberText,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                warning,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  height: 1.35,
+                                  color: t.amberText,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(tickLabel,
-                            style: TextStyle(fontSize: 13, color: t.ink)),
+                    ],
+                    if (tickLabel != null) ...[
+                      const SizedBox(height: 12),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => setD(() => ticked = !ticked),
+                        child: Row(
+                          children: [
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 220),
+                              width: 26,
+                              height: 26,
+                              decoration: BoxDecoration(
+                                color: ticked ? t.accent : Colors.transparent,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: ticked ? t.accent : t.track,
+                                  width: 2,
+                                ),
+                              ),
+                              child: ticked
+                                  ? AppIcon(
+                                      AppIcons.check,
+                                      size: 15,
+                                      color: t.onAccent,
+                                      accent: t.onAccent,
+                                    )
+                                  : null,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                tickLabel,
+                                style: TextStyle(fontSize: 13, color: t.ink),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ]),
-                  ),
-                ],
-                const SizedBox(height: 18),
-                Row(children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () => Navigator.pop(ctx, false),
-                      child: Container(
-                        height: 52,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                            color: t.chip,
-                            borderRadius: BorderRadius.circular(26)),
-                        child: Text('Hủy',
-                            style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: t.ink)),
-                      ),
+                    ],
+                    const SizedBox(height: 18),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => Navigator.pop(ctx, false),
+                            child: Container(
+                              height: 52,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: t.chip,
+                                borderRadius: BorderRadius.circular(26),
+                              ),
+                              child: Text(
+                                'Hủy',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                  color: t.ink,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: ticked
+                                ? () => Navigator.pop(ctx, true)
+                                : null,
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 220),
+                              height: 52,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: ticked ? t.accent : t.track,
+                                borderRadius: BorderRadius.circular(26),
+                              ),
+                              child: Text(
+                                confirmLabel,
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                  color: ticked ? t.onAccent : Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: ticked ? () => Navigator.pop(ctx, true) : null,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 220),
-                        height: 52,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                            color: ticked ? t.accent : t.track,
-                            borderRadius: BorderRadius.circular(26)),
-                        child: Text(confirmLabel,
-                            style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: ticked ? t.onAccent : Colors.white)),
-                      ),
-                    ),
-                  ),
-                ]),
-              ]),
+                  ],
+                ),
+              ),
             ),
-          ),
-        );
-      });
+          );
+        },
+      );
     },
     transitionBuilder: (ctx, anim, _, child) {
       final c = CurvedAnimation(
-          parent: anim, curve: Curves.easeOutBack, reverseCurve: Curves.easeIn);
+        parent: anim,
+        curve: Curves.easeOutBack,
+        reverseCurve: Curves.easeIn,
+      );
       return FadeTransition(
         opacity: anim,
         child: ScaleTransition(
-            scale: Tween(begin: 0.88, end: 1.0).animate(c), child: child),
+          scale: Tween(begin: 0.88, end: 1.0).animate(c),
+          child: child,
+        ),
       );
     },
   );

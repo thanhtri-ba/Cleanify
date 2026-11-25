@@ -63,7 +63,7 @@ class _BoNhoPageState extends State<BoNhoPage> {
               child: Column(
                 children: [
                   TickRing(
-                    parts: [(f.clamp(0.0, 1.0).toDouble(), t.ink)],
+                    parts: [(f.clamp(0.0, 1.0).toDouble(), t.accent)],
                     size: 196,
                     track: t.track,
                     child: Row(
@@ -71,17 +71,23 @@ class _BoNhoPageState extends State<BoNhoPage> {
                       crossAxisAlignment: CrossAxisAlignment.baseline,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Text('${(f * 100).round()}',
-                            style: TextStyle(
-                                fontSize: 46,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: -1.5,
-                                color: t.ink)),
-                        Text('%',
-                            style: TextStyle(
-                                fontSize: 19,
-                                fontWeight: FontWeight.w600,
-                                color: t.mute)),
+                        Text(
+                          '${(f * 100).round()}',
+                          style: TextStyle(
+                            fontSize: 46,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -1.5,
+                            color: t.ink,
+                          ),
+                        ),
+                        Text(
+                          '%',
+                          style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w600,
+                            color: t.mute,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -95,7 +101,7 @@ class _BoNhoPageState extends State<BoNhoPage> {
                           children: [
                             Expanded(
                               flex: daDung < 1 ? 1 : daDung ~/ 1000000,
-                              child: Container(color: t.ink),
+                              child: Container(color: t.accent),
                             ),
                             const SizedBox(width: 2),
                             Expanded(
@@ -107,20 +113,24 @@ class _BoNhoPageState extends State<BoNhoPage> {
                       ),
                     ),
                   const SizedBox(height: 16),
-                  _Dong(mau: t.ink, ten: 'Đã dùng', gia: dungLuong(daDung)),
+                  _Dong(mau: t.accent, ten: 'Đã dùng', gia: dungLuong(daDung)),
                   _Dong(
-                      mau: t.track,
-                      ten: 'Còn trống',
-                      phu: 'theo số hệ điều hành hiện trong $storageSettingsPath',
-                      gia: dungLuong(_trong),
-                      dau: false),
+                    mau: t.track,
+                    ten: 'Còn trống',
+                    phu: 'theo số hệ điều hành hiện trong $storageSettingsPath',
+                    gia: dungLuong(_trong),
+                    dau: false,
+                  ),
                 ],
               ),
             ),
             const SizedBox(height: 14),
             if (s.pha == PhaQuet.xong && s.anhXoaDuoc > 0)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
                 decoration: BoxDecoration(
                   color: t.card,
                   borderRadius: BorderRadius.circular(20),
@@ -213,9 +223,14 @@ class _Dong extends StatelessWidget {
               ],
             ),
           ),
-          Text(gia,
-              style: TextStyle(
-                  fontSize: 14, fontWeight: FontWeight.w700, color: t.ink)),
+          Text(
+            gia,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: t.ink,
+            ),
+          ),
         ],
       ),
     );

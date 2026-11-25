@@ -67,7 +67,7 @@ class GroupingConfig {
     this.sessionGap = const Duration(seconds: 15),
     this.screenshotGap = const Duration(seconds: 30),
     this.screenshotSessionCosine = 0.50,
-    this.sessionCosine = 0.73,
+    this.sessionCosine = 0.65,
     this.meanGuard = 0.55,
     this.memberFloor = 0.65,
     this.anyTimeCosine = 0.94,
@@ -84,6 +84,17 @@ class GroupingConfig {
   /// Hai ảnh camera liền nhau về thời gian được nối khi cách nhau không quá
   /// [sessionGap] và cosine ít nhất [sessionCosine].
   final Duration sessionGap;
+
+  /// 0,73 -> 0,65 (21/11/2026). Đo trên một loạt chụp thật: mấy tấm liền nhau
+  /// 3-10 giây cho cosine 0,69-0,73, tức SÁT DƯỚI mức cũ, nên chuỗi đứt ngay
+  /// giữa loạt và vài tấm văng ra khỏi nhóm (105015 ↔ 105022 = 0,7170).
+  ///
+  /// Nới ở đây an toàn hơn nới [anyTimeCosine] nhiều: luật này chỉ xét hai ảnh
+  /// LIỀN KỀ nhau và cách nhau không quá [sessionGap] (15 giây). Hai tấm chụp
+  /// cách nhau 15 giây mà không cùng cảnh thì cosine chỉ 0,3-0,5, còn xa 0,65.
+  ///
+  /// 0,65 cũng đúng bằng [memberFloor] — mức lỏng nhất mà lõi còn giữ một ảnh
+  /// trong nhóm, nên không có lý do để chuỗi chặt hơn mức đó.
   final double sessionCosine;
 
   /// Ảnh chụp màn hình chụp liền nhau trong khoảng này thì vào cùng nhóm, chỉ

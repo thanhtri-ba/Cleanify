@@ -2,23 +2,23 @@ import 'package:flutter/material.dart';
 
 import 'motion.dart';
 
-/// Bảng màu duy nhất của app: chỉ đen, trắng và các sắc xám trung tính.
+/// Màu nền và chữ trung tính của hệ giao diện Cleanify.
 /// Mọi nơi khác phải lấy màu từ đây (hoặc từ [AppColors]), không viết hex riêng.
 abstract final class Mono {
   static const ink = Color(
-    0xFF111111,
+    0xFF152D29,
   ); // đen: chữ chính, nút chính, trạng thái "bật"
-  static const ink2 = Color(0xFF444444); // chữ phụ
+  static const ink2 = Color(0xFF435F53); // chữ phụ
   static const ink3 = Color(
-    0xFF6B6B6B,
+    0xFF61756F,
   ); // chữ mờ (tương phản >= 4,5 trên trắng)
   static const mid = Color(0xFF8A8A8A); // icon/biểu đồ mức giữa
   static const soft = Color(0xFFB8B8B8); // biểu đồ mức nhạt, chấm trang trí
   static const stroke = Color(0xFFD0D0D0); // viền nhấn, nút tắt
-  static const border = Color(0xFFE4E4E4); // viền thẻ, đường kẻ
-  static const chip = Color(0xFFEDEDED); // nền chip, nút phụ
-  static const surface = Color(0xFFF0F0F0); // nền khối trong thẻ
-  static const bg = Color(0xFFF5F5F5); // nền trang
+  static const border = Color(0xFFDFE9E5); // viền thẻ, đường kẻ
+  static const chip = Color(0xFFEAF0ED); // nền chip, nút phụ
+  static const surface = Color(0xFFEAF2EE); // nền khối trong thẻ
+  static const bg = Color(0xFFF4F7F6); // nền trang
   static const faint = Color(0xFFFAFAFA);
   static const white = Color(0xFFFFFFFF);
 }
@@ -27,45 +27,45 @@ abstract final class Mono {
 /// trạng thái xóa/lỗi, cảnh báo. Mọi nơi khác giữ đen-trắng-xám ([Mono]).
 abstract final class Semantic {
   // Không còn màu ngữ nghĩa: mọi trạng thái dùng đen/trắng/xám.
-  static const photos = Color(0xFF111111);
-  static const videos = Color(0xFF6B6B6B);
+  static const photos = Color(0xFF152D29);
+  static const videos = Color(0xFF61756F);
   static const other = Color(0xFFB4B4B4);
-  static const danger = Color(0xFF111111);
-  static const warning = Color(0xFF6B6B6B);
+  static const danger = Color(0xFF152D29);
+  static const warning = Color(0xFF61756F);
 }
 
 /// Bảng pastel cho trang chủ và màn quét: mỗi loại dữ liệu giữ một màu xuyên suốt
 /// (ảnh lime, video xanh dương, màn hình cam, quét tím). `*Bg` là nền nhạt, `*Deep`
 /// là chữ/icon đậm trên nền đó, còn lại là màu nhấn.
 abstract final class Pastel {
-  static const page = Color(0xFFF5F5F5);
-  static const ink = Color(0xFF111111);
+  static const page = Color(0xFFF4F7F6);
+  static const ink = Color(0xFF152D29);
   static const mute = Color(0xFF666666);
-  static const line = Color(0xFFE4E4E4);
+  static const line = Color(0xFFDFE9E5);
   static const track = Color(0xFFD6D6D6);
 
   // Tên giữ từ bảng pastel cũ để code dùng chung, nhưng mọi giá trị đều là đen/trắng/xám.
   static const lime = Color(0xFF8A8A8A);
-  static const limeGlow = Color(0xFFEDEDED);
-  static const limeBg = Color(0xFFF0F0F0);
+  static const limeGlow = Color(0xFFEAF0ED);
+  static const limeBg = Color(0xFFEAF2EE);
   static const limeBg2 = Color(0xFFE2E2E2);
-  static const limeDeep = Color(0xFF111111);
-  static const limeText = Color(0xFF111111);
+  static const limeDeep = Color(0xFF152D29);
+  static const limeText = Color(0xFF152D29);
   static const limeSub = Color(0xFF595959);
 
-  static const blue = Color(0xFF6B6B6B);
+  static const blue = Color(0xFF61756F);
   static const blueSoft = Color(0xFFBDBDBD);
   static const blueBg = Color(0xFFECECEC);
-  static const blueDeep = Color(0xFF111111);
+  static const blueDeep = Color(0xFF152D29);
 
   static const amber = Color(0xFFB4B4B4);
   static const amberBg = Color(0xFFF2F2F2);
-  static const amberDeep = Color(0xFF111111);
+  static const amberDeep = Color(0xFF152D29);
 
   static const lilac = Color(0xFF4A4A4A);
   static const lilacBg = Color(0xFFEEEEEE);
   static const lilacBg2 = Color(0xFFDEDEDE);
-  static const lilacDeep = Color(0xFF111111);
+  static const lilacDeep = Color(0xFF152D29);
   static const lilacSub = Color(0xFF595959);
 
   // Màn quét/dọn nền đen.
@@ -109,7 +109,7 @@ class AppColors extends ThemeExtension<AppColors> {
     stroke: Mono.stroke,
     text2: Mono.ink2,
     text3: Mono.ink3,
-    accent1: Mono.ink,
+    accent1: Color(0xFF13795B),
     accent2: Mono.ink2,
     accentSoft: Mono.mid,
     tint1: Color(0x14000000),
@@ -117,12 +117,12 @@ class AppColors extends ThemeExtension<AppColors> {
   );
 
   static const dark = AppColors(
-    surfaceAlt: Color(0xFF1C1C1C),
-    line: Color(0xFF2C2C2C),
-    stroke: Color(0xFF444444),
+    surfaceAlt: Color(0xFF20382B),
+    line: Color(0xFF2A4036),
+    stroke: Color(0xFF435F53),
     text2: Color(0xFFBDBDBD),
     text3: Color(0xFF9E9E9E),
-    accent1: Mono.white,
+    accent1: Color(0xFF8DDDB4),
     accent2: Color(0xFFBDBDBD),
     accentSoft: Color(0xFFBDBDBD),
     tint1: Color(0x24FFFFFF),
@@ -183,15 +183,16 @@ extension AppColorsX on BuildContext {
 ThemeData buildAppTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   final x = dark ? AppColors.dark : AppColors.light;
-  // Bảng màu đơn sắc: đen, xám, trắng. Khớp đúng PastelScheme để hai nguồn màu
+  // Đồng bộ nền và màu nhấn với PastelScheme để hai nguồn màu
   // không lệch nhau — widget lấy qua colorScheme và widget lấy qua PastelScheme
   // phải ra cùng một màu.
-  final bg = dark ? const Color(0xFF0A0A0A) : const Color(0xFFF5F5F5);
-  final surface = dark ? const Color(0xFF141414) : Mono.white;
-  final primary = dark ? const Color(0xFFF2F2F2) : Mono.ink;
+  final bg = dark ? const Color(0xFF0E1916) : const Color(0xFFF4F7F6);
+  final surface = dark ? const Color(0xFF172720) : Mono.white;
+  final primary = dark ? const Color(0xFF8DDDB4) : const Color(0xFF13795B);
   final onPrimary = dark ? Mono.ink : Mono.white;
-  final primaryContainer =
-      dark ? const Color(0xFF222222) : const Color(0xFFEDEDED);
+  final primaryContainer = dark
+      ? const Color(0xFF222222)
+      : const Color(0xFFEAF0ED);
   final ink = dark ? Mono.white : Mono.ink;
   final inkOn = dark ? Mono.ink : Mono.white;
 
@@ -205,7 +206,7 @@ ThemeData buildAppTheme(Brightness brightness) {
     onSecondaryContainer: primary,
     secondary: ink,
     onSecondary: inkOn,
-    error: ink,
+    error: const Color(0xFFBC4749),
     onError: inkOn,
     surface: surface,
     onSurface: ink,

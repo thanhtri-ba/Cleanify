@@ -65,7 +65,9 @@ class _ChiTietPageState extends State<ChiTietPage> {
     if (!mounted) return;
     Navigator.of(context).pop();
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(n == 0 ? 'Không xóa được ảnh nào.' : 'Đã xóa $n ảnh.')),
+      SnackBar(
+        content: Text(n == 0 ? 'Không xóa được ảnh nào.' : 'Đã xóa $n ảnh.'),
+      ),
     );
   }
 
@@ -107,8 +109,11 @@ class _ChiTietPageState extends State<ChiTietPage> {
                           border: Border.all(color: t.line),
                         ),
                         child: Center(
-                          child: AppIcon(AppIcons.chevronLeftRounded,
-                              size: 20, color: t.ink),
+                          child: AppIcon(
+                            AppIcons.chevronLeftRounded,
+                            size: 20,
+                            color: t.ink,
+                          ),
                         ),
                       ),
                     ),
@@ -132,6 +137,30 @@ class _ChiTietPageState extends State<ChiTietPage> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
                 children: [
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: t.limeBg,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.compare_outlined, color: t.limeText),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'So sánh ảnh và chọn bản bạn muốn giữ lại.',
+                            style: TextStyle(
+                              fontSize: 13,
+                              height: 1.5,
+                              color: t.limeText,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   LayoutBuilder(
                     builder: (context, box) => Stack(
                       children: [
@@ -142,7 +171,9 @@ class _ChiTietPageState extends State<ChiTietPage> {
                             top: 14,
                             child: Container(
                               height: 30,
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
                               decoration: BoxDecoration(
                                 color: t.accent,
                                 borderRadius: BorderRadius.circular(999),
@@ -182,7 +213,9 @@ class _ChiTietPageState extends State<ChiTietPage> {
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
-                                  color: i == _chon ? t.ink : Colors.transparent,
+                                  color: i == _chon
+                                      ? t.accent
+                                      : Colors.transparent,
                                   width: 2,
                                 ),
                               ),
@@ -196,10 +229,13 @@ class _ChiTietPageState extends State<ChiTietPage> {
                                       bottom: 0,
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
-                                            vertical: 2),
+                                          vertical: 2,
+                                        ),
                                         color: const Color(0x99111111),
                                         child: Text(
-                                          cos.toStringAsFixed(2).replaceAll('.', ','),
+                                          cos
+                                              .toStringAsFixed(2)
+                                              .replaceAll('.', ','),
                                           textAlign: TextAlign.center,
                                           style: const TextStyle(
                                             color: Colors.white,
@@ -225,17 +261,14 @@ class _ChiTietPageState extends State<ChiTietPage> {
                         _chon == _giu
                             ? 'ảnh đang giữ'
                             : e.exact
-                                ? 'trùng từng byte (SHA-256)'
-                                : e.modelCosine == null
-                                    ? '—'
-                                    : '${e.modelCosine!.toStringAsFixed(3).replaceAll('.', ',')}'
-                                        '  ·  ${cosineBand(e.modelCosine!)}'
+                            ? 'trùng từng byte (SHA-256)'
+                            : e.modelCosine == null
+                            ? '—'
+                            : '${e.modelCosine!.toStringAsFixed(3).replaceAll('.', ',')}'
+                                  '  ·  ${cosineBand(e.modelCosine!)}',
                       ),
                       ('Dung lượng', co == null ? '—' : dungLuong(co)),
-                      (
-                        'Độ phân giải',
-                        '${e.asset.width} × ${e.asset.height}'
-                      ),
+                      ('Độ phân giải', '${e.asset.width} × ${e.asset.height}'),
                       ('Chụp lúc', _gio(e.asset.createDateTime)),
                     ],
                   ),
@@ -252,7 +285,9 @@ class _ChiTietPageState extends State<ChiTietPage> {
                       'Xóa ${_anh.length - 1} ảnh còn lại'
                       '${byteXoa > 0 ? ' · ${dungLuong(byteXoa)}' : ''}',
                       style: const TextStyle(
-                          fontSize: 17, fontWeight: FontWeight.w600),
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                   if (_chon != _giu) ...[
@@ -267,8 +302,10 @@ class _ChiTietPageState extends State<ChiTietPage> {
                       ),
                       child: const Text(
                         'Giữ ảnh này thay vì ảnh đang giữ',
-                        style:
-                            TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
@@ -312,21 +349,24 @@ class _Bang extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(vertical: 13),
               decoration: BoxDecoration(
-                border: i == 0
-                    ? null
-                    : Border(top: BorderSide(color: t.line)),
+                border: i == 0 ? null : Border(top: BorderSide(color: t.line)),
               ),
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(dong[i].$1,
-                        style: TextStyle(fontSize: 14, color: t.mute)),
+                    child: Text(
+                      dong[i].$1,
+                      style: TextStyle(fontSize: 14, color: t.mute),
+                    ),
                   ),
-                  Text(dong[i].$2,
-                      style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: t.ink)),
+                  Text(
+                    dong[i].$2,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: t.ink,
+                    ),
+                  ),
                 ],
               ),
             ),

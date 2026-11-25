@@ -153,7 +153,27 @@ class HomePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Header(data: data, onSettings: onSettings),
-              const SizedBox(height: 18),
+              const SizedBox(height: 28),
+              Text(
+                data.phase == HomePhase.scanning
+                    ? 'Đang sắp xếp thư viện…'
+                    : data.phase == HomePhase.done
+                    ? 'Thư viện gọn hơn.\nThêm chỗ cho kỷ niệm.'
+                    : 'Giữ kỷ niệm.\nDọn những bản thừa.',
+                style: TextStyle(
+                  fontSize: 30,
+                  height: 1.18,
+                  letterSpacing: -1,
+                  fontWeight: FontWeight.w800,
+                  color: x.ink,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'Tìm ảnh trùng và gần giống trong thư viện của bạn.',
+                style: TextStyle(fontSize: 14, height: 1.5, color: x.mute),
+              ),
+              const SizedBox(height: 24),
               _HeroCard(
                 data: data,
                 onRescan: data.phase == HomePhase.done ? onScan : null,
@@ -177,6 +197,64 @@ class HomePage extends StatelessWidget {
               if (data.phase == HomePhase.done) ...[
                 const SizedBox(height: 14),
                 _AfterCleanCard(data: data),
+              ],
+              if (data.phase == HomePhase.idle) ...[
+                const SizedBox(height: 24),
+                Text(
+                  'THƯ VIỆN CỦA BẠN',
+                  style: TextStyle(
+                    fontSize: 11,
+                    letterSpacing: 1.6,
+                    fontWeight: FontWeight.w700,
+                    color: x.mute,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _LibraryTile(
+                        icon: Icons.photo_library_outlined,
+                        label: 'Ảnh',
+                        value: _soNguyen(data.photos),
+                        bg: x.limeBg,
+                        fg: x.limeText,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _LibraryTile(
+                        icon: Icons.videocam_outlined,
+                        label: 'Video',
+                        value: _soNguyen(data.videos),
+                        bg: x.blueBg,
+                        fg: x.blueText,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.verified_user_outlined,
+                      size: 18,
+                      color: x.accent,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Bạn luôn được xem và chọn ảnh trước khi xóa.',
+                        style: TextStyle(
+                          fontSize: 12,
+                          height: 1.5,
+                          color: x.mute,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ],
               if (data.phase != HomePhase.scanning) ...[
                 const SizedBox(height: 14),
@@ -217,8 +295,8 @@ class _Header extends StatelessWidget {
           child: Text(
             'Cleanify',
             style: TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.w700,
+              fontSize: 25,
+              fontWeight: FontWeight.w800,
               letterSpacing: -0.5,
               color: x.ink,
             ),
@@ -317,8 +395,19 @@ class _HeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [theme.colorScheme.surface, PastelScheme.of(context).limeBg],
+        ),
         border: Border.all(color: context.appColors.line),
+        boxShadow: [
+          BoxShadow(
+            color: PastelScheme.of(context).accent.withValues(alpha: 0.06),
+            blurRadius: 28,
+            offset: const Offset(0, 12),
+          ),
+        ],
         borderRadius: BorderRadius.circular(28),
       ),
       child: Column(
@@ -466,10 +555,10 @@ class _DialState extends State<_Dial> with SingleTickerProviderStateMixin {
   }
 
   double get _dich => switch (data.phase) {
-        HomePhase.idle => data.usedFraction,
-        HomePhase.scanning => data.scanFraction,
-        HomePhase.done => data.groupedFraction,
-      };
+    HomePhase.idle => data.usedFraction,
+    HomePhase.scanning => data.scanFraction,
+    HomePhase.done => data.groupedFraction,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -672,21 +761,24 @@ class _StageRow extends StatelessWidget {
           child: done
               ? AppIcon(AppIcons.check, size: 18, color: x.ink)
               : active
-                  ? const _ChamDang()
-                  : Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: x.track, width: 2),
-                      ),
-                    ),
+              ? const _ChamDang()
+              : Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: x.track, width: 2),
+                  ),
+                ),
         ),
         const SizedBox(width: 10),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-            color: mau,
+        Expanded(
+          flex: 2,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+              color: mau,
+            ),
           ),
         ),
         // Cùng lý do với thẻ nhóm: chữ bên phải phải co được, không thì hàng
@@ -822,9 +914,15 @@ class _PrimaryButton extends StatelessWidget {
           children: [
             AppIcon(icon, size: 20, color: x.onAccent, accent: x.onAccent),
             const SizedBox(width: 10),
-            Text(
-              label,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+            Flexible(
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ],
         ),
@@ -973,8 +1071,7 @@ class _AfterCleanCard extends StatelessWidget {
                     style: TextStyle(fontSize: 14, color: x.mute),
                   ),
                   const SizedBox(width: 8),
-                  AppIcon(AppIcons.arrowForwardRounded,
-                      size: 18, color: x.ink),
+                  AppIcon(AppIcons.arrowForwardRounded, size: 18, color: x.ink),
                   const SizedBox(width: 8),
                   Text(
                     _dungLuong(sau),
@@ -1053,4 +1150,42 @@ class _LastScanRow extends StatelessWidget {
 
   String _gio(DateTime t) =>
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+}
+
+class _LibraryTile extends StatelessWidget {
+  const _LibraryTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.bg,
+    required this.fg,
+  });
+  final IconData icon;
+  final String label, value;
+  final Color bg, fg;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(18),
+    decoration: BoxDecoration(
+      color: bg,
+      borderRadius: BorderRadius.circular(24),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: fg, size: 26),
+        const SizedBox(height: 20),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 25,
+            fontWeight: FontWeight.w800,
+            color: fg,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(label, style: TextStyle(fontSize: 13, color: fg)),
+      ],
+    ),
+  );
 }

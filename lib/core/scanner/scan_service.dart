@@ -1,8 +1,10 @@
-import 'dart:io' show Platform;
+import 'dart:convert';
+import 'dart:io' show File, Platform;
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:photo_manager/photo_manager.dart';
 
 import '../dino_engine.dart';
@@ -34,6 +36,21 @@ class ScanService extends ChangeNotifier {
   /// Đây là thứ duy nhất trong lần quét ghi đè đặc trưng của một ảnh, nên khi
   /// nghi gom sai thì đổi thành false là loại được một biến.
   static const bool thuXoayAnhLe = true;
+
+  /// Ngưỡng nhận một góc xoay trong [_suaAnhChupXoay].
+  ///
+  /// Thấp hơn [GroupingConfig.anyTimeCosine] có chủ ý. Đo trên máy thật
+  /// (21/11/2026), cosine cao nhất sau khi xoay:
+  ///
+  ///   khớp thật      0,9985 · 0,8873
+  ///   không khớp     0,7357 · 0,6975 · 0,6037 · 0,5802 · 0,1495 · 0,1134
+  ///
+  /// Giữa 0,89 và 0,74 là một khoảng trống rộng, nên 0,85 tách sạch hai bên.
+  /// Mức 0,94 cũ bỏ sót tấm 0,8873 — một ảnh chụp ngang cùng loạt.
+  ///
+  /// Nới ở đây ít rủi ro: chỉ áp cho ảnh ĐANG KHÔNG thuộc nhóm nào, và chỉ
+  /// nhét nó vào nhóm của đúng tấm nó khớp.
+  static const double nguongXoay = 0.85;
 
   PhaQuet pha = PhaQuet.chuaQuet;
   String? loi;
@@ -94,21 +111,55 @@ class ScanService extends ChangeNotifier {
   bool _dangGom = false;
   int _daApDung = 0;
 
-  /// Ngưỡng nối cặp ngoài loạt chụp, KHÁC NHAU theo nền.
+  /// Phanh chống nối lan, KHÁC NHAU theo nền.
   ///
   /// iOS có hai tín hiệu độc lập: cosine của DINOv2 và feature print của Apple
   /// Vision ([GroupingConfig.useVisionGate], `visionLimit` 1,10). Android chỉ
-  /// có cosine — `_vision()` trả rỗng nên `visionOk` luôn cho qua.
+  /// có cosine — `_vision()` trả rỗng nên `visionOk` luôn cho qua. Cùng ngưỡng
+  /// 0,90, iOS gom đúng còn Android gom lan thành một nhóm 23 ảnh (đo
+  /// 19/11/2026).
   ///
-  /// Đo ngày 19/11/2026: đặt 0,90 cho cả hai thì iOS gom đúng và gom thêm được
-  /// mấy cặp đáng lẽ phải chung nhóm, còn Android gom lan thành một nhóm 23
-  /// ảnh. Cùng một con số, hai kết quả, vì Android thiếu lớp canh thứ hai.
-  static double get _nguongNgoaiLoat => Platform.isIOS ? 0.90 : 0.94;
+  /// Bù cho Android bằng [GroupingConfig.meanGuard] thay vì nâng ngưỡng
+  /// cosine. Nhóm 23 ảnh đó hình thành vì MỘT cặp may mắn kéo hai cụm vào
+  /// nhau; `meanGuard` bắt cosine TRUNG BÌNH của mọi cặp chéo giữa hai nhóm
+  /// phải đạt mức này, nên một cặp lẻ không kéo nổi cả cụm. Loạt chụp thật thì
+  /// trung bình 0,9+ nên không bị chặn.
+  ///
+  /// Đã thử dHash làm tín hiệu thứ hai và bỏ: cặp ĐÁNG gom trong log lệch 105
+  /// bit, cặp đáng ngờ lệch 121 bit — hai mức nằm sát nhau, không tách được.
+  ///
+  /// KẾT LUẬN sau một tối dò (19-20/11/2026): trên Android, với chỉ một tín
+  /// hiệu, KHÔNG có ngưỡng nào vừa ý cả hai chiều.
+  ///
+  ///   0,90 -> gom lan, một nhóm 23 ảnh, kể cả khi siết meanGuard lên 0,78
+  ///   0,94 -> mấy loạt chụp đáng lẽ chung nhóm thì bị tách
+  ///
+  /// Chọn 0,94 vì hai lỗi KHÔNG ngang giá nhau trong một app dọn ảnh: gom
+  /// thừa dẫn tới xóa nhầm ảnh không phải bản sao, còn gom thiếu chỉ là bỏ sót
+  /// — khó chịu nhưng không mất gì.
+  ///
+  /// Muốn Android bằng iOS thì phải thêm một tín hiệu độc lập với embedding,
+  /// không phải chỉnh số. dHash đã thử và không dùng được: cặp đáng gom lệch
+  /// 105 bit, cặp đáng ngờ lệch 121 bit.
+  /// iOS hạ ngưỡng cặp đôi xuống 0,90 được vì còn feature print của Apple
+  /// Vision canh ([GroupingConfig.useVisionGate]); Android chỉ có cosine nên
+  /// giữ nguyên bộ mặc định.
+  ///
+  /// ĐỪNG siết meanGuard / memberFloor cho Android để chống gom lan. Đã thử
+  /// 0,78 và 0,80 ngày 20/11/2026: chúng chặn luôn ẢNH CHỤP XOAY mà
+  /// [_suaAnhChupXoay] vừa cứu được. Một tấm xoay khớp 0,98 với đúng một tấm
+  /// trong nhóm và chỉ 0,6-0,8 với các tấm còn lại, nên cosine TRUNG BÌNH của
+  /// nó tụt dưới meanGuard và lần nhập bị từ chối; `_prune` với memberFloor
+  /// cao thì đá nốt nó ra. Hai phanh đó không phân biệt được "ảnh lạ" với
+  /// "ảnh đúng nhưng chỉ giống một thành viên".
+  ///
+  /// Muốn chống gom lan trên Android thì phải thêm tín hiệu thứ hai, không
+  /// phải siết phanh — xem ghi chú ở cuối file.
+  static GroupingConfig get _nenTang => Platform.isIOS
+      ? const GroupingConfig(anyTimeCosine: 0.90)
+      : const GroupingConfig();
 
-  GroupingConfig get cauHinh => nguongMoi(
-    GroupingConfig(anyTimeCosine: _nguongNgoaiLoat),
-    nguong,
-  );
+  GroupingConfig get cauHinh => nguongMoi(_nenTang, nguong);
 
   bool get dangChay => pha == PhaQuet.dangQuet;
 
@@ -503,7 +554,7 @@ class ScanService extends ChangeNotifier {
       return;
     }
 
-    var daSua = 0;
+    final canNhap = <({int anh, int vao, double cos})>[];
     for (final i in le) {
       if (_huy) return;
       final bytes = await _anh[i].thumbnailDataWithOption(_tuyChonAnhNho());
@@ -518,6 +569,7 @@ class ScanService extends ChangeNotifier {
       if (hopLe.isEmpty) continue;
       final vectors = await model.embed(hopLe);
       var tot = -1.0;
+      var khop = -1;
       Float32List? thay;
       for (final v in vectors) {
         for (var j = 0; j < _dacTrung.length; j++) {
@@ -526,15 +578,16 @@ class ScanService extends ChangeNotifier {
           if (c > tot) {
             tot = c;
             thay = v;
+            khop = j;
           }
         }
       }
-      if (thay == null || tot < cauHinh.anyTimeCosine) {
+      if (thay == null || tot < nguongXoay) {
         // In cả khi KHÔNG đạt: con số này cho biết xoay về rồi còn thiếu bao
         // nhiêu, tức có phải chuyện xoay hay không.
         debugPrint(
           '[xoay] ${_anh[i].title ?? _dacTrung[i].id}: xoay rồi cos cao nhất '
-          '${tot.toStringAsFixed(4)} < ${cauHinh.anyTimeCosine} — bỏ qua',
+          '${tot.toStringAsFixed(4)} < $nguongXoay — bỏ qua',
         );
         continue;
       }
@@ -548,15 +601,54 @@ class ScanService extends ChangeNotifier {
         perceptualHash: cu.perceptualHash,
         contentHash: cu.contentHash,
       );
-      daSua++;
+      canNhap.add((anh: i, vao: khop, cos: tot));
       debugPrint(
         '[xoay] ${_anh[i].title ?? cu.id}: xoay lại thì cos lên '
-        '${tot.toStringAsFixed(4)} — thay embedding',
+        '${tot.toStringAsFixed(4)} với ${_anh[khop].title ?? _dacTrung[khop].id}',
       );
     }
-    if (daSua == 0) return;
+    if (canNhap.isEmpty) return;
     _daApDung = 0;
     await _gomLai();
+
+    // Gom lại xong mà vẫn lẻ thì NHÉT THẲNG vào nhóm của tấm nó khớp.
+    //
+    // Thay embedding rồi gom lại từ đầu là chưa đủ: tấm ảnh xoay khớp rất cao
+    // với ĐÚNG MỘT tấm trong nhóm và thấp hơn hẳn với các tấm còn lại, nên nó
+    // luôn chết ở `meanGuard` (cosine trung bình với cả nhóm) hoặc bị `_prune`
+    // đá ra vì lệch tâm nhóm. Hai phanh đó không phân biệt được "ảnh lạ" với
+    // "ảnh đúng nhưng chỉ giống một thành viên".
+    //
+    // Ở đây đã biết chắc nó khớp tấm nào và khớp bao nhiêu (≥ anyTimeCosine),
+    // nên không cần suy lại nữa. Chỉ nhét ảnh ĐANG LẺ, không đụng vào nhóm
+    // nào đã có, nên không thể làm hỏng kết quả sẵn có.
+    final daCoNhom = <String>{
+      for (final g in nhom)
+        for (final e in g.items) e.asset.id,
+    };
+    var daNhet = 0;
+    for (final c in canNhap) {
+      final id = _anh[c.anh].id;
+      if (daCoNhom.contains(id)) continue;
+      final dich = _anh[c.vao].id;
+      final g = nhom.indexWhere(
+        (x) => x.items.any((e) => e.asset.id == dich),
+      );
+      if (g < 0) continue;
+      nhom[g].items.add(
+        DuplicateItem(
+          _anh[c.anh],
+          exact: false,
+          similarity: c.cos * 100,
+          byModel: true,
+          modelCosine: c.cos,
+        ),
+      );
+      daCoNhom.add(id);
+      daNhet++;
+      debugPrint('[xoay] nhét ${_anh[c.anh].title ?? id} vào Nhóm ${g + 1}');
+    }
+    if (daNhet > 0) notifyListeners();
   }
 
   /// TẠM — với từng cặp nhóm, in cặp ảnh GIỐNG NHẤT giữa hai nhóm và điều
@@ -786,6 +878,52 @@ class ScanService extends ChangeNotifier {
   /// Mở thẳng trang quyền của app trong Cài đặt hệ thống. Đường thoát khi
   /// bảng chọn ảnh của hệ thống không mở được.
   Future<void> moCaiDatQuyen() => PhotoManager.openSetting();
+
+  /// Ghi đặc trưng của lần quét vừa rồi ra `dump.json` để đo ngoài thiết bị.
+  ///
+  /// Đúng định dạng `tool/eval_grouping.dart` đọc (xem `tool/README.md`):
+  /// mỗi ảnh một bản ghi id / taken / screenshot / hash / embedding / visual,
+  /// kèm `reference` rỗng để bạn tự điền nhóm đúng bằng tay.
+  ///
+  /// `id` ghi kèm tên file cho dễ gán nhãn — `tool` chỉ dùng nó làm khóa nên
+  /// đặt gì cũng được, miễn trùng khớp với `reference`.
+  ///
+  /// Trả về đường dẫn file. Trên Android nằm trong thư mục ngoài của app nên
+  /// `adb pull` lấy được ngay, không cần quyền gì thêm.
+  Future<String> xuatDump() async {
+    if (_dacTrung.isEmpty) throw StateError('Chưa có dữ liệu, hãy quét trước.');
+    final thuMuc = Platform.isAndroid
+        ? (await getExternalStorageDirectory() ??
+              await getApplicationDocumentsDirectory())
+        : await getApplicationDocumentsDirectory();
+    final file = File('${thuMuc.path}/dump.json');
+    final anhs = <Map<String, Object?>>[];
+    for (var i = 0; i < _dacTrung.length; i++) {
+      final f = _dacTrung[i];
+      anhs.add({
+        'id': _anh[i].title ?? f.id,
+        'taken': f.taken.toUtc().toIso8601String(),
+        'screenshot': f.screenshot,
+        'hash': f.contentHash,
+        'embedding': f.embedding.toList(),
+        'visual': f.visual.toList(),
+      });
+    }
+    // `reference` để trống: đây là phần người dùng duyệt bằng tay. Kèm sẵn
+    // cách gom hiện tại để có cái mà sửa thay vì gõ từ số không.
+    final goiY = [
+      for (final g in nhom)
+        [for (final e in g.items) (e.asset.title ?? e.asset.id)],
+    ];
+    await file.writeAsString(
+      const JsonEncoder.withIndent('  ').convert({
+        'photos': anhs,
+        'reference': <List<String>>[],
+        '_goiY_nhomHienTai': goiY,
+      }),
+    );
+    return file.path;
+  }
 
   /// Kích thước file đệm và phần dành cho Apple Vision (byte).
   Future<({int tong, int vision, int soAnh})> doDem() async {
