@@ -1,375 +1,259 @@
 import 'package:flutter/material.dart';
-import 'package:photo_manager/photo_manager.dart';
 
-import '../../core/platform/device_text.dart';
 import '../../core/scanner/scan_service.dart';
 import '../../core/scanner/scan_session.dart';
-import '../../theme/app_icon.dart';
-import '../../theme/app_icons.dart';
-import '../../theme/pastel_scheme.dart';
+import '../../theme/pal.dart';
 import '../shell/anh_nho.dart';
-import 'nhom_page.dart' show dungLuong;
+import '../shell/page_kit.dart';
+import 'nhom_chung.dart';
 
-/// Một nhóm, xem kỹ từng ảnh rồi quyết định giữ ảnh nào.
-///
-/// Trang toàn màn hình: đẩy với `RouteSettings(name: 'nodock')` để dock tự ẩn.
-class ChiTietPage extends StatefulWidget {
-  const ChiTietPage({
+String _sp(double x, [int d = 1]) => x.toStringAsFixed(d).replaceAll('.', ',');
+
+String _nhanBang(double c) {
+  if (c >= .99) return 'Rất giống';
+  if (c >= .94) return 'Giống';
+  if (c >= .90) return 'Khá giống';
+  if (c >= .73) return 'Hơi giống';
+  return 'Khác biệt';
+}
+
+/// Chi tiết một nhóm: ảnh lớn, dải chọn, bảng so sánh, và nút dọn.
+class GroupDetailPage extends StatefulWidget {
+  const GroupDetailPage({
     super.key,
     required this.service,
-    required this.nhom,
-    required this.thuTu,
+    required this.group,
+    required this.index,
   });
 
   final ScanService service;
-  final DuplicateGroup nhom;
-  final int thuTu;
+  final DuplicateGroup group;
+  final int index;
 
   @override
-  State<ChiTietPage> createState() => _ChiTietPageState();
+  State<GroupDetailPage> createState() => _GroupDetailPageState();
 }
 
-class _ChiTietPageState extends State<ChiTietPage> {
-  int _chon = 0;
-
-  /// Ảnh được giữ lại. Mặc định là ảnh đại diện (nhiều điểm ảnh nhất, cũ nhất).
+class _GroupDetailPageState extends State<GroupDetailPage> {
+  late List<DuplicateItem> _anh = List.of(widget.group.items);
+  int _dang = 0;
   int _giu = 0;
 
-  List<DuplicateItem> get _anh => widget.nhom.items;
+  DuplicateItem get _keeper => _anh[_giu];
 
-  Future<void> _xoaConLai() async {
-    final ds = <AssetEntity>[
+  double _cos(DuplicateItem it) => it.modelCosine ?? it.similarity ?? 1;
+
+  String _bangGiong(DuplicateItem it, int i) {
+    if (i == _giu) return 'ảnh giữ lại';
+    if (it.exact) return 'trùng từng byte (SHA-256)';
+    final c = _cos(it);
+    return '${c.toStringAsFixed(3).replaceAll('.', ',')}  ·  ${_nhanBang(c)}';
+  }
+
+  String _chupSau(DuplicateItem it) {
+    if (it.exact) return 'cùng lúc — bản sao';
+    final a = it.asset.createDateTime, b = _keeper.asset.createDateTime;
+    final giay = a.difference(b).inSeconds;
+    if (giay == 0) return 'ảnh đầu nhóm';
+    return '+$giay giây';
+  }
+
+  Future<void> _don() async {
+    final ds = [
       for (var i = 0; i < _anh.length; i++)
-        if (i != _giu) _anh[i].asset,
+        if (i != _giu) _anh[i],
     ];
-    if (ds.isEmpty) return;
-    final dong = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Xóa ${ds.length} ảnh?'),
-        content: Text('Giữ lại ảnh bạn đã chọn. ${deleteNote('ảnh')}'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Thôi'),
+    final ok = await xacNhanDon(context, widget.service, [
+      for (final it in ds) it.asset,
+    ]);
+    if (!ok || !mounted) return;
+    final daXoa = ds.map((e) => e.asset.id).toSet();
+    setState(() {
+      _anh = _anh.where((e) => !daXoa.contains(e.asset.id)).toList();
+      _giu = 0;
+      _dang = 0;
+    });
+    if (_anh.length < 2 && mounted) Navigator.of(context).maybePop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Pal.of(context);
+    final s = widget.service;
+    if (_anh.isEmpty) return const SizedBox.shrink();
+    final dang = _anh[_dang.clamp(0, _anh.length - 1)];
+    final khac = [
+      for (var i = 0; i < _anh.length; i++)
+        if (i != _giu) _anh[i],
+    ];
+    final tongMb = khac.fold<int>(
+      0,
+      (n, it) => n + (s.kichThuoc(it.asset.id) ?? 0),
+    );
+    return PaperPage(
+      children: [
+        ScreenTitle('Nhóm ${widget.index}', back: true),
+        AspectRatio(
+          aspectRatio: 1,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              AnhNho(dang.asset, canh: 360, banKinh: 24),
+              if (_dang == _giu)
+                Positioned(
+                  left: 14,
+                  top: 14,
+                  child: Container(
+                    height: 30,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: p.accent,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      'Giữ lại',
+                      style: TextStyle(
+                        color: p.onAccent,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Xóa'),
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 72,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: _anh.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (_, i) {
+              final sel = i == _dang;
+              return GestureDetector(
+                onTap: () => setState(() => _dang = i),
+                child: Container(
+                  width: 72,
+                  height: 72,
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: sel ? p.ink : Colors.transparent,
+                      width: 2,
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        AnhNho(_anh[i].asset, canh: 72, banKinh: 14),
+                        if (i != _giu)
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(vertical: 3),
+                              alignment: Alignment.center,
+                              color: const Color(0x99111111),
+                              child: Text(
+                                _sp(_cos(_anh[i]), 2),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 16),
+        PalCard(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+          radius: 20,
+          child: Column(
+            children: [
+              _Row('Độ giống với ảnh giữ lại', _bangGiong(dang, _dang), p),
+              _Row('Dung lượng', _mb(s.kichThuoc(dang.asset.id)), p),
+              _Row(
+                'Độ phân giải',
+                '${dang.asset.width} × ${dang.asset.height}',
+                p,
+              ),
+              _Row('Chụp sau ảnh đầu', _chupSau(dang), p),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        PrimaryBtn(
+          label: khac.isEmpty
+              ? 'Không còn ảnh để xóa'
+              : 'Xóa ${khac.length} ảnh còn lại · ${_sp(tongMb / (1024 * 1024), 2)} MB',
+          icon: 'thung',
+          onTap: khac.isEmpty ? null : _don,
+        ),
+        if (_dang != _giu) ...[
+          const SizedBox(height: 12),
+          GhostBtn(
+            label: 'Giữ ảnh này thay vì ảnh đầu',
+            onTap: () => setState(() => _giu = _dang),
           ),
         ],
-      ),
-    );
-    if (dong != true || !mounted) return;
-    final n = await widget.service.xoa(ds);
-    if (!mounted) return;
-    Navigator.of(context).pop();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(n == 0 ? 'Không xóa được ảnh nào.' : 'Đã xóa $n ảnh.'),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    if (_chon >= _anh.length) _chon = 0;
-    if (_giu >= _anh.length) _giu = 0;
-    final e = _anh[_chon];
-    final co = widget.service.kichThuoc(e.asset.id);
-
-    var byteXoa = 0;
-    for (var i = 0; i < _anh.length; i++) {
-      if (i == _giu) continue;
-      byteXoa += widget.service.kichThuoc(_anh[i].asset.id) ?? 0;
-    }
-
-    return Scaffold(
-      backgroundColor: t.page,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              child: Row(
-                children: [
-                  Semantics(
-                    button: true,
-                    label: 'Quay lại',
-                    child: InkWell(
-                      onTap: () => Navigator.of(context).maybePop(),
-                      customBorder: const CircleBorder(),
-                      child: Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: t.card,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: t.line),
-                        ),
-                        child: Center(
-                          child: AppIcon(
-                            AppIcons.chevronLeftRounded,
-                            size: 20,
-                            color: t.ink,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      'Nhóm ${widget.thuTu}',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.4,
-                        color: t.ink,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 16),
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: t.limeBg,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.compare_outlined, color: t.limeText),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            'So sánh ảnh và chọn bản bạn muốn giữ lại.',
-                            style: TextStyle(
-                              fontSize: 13,
-                              height: 1.5,
-                              color: t.limeText,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  LayoutBuilder(
-                    builder: (context, box) => Stack(
-                      children: [
-                        AnhNho(e.asset, canh: box.maxWidth, banKinh: 24),
-                        if (_chon == _giu)
-                          Positioned(
-                            left: 14,
-                            top: 14,
-                            child: Container(
-                              height: 30,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                              ),
-                              decoration: BoxDecoration(
-                                color: t.accent,
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Giữ lại',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: t.onAccent,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    height: 76,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: _anh.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 8),
-                      itemBuilder: (context, i) {
-                        final cos = _anh[i].modelCosine;
-                        return Semantics(
-                          button: true,
-                          selected: i == _chon,
-                          label: 'Ảnh ${i + 1}',
-                          child: GestureDetector(
-                            onTap: () => setState(() => _chon = i),
-                            child: Container(
-                              padding: const EdgeInsets.all(2),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16),
-                                border: Border.all(
-                                  color: i == _chon
-                                      ? t.accent
-                                      : Colors.transparent,
-                                  width: 2,
-                                ),
-                              ),
-                              child: Stack(
-                                children: [
-                                  AnhNho(_anh[i].asset, canh: 68, banKinh: 12),
-                                  if (i != _giu && cos != null)
-                                    Positioned(
-                                      left: 0,
-                                      right: 0,
-                                      bottom: 0,
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 2,
-                                        ),
-                                        color: const Color(0x99111111),
-                                        child: Text(
-                                          cos
-                                              .toStringAsFixed(2)
-                                              .replaceAll('.', ','),
-                                          textAlign: TextAlign.center,
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  _Bang(
-                    dong: [
-                      (
-                        'Độ giống với ảnh giữ lại',
-                        _chon == _giu
-                            ? 'ảnh đang giữ'
-                            : e.exact
-                            ? 'trùng từng byte (SHA-256)'
-                            : e.modelCosine == null
-                            ? '—'
-                            : '${e.modelCosine!.toStringAsFixed(3).replaceAll('.', ',')}'
-                                  '  ·  ${cosineBand(e.modelCosine!)}',
-                      ),
-                      ('Dung lượng', co == null ? '—' : dungLuong(co)),
-                      ('Độ phân giải', '${e.asset.width} × ${e.asset.height}'),
-                      ('Chụp lúc', _gio(e.asset.createDateTime)),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  FilledButton(
-                    onPressed: _xoaConLai,
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(58),
-                      shape: const StadiumBorder(),
-                      backgroundColor: t.accent,
-                      foregroundColor: t.onAccent,
-                    ),
-                    child: Text(
-                      'Xóa ${_anh.length - 1} ảnh còn lại'
-                      '${byteXoa > 0 ? ' · ${dungLuong(byteXoa)}' : ''}',
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  if (_chon != _giu) ...[
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      onPressed: () => setState(() => _giu = _chon),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(52),
-                        shape: const StadiumBorder(),
-                        foregroundColor: t.ink,
-                        side: BorderSide(color: t.track),
-                      ),
-                      child: const Text(
-                        'Giữ ảnh này thay vì ảnh đang giữ',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 12),
-                  Text(
-                    'Mặc định giữ ảnh nhiều điểm ảnh nhất, cũ nhất trong nhóm.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, height: 1.45, color: t.mute),
-                  ),
-                ],
-              ),
-            ),
-          ],
+        const SizedBox(height: 14),
+        Text(
+          'Ảnh giữ lại mặc định là bản có chất lượng tốt nhất trong nhóm. Bạn có thể đổi trước khi dọn.',
+          style: TextStyle(fontSize: 12, height: 1.5, color: p.mute),
         ),
-      ),
+      ],
     );
   }
 
-  static String _gio(DateTime t) =>
-      '${t.day}/${t.month}/${t.year}, '
-      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}'
-      ':${t.second.toString().padLeft(2, '0')}';
+  String _mb(int? bytes) =>
+      bytes == null ? '—' : '${_sp(bytes / (1024 * 1024), 2)} MB';
 }
 
-class _Bang extends StatelessWidget {
-  const _Bang({required this.dong});
-  final List<(String, String)> dong;
+class _Row extends StatelessWidget {
+  const _Row(this.ten, this.gia, this.p);
+
+  final String ten, gia;
+  final Pal p;
 
   @override
   Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18),
+      padding: const EdgeInsets.symmetric(vertical: 13),
       decoration: BoxDecoration(
-        color: t.card,
-        borderRadius: BorderRadius.circular(20),
+        border: Border(top: BorderSide(color: p.line)),
       ),
-      child: Column(
+      child: Row(
         children: [
-          for (var i = 0; i < dong.length; i++)
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 13),
-              decoration: BoxDecoration(
-                border: i == 0 ? null : Border(top: BorderSide(color: t.line)),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      dong[i].$1,
-                      style: TextStyle(fontSize: 14, color: t.mute),
-                    ),
-                  ),
-                  Text(
-                    dong[i].$2,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: t.ink,
-                    ),
-                  ),
-                ],
+          Expanded(
+            child: Text(ten, style: TextStyle(fontSize: 14, color: p.mute)),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              gia,
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: p.ink,
               ),
             ),
+          ),
         ],
       ),
     );

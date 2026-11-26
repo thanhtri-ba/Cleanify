@@ -23,4 +23,4 @@ String get trashNote => Platform.isIOS
 String deleteNote(String noun) => Platform.isIOS
     ? 'iOS sẽ hỏi xác nhận lần nữa; $noun vào mục Đã xóa gần đây 30 ngày.'
     : 'Máy có thể hỏi xác nhận lần nữa; $noun bị xóa khỏi thư viện, '
-        'thường không khôi phục được.';
+          'thường không khôi phục được.';

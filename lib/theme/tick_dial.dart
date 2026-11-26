@@ -7,12 +7,13 @@ import 'app_theme.dart';
 /// Đồng hồ vạch nửa vòng. [parts] là các đoạn màu nối nhau từ trái (tỷ lệ 0..1 so với
 /// toàn vòng); phần còn lại là vạch xám. [reveal] 0..1 để vạch hiện dần theo thứ tự.
 class TickDial extends StatelessWidget {
-  const TickDial(
-      {super.key,
-      required this.parts,
-      this.reveal = 1,
-      this.height = 88,
-      this.track = Pastel.track});
+  const TickDial({
+    super.key,
+    required this.parts,
+    this.reveal = 1,
+    this.height = 88,
+    this.track = Pastel.track,
+  });
   final List<(double, Color)> parts;
   final double reveal;
   final double height;
@@ -20,10 +21,10 @@ class TickDial extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: height,
-        width: double.infinity,
-        child: CustomPaint(painter: _TickPainter(parts, reveal, track)),
-      );
+    height: height,
+    width: double.infinity,
+    child: CustomPaint(painter: _TickPainter(parts, reveal, track)),
+  );
 }
 
 class _TickPainter extends CustomPainter {
@@ -66,8 +67,11 @@ class _TickPainter extends CustomPainter {
       p
         ..color = color
         ..strokeWidth = (big ? 2.6 : 1.7) * k.clamp(0.8, 1.4);
-      canvas.drawLine(Offset(cx + ra * math.cos(a), cy - ra * math.sin(a)),
-          Offset(cx + r2 * math.cos(a), cy - r2 * math.sin(a)), p);
+      canvas.drawLine(
+        Offset(cx + ra * math.cos(a), cy - ra * math.sin(a)),
+        Offset(cx + r2 * math.cos(a), cy - r2 * math.sin(a)),
+        p,
+      );
     }
   }
 
@@ -106,23 +110,30 @@ class TickRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: size,
-        height: size,
-        child: CustomPaint(
-          painter: _RingPainter(parts, reveal, track, sweep, sweepColor),
-          child: child == null
-              ? null
-              : Padding(
-                  padding: EdgeInsets.all(size * 0.22),
-                  child: Center(
-                      child: FittedBox(fit: BoxFit.scaleDown, child: child)),
-                ),
-        ),
-      );
+    width: size,
+    height: size,
+    child: CustomPaint(
+      painter: _RingPainter(parts, reveal, track, sweep, sweepColor),
+      child: child == null
+          ? null
+          : Padding(
+              padding: EdgeInsets.all(size * 0.22),
+              child: Center(
+                child: FittedBox(fit: BoxFit.scaleDown, child: child),
+              ),
+            ),
+    ),
+  );
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter(this.parts, this.reveal, this.track, this.sweep, this.sweepColor);
+  _RingPainter(
+    this.parts,
+    this.reveal,
+    this.track,
+    this.sweep,
+    this.sweepColor,
+  );
   final List<(double, Color)> parts;
   final double reveal;
   final Color track;
@@ -173,15 +184,24 @@ class _RingPainter extends CustomPainter {
         if (d > 0.5) d = 1 - d;
         if (d < _beRong) {
           final manh = 1 - d / _beRong;
-          final dinh = sweepColor ?? (daChay ? track : parts.isEmpty ? track : parts.first.$2);
+          final dinh =
+              sweepColor ??
+              (daChay
+                  ? track
+                  : parts.isEmpty
+                  ? track
+                  : parts.first.$2);
           color = Color.lerp(color, dinh, manh * 0.85)!;
           keoDai = manh * size.width * 0.035;
         }
       }
 
       p.color = color;
-      canvas.drawLine(c + Offset(math.cos(a), math.sin(a)) * (r1 - keoDai),
-          c + Offset(math.cos(a), math.sin(a)) * ro, p);
+      canvas.drawLine(
+        c + Offset(math.cos(a), math.sin(a)) * (r1 - keoDai),
+        c + Offset(math.cos(a), math.sin(a)) * ro,
+        p,
+      );
     }
   }
 

@@ -163,6 +163,22 @@ class ScanService extends ChangeNotifier {
 
   bool get dangChay => pha == PhaQuet.dangQuet;
 
+  /// Ảnh người dùng tự đánh dấu bảo vệ: không bao giờ bị dọn, kể cả khi bấm
+  /// "xóa tất cả ảnh còn lại". Sống theo phiên, không ghi ra đĩa.
+  final Set<String> anhBaoVe = <String>{};
+
+  bool duocBaoVe(String id) => anhBaoVe.contains(id);
+
+  void doiBaoVe(String id) {
+    if (!anhBaoVe.remove(id)) anhBaoVe.add(id);
+    notifyListeners();
+  }
+
+  /// Ảnh vừa đọc xong. Màn quét lấy nó làm ảnh xem trước, để người dùng thấy
+  /// máy đang thực sự đọc ảnh của mình chứ không chỉ thấy một con số nhảy.
+  AssetEntity? get anhVuaQuet => _anh.isEmpty ? null : _anh.last;
+  List<AssetEntity> get tatCaAnh => List.unmodifiable(_anh);
+
   DateTime? _batDau;
 
   /// Thời gian quét còn lại, ước từ tốc độ thật của chính máy này.
@@ -181,8 +197,7 @@ class ScanService extends ChangeNotifier {
   }
 
   /// Số ảnh nằm trong một nhóm nào đó.
-  int get anhTrongNhom =>
-      nhom.fold(0, (n, g) => n + g.items.length);
+  int get anhTrongNhom => nhom.fold(0, (n, g) => n + g.items.length);
 
   /// Số ảnh xóa được nếu mỗi nhóm giữ lại một ảnh.
   int get anhXoaDuoc => nhom.fold(0, (n, g) => n + g.items.length - 1);
@@ -213,8 +228,10 @@ class ScanService extends ChangeNotifier {
   }
 
   /// Nhóm mà mọi ảnh đều trùng từng byte với ảnh đại diện.
-  List<DuplicateGroup> get nhomTrungTuyetDoi =>
-      [for (final g in nhom) if (g.allExact) g];
+  List<DuplicateGroup> get nhomTrungTuyetDoi => [
+    for (final g in nhom)
+      if (g.allExact) g,
+  ];
 
   void huy() {
     _huy = true;
@@ -225,6 +242,105 @@ class ScanService extends ChangeNotifier {
   void doiTamDung() {
     tamDung = !tamDung;
     notifyListeners();
+  }
+
+  /// Ảnh, nhóm và dung lượng của lần quét hiện tại, dưới dạng dữ liệu JSON.
+  /// Dùng để lưu xuống máy; [khoiPhuc] nạp lại đúng những thứ này.
+  Map<String, dynamic> anhChup() => {
+    'tong': tongAnh,
+    'anh': [
+      for (final a in _anh) {'id': a.id, 'w': a.width, 'h': a.height, 't': a.typeInt},
+    ],
+    'nhom': [
+      for (final g in nhom)
+        {
+          'kind': g.kind.name,
+          'items': [
+            for (final e in g.items)
+              {
+                'id': e.asset.id,
+                'exact': e.exact,
+                'sim': e.similarity,
+                'model': e.byModel,
+                'goc': e.viaOriginal,
+                'cos': e.modelCosine,
+                'ham': e.pdqHamming,
+              },
+          ],
+        },
+    ],
+    'kichThuoc': _kichThuoc,
+    'baoVe': anhBaoVe.toList(),
+  };
+
+  /// Nạp lại một lần quét đã lưu, để thư viện hiện ảnh sau khi mở app lại.
+  /// Trả về false nếu dữ liệu không dùng được; khi đó app vẫn ở trạng thái chưa quét.
+  bool khoiPhuc(Map<String, dynamic> s) {
+    if (pha == PhaQuet.dangQuet) return false;
+    try {
+      final theoId = <String, AssetEntity>{};
+      final anh = <AssetEntity>[];
+      for (final m in (s['anh'] as List).cast<Map>()) {
+        final a = AssetEntity(
+          id: m['id'] as String,
+          typeInt: m['t'] as int,
+          width: m['w'] as int,
+          height: m['h'] as int,
+        );
+        theoId[a.id] = a;
+        anh.add(a);
+      }
+      final gs = <DuplicateGroup>[];
+      for (final g in (s['nhom'] as List).cast<Map>()) {
+        final items = <DuplicateItem>[];
+        for (final e in (g['items'] as List).cast<Map>()) {
+          final a = theoId[e['id']];
+          if (a == null) continue; // Ảnh không còn trong dữ liệu đã lưu.
+          items.add(
+            DuplicateItem(
+              a,
+              exact: e['exact'] as bool,
+              similarity: (e['sim'] as num?)?.toDouble(),
+              byModel: e['model'] as bool,
+              viaOriginal: e['goc'] as bool,
+              modelCosine: (e['cos'] as num?)?.toDouble(),
+              pdqHamming: e['ham'] as int?,
+            ),
+          );
+        }
+        if (items.length >= 2) {
+          gs.add(
+            DuplicateGroup(
+              items,
+              kind: GroupKind.values.byName(g['kind'] as String),
+            ),
+          );
+        }
+      }
+      if (anh.isEmpty) return false;
+      _anh
+        ..clear()
+        ..addAll(anh);
+      _kichThuoc
+        ..clear()
+        ..addAll({
+          for (final e in (s['kichThuoc'] as Map).entries)
+            e.key as String: (e.value as num).toInt(),
+        });
+      anhBaoVe
+        ..clear()
+        ..addAll((s['baoVe'] as List).cast<String>());
+      nhom = gs;
+      tongAnh = s['tong'] as int;
+      daQuet = tongAnh;
+      khongDocDuoc = 0;
+      loi = null;
+      pha = PhaQuet.xong;
+      notifyListeners();
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<void> quet() async {
@@ -271,8 +387,10 @@ class ScanService extends ChangeNotifier {
           '$gioiHanAnh ảnh.',
         );
       }
-      final assets =
-          await album.first.getAssetListRange(start: 0, end: soLuong);
+      final assets = await album.first.getAssetListRange(
+        start: 0,
+        end: soLuong,
+      );
       tongAnh = assets.length;
       buoc = 1;
       notifyListeners();
@@ -329,62 +447,63 @@ class ScanService extends ChangeNotifier {
         // catch ngoài cùng, nên quay lại app là thấy màn báo lỗi và mất sạch
         // kết quả của mấy trăm ảnh đã xử lý xong.
         try {
-        if (chuaCoTrongDem.isNotEmpty) {
-          // Feature print là API của Apple Vision, Android không có. Thiếu nó
-          // thì gom bằng cosine + thời gian như thường: `useVisionGate` chỉ
-          // chặn khi cả hai ảnh ĐỀU có vector này.
-          final visionTho = Platform.isIOS
-              ? await _vision(chuaCoTrongDem)
-              : const <String, Uint8List>{};
-          // Cắt giữa thành vuông (fill) thay vì co méo tỉ lệ, và lấy bản chất
-          // lượng cao thay vì bản tạm của opportunistic.
-          final bytes = await Future.wait(
-            chuaCoTrongDem.map(
-              (a) => a.thumbnailDataWithOption(_tuyChonAnhNho()),
-            ),
-          );
-          final dauVao = await dinoPreprocessBatch(
-            bytes,
-            kho: [
-              for (final a in chuaCoTrongDem)
-                (w: a.width, h: a.height, orientation: a.orientation),
-            ],
-          );
-          final hopLe = <int>[
-            for (var i = 0; i < chuaCoTrongDem.length; i++)
-              if (dauVao[i].input != null) i,
-          ];
-          if (hopLe.isNotEmpty) {
-            final vectors =
-                await model.embed([for (final i in hopLe) dauVao[i].input!]);
-            for (var k = 0; k < hopLe.length; k++) {
-              final i = hopLe[k];
-              final a = chuaCoTrongDem[i];
-              final data = visionTho[a.id];
-              var visual = Float32List(0);
-              if (data != null && data.lengthInBytes % 4 == 0) {
-                final view = ByteData.sublistView(data);
-                visual = Float32List(data.lengthInBytes ~/ 4);
-                for (var j = 0; j < visual.length; j++) {
-                  visual[j] = view.getFloat32(j * 4, Endian.little);
+          if (chuaCoTrongDem.isNotEmpty) {
+            // Feature print là API của Apple Vision, Android không có. Thiếu nó
+            // thì gom bằng cosine + thời gian như thường: `useVisionGate` chỉ
+            // chặn khi cả hai ảnh ĐỀU có vector này.
+            final visionTho = Platform.isIOS
+                ? await _vision(chuaCoTrongDem)
+                : const <String, Uint8List>{};
+            // Cắt giữa thành vuông (fill) thay vì co méo tỉ lệ, và lấy bản chất
+            // lượng cao thay vì bản tạm của opportunistic.
+            final bytes = await Future.wait(
+              chuaCoTrongDem.map(
+                (a) => a.thumbnailDataWithOption(_tuyChonAnhNho()),
+              ),
+            );
+            final dauVao = await dinoPreprocessBatch(
+              bytes,
+              kho: [
+                for (final a in chuaCoTrongDem)
+                  (w: a.width, h: a.height, orientation: a.orientation),
+              ],
+            );
+            final hopLe = <int>[
+              for (var i = 0; i < chuaCoTrongDem.length; i++)
+                if (dauVao[i].input != null) i,
+            ];
+            if (hopLe.isNotEmpty) {
+              final vectors = await model.embed([
+                for (final i in hopLe) dauVao[i].input!,
+              ]);
+              for (var k = 0; k < hopLe.length; k++) {
+                final i = hopLe[k];
+                final a = chuaCoTrongDem[i];
+                final data = visionTho[a.id];
+                var visual = Float32List(0);
+                if (data != null && data.lengthInBytes % 4 == 0) {
+                  final view = ByteData.sublistView(data);
+                  visual = Float32List(data.lengthInBytes ~/ 4);
+                  for (var j = 0; j < visual.length; j++) {
+                    visual[j] = view.getFloat32(j * 4, Endian.little);
+                  }
+                } else {
+                  thieuVision++;
                 }
-              } else {
-                thieuVision++;
+                final item = PhotoFeatures(
+                  id: a.id,
+                  embedding: vectors[k],
+                  visual: visual,
+                  taken: a.createDateTime,
+                  screenshot: isScreenshotAsset(a),
+                  perceptualHash: dauVao[i].hash,
+                );
+                _anh.add(a);
+                _dacTrung.add(item);
+                cache.put(item);
               }
-              final item = PhotoFeatures(
-                id: a.id,
-                embedding: vectors[k],
-                visual: visual,
-                taken: a.createDateTime,
-                screenshot: isScreenshotAsset(a),
-                perceptualHash: dauVao[i].hash,
-              );
-              _anh.add(a);
-              _dacTrung.add(item);
-              cache.put(item);
             }
           }
-        }
         } catch (e) {
           // Giữ nguyên những ảnh đã xong, bỏ qua lô này.
           debugPrint('[quet] bỏ lô ${dau ~/ coLo}: $e');
@@ -476,7 +595,9 @@ class ScanService extends ChangeNotifier {
     );
     _inViSaoKhongNhap();
     for (final a in roi.take(5)) {
-      debugPrint('[gom] RƠI trước khi gom (không đọc được): ${a.title ?? a.id}');
+      debugPrint(
+        '[gom] RƠI trước khi gom (không đọc được): ${a.title ?? a.id}',
+      );
     }
     final moiNhat = List.of(_anh)
       ..sort((x, y) => y.createDateTime.compareTo(x.createDateTime));
@@ -563,9 +684,7 @@ class ScanService extends ChangeNotifier {
         continue;
       }
       final quay = await dinoPreprocessRotations(bytes);
-      final hopLe = [
-        for (final t in quay) ?t,
-      ];
+      final hopLe = [for (final t in quay) ?t];
       if (hopLe.isEmpty) continue;
       final vectors = await model.embed(hopLe);
       var tot = -1.0;
@@ -631,9 +750,7 @@ class ScanService extends ChangeNotifier {
       final id = _anh[c.anh].id;
       if (daCoNhom.contains(id)) continue;
       final dich = _anh[c.vao].id;
-      final g = nhom.indexWhere(
-        (x) => x.items.any((e) => e.asset.id == dich),
-      );
+      final g = nhom.indexWhere((x) => x.items.any((e) => e.asset.id == dich));
       if (g < 0) continue;
       nhom[g].items.add(
         DuplicateItem(
@@ -689,16 +806,19 @@ class ScanService extends ChangeNotifier {
         final phut = a.taken.difference(b.taken).abs().inMinutes;
         final String vi;
         if (a.screenshot != b.screenshot) {
-          vi = 'LỆCH CỜ screenshot (${a.screenshot}/${b.screenshot}) '
+          vi =
+              'LỆCH CỜ screenshot (${a.screenshot}/${b.screenshot}) '
               '-> hai danh sách riêng, không bao giờ so chéo';
         } else if (tot < c.anyTimeCosine) {
           vi = 'cosine < anyTimeCosine ${c.anyTimeCosine}';
         } else if (tot < c.anyTimeStrongCosine &&
             phut > c.anyTimeWindow.inMinutes) {
-          vi = 'cosine < anyTimeStrongCosine ${c.anyTimeStrongCosine} '
+          vi =
+              'cosine < anyTimeStrongCosine ${c.anyTimeStrongCosine} '
               'mà lệch > anyTimeWindow ${c.anyTimeWindow.inMinutes} phút';
         } else {
-          vi = 'đủ điều kiện nối -> bị meanGuard ${c.meanGuard} '
+          vi =
+              'đủ điều kiện nối -> bị meanGuard ${c.meanGuard} '
               'hoặc _prune memberFloor ${c.memberFloor} cắt';
         }
         capNhom.add((g: g + 1, h: h + 1, cos: tot, phut: phut));
@@ -787,9 +907,7 @@ class ScanService extends ChangeNotifier {
     if (_dangGom || _dacTrung.length < 2) return;
     if (_dacTrung.length <= _daApDung) return;
     _dangGom = true;
-    _gomLai()
-        .catchError((Object _) {})
-        .whenComplete(() => _dangGom = false);
+    _gomLai().catchError((Object _) {}).whenComplete(() => _dangGom = false);
   }
 
   Future<void> _gomLai() async {
@@ -952,7 +1070,10 @@ class ScanService extends ChangeNotifier {
     yeuThichDaGiu = 0;
     if (baoVeYeuThich) {
       final truoc = ds.length;
-      ds = [for (final a in ds) if (!a.isFavorite) a];
+      ds = [
+        for (final a in ds)
+          if (!a.isFavorite) a,
+      ];
       yeuThichDaGiu = truoc - ds.length;
     }
     if (ds.isEmpty) {

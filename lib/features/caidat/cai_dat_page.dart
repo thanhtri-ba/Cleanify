@@ -1,60 +1,402 @@
 import 'package:flutter/material.dart';
 
-import '../../core/dino_engine.dart' show dinoSize;
 import '../../core/scanner/scan_service.dart';
 import '../../theme/appearance.dart';
-import '../../theme/pastel_scheme.dart';
-import '../chandoan/man_chan_doan.dart';
-import '../nhom/nhom_page.dart' show dungLuong, mucGom, mucTu, moTaNguong;
+import '../../theme/paper.dart';
+import '../../theme/pal.dart';
+import '../onboarding/gioi_thieu.dart';
+import 'chuyen_ngay_dem.dart';
 import '../shell/page_kit.dart';
 
-class CaiDatPage extends StatelessWidget {
-  const CaiDatPage({super.key, required this.service});
-  final ScanService service;
+String _sp(double x, [int d = 1]) => x.toStringAsFixed(d).replaceAll('.', ',');
+
+/// Hộp chọn khung cảnh trượt từ trái, giống `.scenery-picker`.
+Future<void> moChonKhungCanh(BuildContext context) {
+  return showGeneralDialog<void>(
+    context: context,
+    barrierDismissible: true,
+    barrierLabel: 'Đóng',
+    barrierColor: const Color(0x88242019),
+    transitionDuration: const Duration(milliseconds: 380),
+    pageBuilder: (ctx, _, _) =>
+        const Align(alignment: Alignment.centerLeft, child: _KhungCanhPicker()),
+    transitionBuilder: (ctx, anim, _, child) => SlideTransition(
+      position: Tween<Offset>(
+        begin: const Offset(-1, 0),
+        end: Offset.zero,
+      ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
+      child: child,
+    ),
+  );
+}
+
+class _KhungCanhPicker extends StatelessWidget {
+  const _KhungCanhPicker();
+
+  static const _ten = {
+    'town': 'Phố kỷ niệm',
+    'japan': 'Nắng Nhật Bản',
+    'tram': 'Phố cổ châu Âu',
+    'railway': 'Chuyến tàu mùa hạ',
+  };
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: Listenable.merge([service, Appearance.mode]),
-      builder: (context, _) {
-        final t = PastelScheme.of(context);
-        final r = service.baoCao;
-        return PageScaffold(
-          title: 'Cài đặt',
-          subtitle: 'Cleanify theo cách của bạn.',
-          showBack: false,
-          children: [
-            GlassCard(
-              padding: const EdgeInsets.all(20),
-              child: Row(
+    final p = Pal.of(context);
+    final rong = MediaQuery.sizeOf(context).width;
+    final ds = Sceneries.all.where((x) => _ten.containsKey(x.id)).toList();
+    return ValueListenableBuilder<String>(
+      valueListenable: Sceneries.chon,
+      builder: (_, cur, _) => Material(
+        color: Colors.transparent,
+        child: Container(
+          width: rong * .84 > 330 ? 330 : rong * .84,
+          height: double.infinity,
+          padding: EdgeInsets.fromLTRB(
+            22,
+            MediaQuery.paddingOf(context).top + 18,
+            22,
+            22,
+          ),
+          decoration: BoxDecoration(
+            color: p.card,
+            borderRadius: const BorderRadius.horizontal(
+              right: Radius.circular(26),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: t.limeBg,
-                      borderRadius: BorderRadius.circular(16),
+                  Text(
+                    'Khung cảnh',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -.7,
+                      color: p.ink,
                     ),
-                    child: Icon(Icons.shield_outlined, color: t.limeText),
                   ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Kỷ niệm của bạn, riêng tư.',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: t.ink,
+                  const Spacer(),
+                  RoundBtn(
+                    icon: 'dong',
+                    label: 'Đóng',
+                    size: 34,
+                    onTap: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Một góc mới cho kỷ niệm.',
+                style: TextStyle(fontSize: 13, color: p.mute),
+              ),
+              const SizedBox(height: 20),
+              GridView.count(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                crossAxisCount: 2,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: .8,
+                children: [
+                  for (final x in ds)
+                    GestureDetector(
+                      onTap: () {
+                        Sceneries.set(x.id);
+                        Navigator.of(context).pop();
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(5),
+                        decoration: BoxDecoration(
+                          color: p.chip,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: x.id == cur ? p.ink : Colors.transparent,
+                            width: 2,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: Image.asset(
+                                  x.asset,
+                                  fit: BoxFit.cover,
+                                  width: double.infinity,
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
+                              child: Text(
+                                _ten[x.id]!,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: p.ink,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Cài đặt: xem lại giới thiệu, khung cảnh, chế độ màu, mức gom nhóm, bảo vệ, về app.
+class CaiDatPage extends StatefulWidget {
+  const CaiDatPage({super.key, required this.service});
+
+  final ScanService service;
+
+  @override
+  State<CaiDatPage> createState() => _CaiDatPageState();
+}
+
+class _CaiDatPageState extends State<CaiDatPage> {
+  bool _phanGiaiCao = true;
+  bool _tuDong = true;
+  bool _chanDoan = false;
+
+  int get _cheDoIndex => switch (Appearance.mode.value) {
+    ThemeMode.system => 0,
+    ThemeMode.light => 1,
+    ThemeMode.dark => 2,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Pal.of(context);
+    final s = widget.service;
+    return ListenableBuilder(
+      listenable: s,
+      builder: (context, _) {
+        final nguong = s.nguong;
+        final mucIndex = nguong >= .90
+            ? 2
+            : nguong >= .73
+            ? 1
+            : 0;
+        final mucTen = const ['Rộng', 'Vừa', 'Chặt'][mucIndex];
+        return PaperPage(
+          bleed: SizedBox(
+            height: 320,
+            width: double.infinity,
+            child: TornTop(
+              height: 28,
+              seed: 19,
+              child: Image.asset(
+                'assets/scenes/railway.webp',
+                fit: BoxFit.cover,
+                alignment: Alignment.bottomCenter,
+                width: double.infinity,
+              ),
+            ),
+          ),
+          children: [
+            const ScreenTitle('Cài đặt'),
+            GestureDetector(
+              onTap: () => moGioiThieu(context, xemLai: true),
+              child: PalCard(
+                padding: const EdgeInsets.all(17),
+                radius: 20,
+                margin: const EdgeInsets.only(bottom: 10),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 42,
+                      height: 42,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: p.chip,
+                        borderRadius: BorderRadius.circular(13),
+                      ),
+                      child: Ico('quet', size: 22, color: p.ink),
+                    ),
+                    const SizedBox(width: 13),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Xem lại giới thiệu',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: p.ink,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            'Chạy lại màn chào của Cleanify.',
+                            style: TextStyle(fontSize: 12, color: p.mute),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            ValueListenableBuilder<String>(
+              valueListenable: Sceneries.chon,
+              builder: (_, id, _) => GestureDetector(
+                onTap: () => moChonKhungCanh(context),
+                child: PalCard(
+                  padding: const EdgeInsets.all(17),
+                  radius: 20,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Khung cảnh trang chủ',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        Sceneries.hienTai.name,
+                        style: TextStyle(fontSize: 13, color: p.mute),
+                      ),
+                      const SizedBox(width: 6),
+                      Ico('muiTen', size: 18, color: p.mute),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SectionLabel('Giao diện'),
+            ValueListenableBuilder<ThemeMode>(
+              valueListenable: Appearance.mode,
+              builder: (_, _, _) => PalCard(
+                padding: const EdgeInsets.all(18),
+                radius: 20,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Chế độ màu',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: p.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Segment(
+                      labels: const ['Tự động', 'Sáng', 'Tối'],
+                      selected: _cheDoIndex,
+                      onChanged: (i) => chuyenNgayDem(
+                        context,
+                        const [
+                          ThemeMode.system,
+                          ThemeMode.light,
+                          ThemeMode.dark,
+                        ][i],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SectionLabel('Mức gom nhóm'),
+            PalCard(
+              padding: const EdgeInsets.all(18),
+              radius: 20,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        'Độ giống',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: p.ink,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        _sp(nguong, 2),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: p.mute,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Segment(
+                    labels: const ['Rộng', 'Vừa', 'Chặt'],
+                    selected: mucIndex,
+                    onChanged: (i) => s.datNguong(const [.65, .73, .90][i]),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    mucTen == 'Chặt'
+                        ? 'Ít nhóm hơn, giống nhau hơn.'
+                        : mucTen == 'Vừa'
+                        ? 'Cân bằng độ giống và số nhóm.'
+                        : 'Nhiều nhóm hơn, cần xem kỹ hơn.',
+                    style: TextStyle(fontSize: 13, height: 1.5, color: p.mute),
+                  ),
+                  Theme(
+                    data: Theme.of(
+                      context,
+                    ).copyWith(dividerColor: Colors.transparent),
+                    child: ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      childrenPadding: const EdgeInsets.only(bottom: 8),
+                      iconColor: p.mute,
+                      collapsedIconColor: p.mute,
+                      title: Text(
+                        'Tìm hiểu thêm',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: p.ink,
+                        ),
+                      ),
+                      children: [
+                        _Giai(
+                          'Rộng · 0,65',
+                          'Tìm thêm ảnh gần giống; có thể gom cả ảnh khác góc chụp.',
+                          p,
+                        ),
+                        _Giai(
+                          'Vừa · 0,73',
+                          'Cân bằng số nhóm và độ giống, phù hợp để bắt đầu.',
+                          p,
+                        ),
+                        _Giai(
+                          'Chặt · 0,90',
+                          'Chỉ gom ảnh rất giống nhau; có thể bỏ sót một số ảnh gần giống.',
+                          p,
+                        ),
+                        const SizedBox(height: 8),
                         Text(
-                          'Ảnh được xử lý ngay trên thiết bị.',
+                          'Giá trị càng cao, yêu cầu giống nhau càng chặt. Đây là điểm so sánh, không phải phần trăm chính xác. Mức này chỉ thay đổi cách gom ảnh gần giống. Ảnh trùng hoàn toàn vẫn được nhận diện; thay đổi cài đặt không tự xóa ảnh.',
                           style: TextStyle(
                             fontSize: 12,
-                            height: 1.5,
-                            color: t.mute,
+                            height: 1.55,
+                            color: p.mute,
                           ),
                         ),
                       ],
@@ -63,405 +405,149 @@ class CaiDatPage extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 10),
-            _Nhan('Giao diện'),
+            const SectionLabel('Bảo vệ'),
             _Hop(
+              p: p,
               children: [
                 _Dong(
-                  ten: 'Chế độ màu',
-                  cuoiXuongDong: true,
-                  cuoi: _ChonNho(
-                    giaiRong: true,
-                    muc: const ['Tự động', 'Sáng', 'Tối'],
-                    dang: switch (Appearance.mode.value) {
-                      ThemeMode.system => 0,
-                      ThemeMode.light => 1,
-                      ThemeMode.dark => 2,
-                    },
-                    doi: (i) => Appearance.set(switch (i) {
-                      0 => ThemeMode.system,
-                      1 => ThemeMode.light,
-                      _ => ThemeMode.dark,
-                    }),
+                  'Không xóa ảnh yêu thích',
+                  'Ảnh đánh dấu tim luôn được giữ.',
+                  SwitchBtn(on: s.baoVeYeuThich, onChanged: s.doiBaoVeYeuThich),
+                  p,
+                ),
+                _Dong(
+                  'Giữ ảnh độ phân giải cao',
+                  'Ưu tiên ảnh có độ phân giải cao.',
+                  SwitchBtn(
+                    on: _phanGiaiCao,
+                    onChanged: (v) => setState(() => _phanGiaiCao = v),
                   ),
+                  p,
+                ),
+                _Dong(
+                  'Quét tự động',
+                  'Mỗi tuần một lần, lúc đang sạc và có Wi-Fi.',
+                  SwitchBtn(
+                    on: _tuDong,
+                    onChanged: (v) => setState(() => _tuDong = v),
+                  ),
+                  p,
                 ),
               ],
             ),
-
-            _Nhan('Mức gom nhóm'),
+            const SectionLabel('Nâng cao'),
             _Hop(
+              p: p,
               children: [
                 _Dong(
-                  ten: 'Độ giống tối thiểu',
-                  cuoiXuongDong: true,
-                  phu: moTaNguong(service.nguong),
-                  // Lấy thẳng từ SimilarLevel: ba mức ở đây và ở trang Nhóm ảnh
-                  // là cùng một bộ số, không thể lệch nhau.
-                  cuoi: _ChonNho(
-                    giaiRong: true,
-                    muc: [for (final m in mucGom) m.label],
-                    dang: mucGom.indexOf(mucTu(service.nguong)),
-                    doi: (i) => service.datNguong(mucGom[i].cosine),
+                  'Ghi chẩn đoán',
+                  'Lưu thông tin lần quét để kiểm tra lỗi.',
+                  SwitchBtn(
+                    on: _chanDoan,
+                    onChanged: (v) => setState(() => _chanDoan = v),
                   ),
+                  p,
                 ),
               ],
             ),
-            _Nhan('Bảo vệ'),
+            const SectionLabel('Về ứng dụng'),
             _Hop(
+              p: p,
               children: [
+                _Dong('Mô hình', 'DINOv2 Small, ONNX, chạy trên máy.', null, p),
                 _Dong(
-                  ten: 'Không xóa ảnh yêu thích',
-                  phu: 'Ảnh đánh dấu tim luôn được giữ.',
-                  cuoi: Switch(
-                    value: service.baoVeYeuThich,
-                    onChanged: service.doiBaoVeYeuThich,
-                  ),
+                  'Riêng tư',
+                  'Ảnh và đặc trưng không rời khỏi máy. Không có máy chủ.',
+                  null,
+                  p,
                 ),
+                _Dong('Phiên bản', '0.1.0', null, p),
               ],
             ),
-
-            _Nhan('Nâng cao'),
-            _Hop(
-              children: [
-                _Dong(
-                  ten: 'Bộ nhớ đệm đặc trưng',
-                  phu: null,
-                  duoi: _CoDem(service: service),
-                  cuoi: TextButton(
-                    onPressed: () async {
-                      await service.xoaDem();
-                      if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Đã xóa bộ nhớ đệm.')),
-                      );
-                    },
-                    child: const Text('Xóa'),
-                  ),
-                ),
-                _Dong(
-                  ten: 'Xuất dữ liệu để đo',
-                  phu: 'dump.json cho tool/eval_grouping.dart.',
-                  cuoi: TextButton(
-                    onPressed: () async {
-                      final nav = ScaffoldMessenger.of(context);
-                      try {
-                        final duong = await service.xuatDump();
-                        nav.showSnackBar(
-                          SnackBar(
-                            content: Text(duong),
-                            duration: const Duration(seconds: 10),
-                          ),
-                        );
-                      } catch (e) {
-                        nav.showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              e.toString().replaceFirst('Bad state: ', ''),
-                            ),
-                          ),
-                        );
-                      }
-                    },
-                    child: const Text('Xuất'),
-                  ),
-                ),
-                _Dong(
-                  ten: 'Màn hình chẩn đoán',
-                  phu: 'Ngưỡng chỉnh tay, số liệu từng cặp.',
-                  cuoi: TextButton(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        settings: const RouteSettings(name: 'nodock'),
-                        builder: (_) => const ScanPage(),
-                      ),
-                    ),
-                    child: const Text('Mở'),
-                  ),
-                ),
-              ],
-            ),
-
-            if (r != null) ...[
-              _Nhan('Số liệu lần quét'),
-              _Hop(
-                children: [
-                  _Dong(ten: 'Ảnh đã phân tích', cuoi: _So('${r.photos}')),
-                  _Dong(
-                    ten: 'Cosine cặp ngẫu nhiên',
-                    phu: 'Ảnh khác nhau thường 0,03–0,28.',
-                    cuoi: _So(_so(r.meanCosine)),
-                  ),
-                  _Dong(ten: 'Phân vị 95', cuoi: _So(_so(r.p95Cosine))),
-                  _Dong(
-                    ten: 'Cặp gần như trùng',
-                    cuoi: _So('${r.nearDuplicatePairs}'),
-                  ),
-                  _Dong(
-                    ten: 'Mối nối theo chuỗi',
-                    cuoi: _So('${r.sessionLinks}'),
-                  ),
-                  if (r.missingVisual > 0)
-                    _Dong(
-                      ten: 'Thiếu feature print',
-                      cuoi: _So('${r.missingVisual}'),
-                    ),
-                ],
-              ),
-              if (r.featuresLookBroken)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 10, 8, 0),
-                  child: Text(
-                    'Cosine cặp ngẫu nhiên quá cao — đặc trưng có thể sai.',
-                    style: TextStyle(fontSize: 12, height: 1.45, color: t.ink),
-                  ),
-                ),
-            ],
-
-            _Nhan('Về ứng dụng'),
-            _Hop(
-              children: [
-                _Dong(
-                  ten: 'Mô hình',
-                  phu:
-                      'DINOv2 Small, $dinoSize px'
-                      '${service.backend == null ? '' : ' · ${service.backend}'}.',
-                ),
-                const _Dong(ten: 'Riêng tư', phu: 'Ảnh không rời khỏi máy.'),
-                const _Dong(ten: 'Phiên bản', cuoi: _So('0.1.0')),
-              ],
-            ),
-            const SizedBox(height: 16),
           ],
         );
       },
     );
   }
-
-  static String _so(double v) => v.toStringAsFixed(3).replaceAll('.', ',');
-}
-
-class _Nhan extends StatelessWidget {
-  const _Nhan(this.chu);
-  final String chu;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(8, 22, 8, 8),
-    child: Text(
-      chu.toUpperCase(),
-      style: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.4,
-        color: PastelScheme.of(context).mute,
-      ),
-    ),
-  );
 }
 
 class _Hop extends StatelessWidget {
-  const _Hop({required this.children});
+  const _Hop({required this.children, required this.p});
+
   final List<Widget> children;
+  final Pal p;
+
+  @override
+  Widget build(BuildContext context) => PalCard(
+    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+    radius: 18,
+    child: Column(children: children),
+  );
+}
+
+class _Dong extends StatelessWidget {
+  const _Dong(this.ten, this.phu, this.dieuKhien, this.p);
+
+  final String ten, phu;
+  final Widget? dieuKhien;
+  final Pal p;
 
   @override
   Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18),
+      padding: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        color: t.card,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: t.line),
+        border: Border(top: BorderSide(color: p.line)),
       ),
-      child: Column(
+      child: Row(
         children: [
-          for (var i = 0; i < children.length; i++)
-            Container(
-              decoration: BoxDecoration(
-                border: i == 0 ? null : Border(top: BorderSide(color: t.line)),
-              ),
-              child: children[i],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  ten,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: p.ink,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  phu,
+                  style: TextStyle(fontSize: 12, height: 1.5, color: p.mute),
+                ),
+              ],
             ),
+          ),
+          if (dieuKhien != null) ...[const SizedBox(width: 12), dieuKhien!],
         ],
       ),
     );
   }
 }
 
-class _Dong extends StatelessWidget {
-  const _Dong({
-    required this.ten,
-    this.phu,
-    this.cuoi,
-    this.duoi,
-    this.cuoiXuongDong = false,
-  });
-  final String ten;
-  final String? phu;
-  final Widget? cuoi;
+class _Giai extends StatelessWidget {
+  const _Giai(this.ten, this.noiDung, this.p);
 
-  /// Đặt [cuoi] xuống một dòng riêng, canh phải, thay vì nằm cạnh tên.
-  ///
-  /// Dành cho widget rộng như thanh ba lựa chọn: nhét cạnh tên thì hoặc chữ
-  /// bị ép còn một ký tự mỗi dòng, hoặc thanh chọn bị thu nhỏ tới mức không
-  /// đọc được — nhất là khi máy để cỡ chữ lớn. Xuống dòng thì cả hai giữ
-  /// nguyên cỡ thật.
-  final bool cuoiXuongDong;
-
-  /// Nội dung phụ nằm dưới tên, thay cho [phu] khi cần widget chứ không chỉ chữ.
-  final Widget? duoi;
+  final String ten, noiDung;
+  final Pal p;
 
   @override
-  Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      child: cuoiXuongDong ? _chongLen(t) : _namCanh(t),
-    );
-  }
-
-  /// Tên và phần mô tả ở trên, [cuoi] ở dòng dưới canh phải.
-  Widget _chongLen(PastelScheme t) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      _khoiChu(t),
-      if (cuoi != null) ...[const SizedBox(height: 12), cuoi!],
-    ],
-  );
-
-  Widget _khoiChu(PastelScheme t) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(ten, style: TextStyle(fontSize: 15, color: t.ink)),
-      if (phu != null) ...[
-        const SizedBox(height: 3),
-        Text(phu!, style: TextStyle(fontSize: 12, height: 1.45, color: t.mute)),
-      ],
-      if (duoi != null) ...[const SizedBox(height: 4), duoi!],
-    ],
-  );
-
-  /// [cuoi] giữ bề ngang tự nhiên, cột chữ lấy trọn phần còn lại.
-  ///
-  /// ĐỪNG chia theo tỉ lệ ở đây. Đã thử `Flexible(flex: 5)` cho cột chữ ngày
-  /// 21/11/2026: nó chặn chữ ở 55% bề ngang kể cả khi nút bên phải chỉ cần
-  /// 15%, nên "Bộ nhớ đệm đặc trưng" gãy làm hai dòng còn dòng mô tả thì rơi
-  /// vụn từng mẩu.
-  ///
-  /// Nhánh này an toàn vì mọi widget RỘNG đều đã đi đường [cuoiXuongDong];
-  /// còn lại chỉ là nút chữ ngắn và công tắc. Thêm widget rộng vào đây là
-  /// gặp lại đúng lỗi chữ rơi dọc từng ký tự.
-  Widget _namCanh(PastelScheme t) => Row(
-    crossAxisAlignment: CrossAxisAlignment.center,
-    children: [
-      Expanded(child: _khoiChu(t)),
-      if (cuoi != null) ...[const SizedBox(width: 12), cuoi!],
-    ],
-  );
-}
-
-/// Đo file đệm thật trên máy, không ước lượng.
-class _CoDem extends StatelessWidget {
-  const _CoDem({required this.service});
-  final ScanService service;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    final kieu = TextStyle(fontSize: 12, height: 1.45, color: t.mute);
-    return FutureBuilder<({int tong, int vision, int soAnh})>(
-      future: service.doDem(),
-      builder: (context, snap) {
-        final d = snap.data;
-        if (d == null) return Text('Đang đo…', style: kieu);
-        if (d.tong == 0) {
-          return Text('Trống.', style: kieu);
-        }
-        final phanTram = d.tong == 0 ? 0 : (d.vision * 100 / d.tong).round();
-        return Text(
-          '${dungLuong(d.tong)} · ${d.soAnh} ảnh'
-          '${d.vision > 0 ? ' · $phanTram% Apple Vision' : ''}',
-          style: kieu,
-        );
-      },
-    );
-  }
-}
-
-class _So extends StatelessWidget {
-  const _So(this.chu);
-  final String chu;
-
-  @override
-  Widget build(BuildContext context) => Text(
-    chu,
-    style: TextStyle(
-      fontSize: 14,
-      fontWeight: FontWeight.w600,
-      color: PastelScheme.of(context).ink,
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: RichText(
+      text: TextSpan(
+        style: TextStyle(fontSize: 12, height: 1.55, color: p.mute),
+        children: [
+          TextSpan(
+            text: ten,
+            style: TextStyle(fontWeight: FontWeight.w700, color: p.ink),
+          ),
+          TextSpan(text: ' — $noiDung'),
+        ],
+      ),
     ),
   );
-}
-
-class _ChonNho extends StatelessWidget {
-  const _ChonNho({
-    required this.muc,
-    required this.dang,
-    required this.doi,
-    this.giaiRong = false,
-  });
-  final List<String> muc;
-  final int dang;
-  final ValueChanged<int> doi;
-
-  /// Chia đều các lựa chọn trên trọn bề ngang, thay vì co lại vừa chữ.
-  ///
-  /// Dùng khi thanh chọn nằm trên một dòng riêng của [_Dong]: lúc đó nó không
-  /// phải tranh chỗ với tên nữa, nên cứ lấy hết chỗ cho vùng bấm rộng và chữ
-  /// giữ nguyên cỡ 13 — giống hệt thẻ "Độ giống tối thiểu" ở trang Nhóm ảnh.
-  final bool giaiRong;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: t.chip,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Row(
-        mainAxisSize: giaiRong ? MainAxisSize.max : MainAxisSize.min,
-        children: [for (var i = 0; i < muc.length; i++) _o(t, i)],
-      ),
-    );
-  }
-
-  /// Một lựa chọn. Khi [giaiRong] thì bọc [Expanded] để ba ô chia đều nhau.
-  Widget _o(PastelScheme t, int i) {
-    final o = Semantics(
-      button: true,
-      selected: i == dang,
-      child: GestureDetector(
-        onTap: () => doi(i),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-          decoration: BoxDecoration(
-            color: i == dang ? t.card : Colors.transparent,
-            borderRadius: BorderRadius.circular(999),
-          ),
-          child: Text(
-            muc[i],
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: i == dang ? t.ink : t.mute,
-            ),
-          ),
-        ),
-      ),
-    );
-    return giaiRong ? Expanded(child: o) : o;
-  }
 }

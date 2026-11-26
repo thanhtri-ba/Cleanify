@@ -13,12 +13,7 @@ import '../../theme/pastel_scheme.dart';
 /// ảnh trong lúc model vẫn đang chạy. Nên: đệm theo `id@cạnh` để cuộn qua cuộn
 /// lại không hỏi lại, và chặn số mục để không phình bộ nhớ.
 class AnhNho extends StatelessWidget {
-  const AnhNho(
-    this.asset, {
-    super.key,
-    this.canh = 120,
-    this.banKinh = 12,
-  });
+  const AnhNho(this.asset, {super.key, this.canh = 120, this.banKinh = 12});
 
   final AssetEntity asset;
   final double canh;
@@ -38,16 +33,19 @@ class AnhNho extends StatelessWidget {
     // hết phiên, kể cả khi lần sau đã đọc được — đúng hiện tượng "thẻ nhóm có
     // mấy ô trống".
     late final Future<Uint8List?> f;
-    f = a.thumbnailDataWithSize(ThumbnailSize(px, px)).then((bytes) {
-      if (bytes == null || bytes.isEmpty) {
-        if (_dem[khoa] == f) _dem.remove(khoa);
-        return null;
-      }
-      return bytes;
-    }).onError<Object>((_, _) {
-      if (_dem[khoa] == f) _dem.remove(khoa);
-      return null;
-    });
+    f = a
+        .thumbnailDataWithSize(ThumbnailSize(px, px))
+        .then((bytes) {
+          if (bytes == null || bytes.isEmpty) {
+            if (_dem[khoa] == f) _dem.remove(khoa);
+            return null;
+          }
+          return bytes;
+        })
+        .onError<Object>((_, _) {
+          if (_dem[khoa] == f) _dem.remove(khoa);
+          return null;
+        });
     _dem[khoa] = f;
     return f;
   }

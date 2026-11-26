@@ -1,6 +1,0 @@
-UI GỐC CLEANIFY — TRÍCH TỪ FILE HTML BẠN GỬI
-16 SVG = 5 trang + 3 trạng thái/menu, cả sáng và tối.
-Mỗi màn hình 390 × 844, giữ đúng bố cục trình duyệt và nội dung gốc.
-Kéo SVG vào Figma để chỉnh các phần tử vector.
-Mở reference.html để xem bản HTML gốc được đóng băng cho từng trạng thái.
-Không thay đổi file prototype gốc trong Downloads.

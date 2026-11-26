@@ -1,20 +1,174 @@
 import 'package:flutter/material.dart';
 import 'package:photo_manager/photo_manager.dart';
 
-import '../../core/platform/device_text.dart';
 import '../../core/scanner/scan_service.dart';
 import '../../core/scanner/scan_session.dart';
-import '../../theme/app_icon.dart';
-import '../../theme/app_icons.dart';
-import '../../theme/pastel_scheme.dart';
+import '../../theme/pal.dart';
 import '../shell/anh_nho.dart';
 import '../shell/page_kit.dart';
 import 'chi_tiet_page.dart';
 
-enum LocNhom { tatCa, trungTuyetDoi, ganGiong }
+String _sp(double x, [int d = 1]) => x.toStringAsFixed(d).replaceAll('.', ',');
 
+/// Dung lượng kiểu bản HTML: 1,2 GB / 340 MB / 12 KB.
+String dungLuong(int bytes) {
+  const gb = 1024 * 1024 * 1024;
+  const mb = 1024 * 1024;
+  if (bytes >= gb) return '${_sp(bytes / gb)} GB';
+  if (bytes >= mb) return '${_sp(bytes / mb, 0)} MB';
+  return '${_sp(bytes / 1024, 0)} KB';
+}
+
+/// Hộp xác nhận dọn, giữ bản đầu của mỗi nhóm.
+Future<bool> xacNhanDon(
+  BuildContext context,
+  ScanService service,
+  List<AssetEntity> ds,
+) async {
+  if (ds.isEmpty) return false;
+  final p = Pal.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      backgroundColor: p.card,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      title: Text(
+        'Dọn ${ds.length} ảnh?',
+        style: TextStyle(color: p.ink, fontWeight: FontWeight.w700),
+      ),
+      content: Text(
+        'Mỗi nhóm vẫn giữ một bản. Ảnh sẽ được chuyển vào mục đã xóa của máy.',
+        style: TextStyle(color: p.mute, height: 1.55),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text('Xem lại', style: TextStyle(color: p.mute)),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, true),
+          child: Text(
+            'Xác nhận dọn',
+            style: TextStyle(color: p.ink, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
+    ),
+  );
+  if (ok != true) return false;
+  final xoa = await service.xoa(ds);
+  if (context.mounted) {
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text('Đã dọn $xoa ảnh.'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+  return true;
+}
+
+/// Ảnh nhỏ của một nhóm, kèm số đếm khi còn ảnh ẩn sau.
+class GroupTile extends StatelessWidget {
+  const GroupTile({
+    super.key,
+    required this.group,
+    required this.index,
+    required this.service,
+  });
+
+  final DuplicateGroup group;
+  final int index;
+  final ScanService service;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Pal.of(context);
+    final items = group.items;
+    final hien = items.length > 4 ? 4 : items.length;
+    return GestureDetector(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              GroupDetailPage(service: service, group: group, index: index),
+        ),
+      ),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: p.card,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: p.line),
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Text(
+                  'Nhóm $index · ${items.length} ảnh',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: p.ink,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  group.allExact ? 'trùng từng byte' : 'gần giống',
+                  style: TextStyle(fontSize: 12, color: p.mute),
+                ),
+                const SizedBox(width: 6),
+                Ico('toi', size: 18, color: p.mute, weight: 2),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                for (var j = 0; j < hien; j++) ...[
+                  if (j > 0) const SizedBox(width: 6),
+                  Expanded(
+                    child: AspectRatio(
+                      aspectRatio: 1,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          AnhNho(items[j].asset, canh: 90, banKinh: 12),
+                          if (j == hien - 1 && items.length > hien)
+                            Container(
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: const Color(0x80111111),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                '+${items.length - hien + 1}',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Danh sách nhóm: thống kê, lọc, độ giống, và nút dọn các nhóm đang hiện.
 class NhomPage extends StatefulWidget {
   const NhomPage({super.key, required this.service});
+
   final ScanService service;
 
   @override
@@ -22,121 +176,192 @@ class NhomPage extends StatefulWidget {
 }
 
 class _NhomPageState extends State<NhomPage> {
-  LocNhom _loc = LocNhom.tatCa;
+  int _loc = 0; // 0 tất cả, 1 trùng tuyệt đối, 2 gần giống
+  double? _nguongTam;
 
-  List<DuplicateGroup> get _nhom {
-    final tatCa = widget.service.nhom;
-    return switch (_loc) {
-      LocNhom.tatCa => tatCa,
-      LocNhom.trungTuyetDoi => [
-        for (final g in tatCa)
-          if (g.allExact) g,
-      ],
-      LocNhom.ganGiong => [
-        for (final g in tatCa)
-          if (!g.allExact) g,
-      ],
-    };
+  List<DuplicateGroup> _hienThi(ScanService s) {
+    return [
+      for (final g in s.nhom)
+        if (_loc == 0 ||
+            (_loc == 1 && g.allExact) ||
+            (_loc == 2 && !g.allExact))
+          g,
+    ];
   }
 
-  int get _anhXoaDuoc => _nhom.fold(0, (n, g) => n + g.items.length - 1);
-
-  Future<void> _xoa() async {
-    final ds = <AssetEntity>[];
-    for (final g in _nhom) {
-      for (var i = 1; i < g.items.length; i++) {
-        ds.add(g.items[i].asset);
-      }
-    }
-    if (ds.isEmpty) return;
-    final dong = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Xóa ${ds.length} ảnh?'),
-        content: Text('Mỗi nhóm giữ lại một ảnh. ${deleteNote('ảnh')}'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Thôi'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Xóa'),
-          ),
-        ],
-      ),
-    );
-    if (dong != true || !mounted) return;
-    final n = await widget.service.xoa(ds);
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(n == 0 ? 'Không xóa được ảnh nào.' : 'Đã xóa $n ảnh.'),
-      ),
-    );
+  String _moTa(double v) {
+    if (v >= .90) return 'Mức Chặt: chỉ gom những ảnh rất giống nhau.';
+    if (v >= .73) return 'Mức Vừa: cân bằng số nhóm và độ giống.';
+    return 'Mức Rộng: tìm thêm ảnh gần giống để bạn xem lại.';
   }
 
   @override
   Widget build(BuildContext context) {
+    final p = Pal.of(context);
+    final s = widget.service;
     return ListenableBuilder(
-      listenable: widget.service,
+      listenable: s,
       builder: (context, _) {
-        final s = widget.service;
-        final ds = _nhom;
-        return PageScaffold(
-          title: 'Nhóm ảnh',
-          subtitle: ds.isEmpty
-              ? 'Chưa có nhóm nào'
-              : '${ds.length} nhóm · ${s.anhTrongNhom} ảnh',
-          showBack: false,
-          listCount: ds.length,
-          listBuilder: (context, i) => Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: TheNhom(
-              nhom: ds[i],
-              thuTu: i + 1,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  settings: const RouteSettings(name: 'nodock'),
-                  builder: (_) =>
-                      ChiTietPage(service: s, nhom: ds[i], thuTu: i + 1),
+        final ds = _hienThi(s);
+        final xoaDs = <AssetEntity>[
+          for (final g in ds)
+            for (final it in g.items.skip(1)) it.asset,
+        ];
+        final bytes = s.byteXoaDuoc;
+        final nguong = _nguongTam ?? s.nguong;
+        return PaperPage(
+          children: [
+            const ScreenTitle('Nhóm ảnh', back: true),
+            PalCard(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 18),
+              radius: 22,
+              child: IntrinsicHeight(
+                child: Row(
+                  children: [
+                    _Cell(value: '${s.nhom.length}', label: 'nhóm', p: p),
+                    VerticalDivider(width: 1, thickness: 1, color: p.line),
+                    _Cell(value: '${s.anhXoaDuoc}', label: 'ảnh', p: p),
+                    VerticalDivider(width: 1, thickness: 1, color: p.line),
+                    _Cell(value: dungLuong(bytes), label: 'dọn được', p: p),
+                  ],
                 ),
               ),
             ),
-          ),
-          bottomBar: _anhXoaDuoc == 0
-              ? null
-              : FilledButton(
-                  onPressed: _xoa,
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(56),
-                    shape: const StadiumBorder(),
-                  ),
-                  child: Text(
-                    'Xóa $_anhXoaDuoc ảnh'
-                    '${s.byteXoaDuoc > 0 ? ' · ${dungLuong(s.byteXoaDuoc)}' : ''}',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-          children: [
             const SizedBox(height: 16),
-            _TomTat(service: s, soNhom: ds.length),
-            const SizedBox(height: 16),
-            _HangLoc(
-              dang: _loc,
-              doi: (v) => setState(() => _loc = v),
-              soTrung: s.nhomTrungTuyetDoi.length,
+            Segment(
+              labels: const ['Tất cả', 'Trùng tuyệt đối', 'Gần giống'],
+              selected: _loc,
+              onChanged: (i) => setState(() => _loc = i),
             ),
             const SizedBox(height: 12),
-            _ChonMuc(gia: s.nguong, doi: s.datNguong),
-            if (ds.isEmpty) ...[
-              const SizedBox(height: 28),
-              _TrongRong(loc: _loc, daQuet: s.pha == PhaQuet.xong),
+            PalCard(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
+              radius: 22,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Độ giống tối thiểu',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: p.chip,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          _sp(nguong, 2),
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SliderTheme(
+                    data: SliderTheme.of(context).copyWith(
+                      trackHeight: 4,
+                      activeTrackColor: p.ink,
+                      thumbColor: p.ink,
+                      inactiveTrackColor: p.track,
+                      overlayColor: p.ink.withValues(alpha: .08),
+                      thumbShape: const RoundSliderThumbShape(
+                        enabledThumbRadius: 9,
+                      ),
+                      overlayShape: const RoundSliderOverlayShape(
+                        overlayRadius: 18,
+                      ),
+                    ),
+                    child: Slider(
+                      min: .6,
+                      max: .99,
+                      value: nguong.clamp(.6, .99),
+                      onChanged: (v) => setState(() => _nguongTam = v),
+                      onChangeEnd: (v) async {
+                        await s.datNguong(v);
+                        if (mounted) setState(() => _nguongTam = null);
+                      },
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        'Rộng',
+                        style: TextStyle(fontSize: 11, color: p.mute),
+                      ),
+                      const Spacer(),
+                      Text(
+                        'Chặt',
+                        style: TextStyle(fontSize: 11, color: p.mute),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    _moTa(nguong),
+                    style: TextStyle(fontSize: 12, height: 1.45, color: p.mute),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 22),
+            Row(
+              children: [
+                Text(
+                  'Các nhóm',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: p.ink,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  '${ds.length} nhóm',
+                  style: TextStyle(fontSize: 12, color: p.mute),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (ds.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 24),
+                child: Text(
+                  s.nhom.isEmpty
+                      ? 'Chưa có kết quả. Quét ảnh ở trang chủ để xem nhóm.'
+                      : 'Không có nhóm phù hợp. Hãy thử mức khác.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 13, color: p.mute, height: 1.6),
+                ),
+              ),
+            for (var i = 0; i < ds.length; i++)
+              GroupTile(
+                group: ds[i],
+                index: s.nhom.indexOf(ds[i]) + 1,
+                service: s,
+              ),
+            if (xoaDs.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              PrimaryBtn(
+                label: 'Xóa ${xoaDs.length} ảnh · ${dungLuong(bytes)}',
+                icon: 'thung',
+                onTap: () => xacNhanDon(context, s, xoaDs),
+              ),
             ],
-            const SizedBox(height: 18),
           ],
         );
       },
@@ -144,408 +369,31 @@ class _NhomPageState extends State<NhomPage> {
   }
 }
 
-String dungLuong(int bytes) {
-  const gb = 1024 * 1024 * 1024;
-  const mb = 1024 * 1024;
-  if (bytes >= gb) {
-    return '${(bytes / gb).toStringAsFixed(2).replaceAll('.', ',')} GB';
-  }
-  return '${(bytes / mb).toStringAsFixed(0)} MB';
-}
+class _Cell extends StatelessWidget {
+  const _Cell({required this.value, required this.label, required this.p});
 
-class _TomTat extends StatelessWidget {
-  const _TomTat({required this.service, required this.soNhom});
-  final ScanService service;
-  final int soNhom;
+  final String value, label;
+  final Pal p;
 
   @override
   Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    Widget o(String so, String nhan) => Expanded(
+    return Expanded(
       child: Column(
         children: [
-          Text(
-            so,
-            style: TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w700,
-              color: t.ink,
+          FittedBox(
+            child: Text(
+              value,
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
+                color: p.ink,
+              ),
             ),
           ),
           const SizedBox(height: 3),
-          Text(nhan, style: TextStyle(fontSize: 12, color: t.mute)),
+          Text(label, style: TextStyle(fontSize: 12, color: p.mute)),
         ],
       ),
     );
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
-      decoration: BoxDecoration(
-        color: t.card,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        children: [
-          o('$soNhom', 'nhóm'),
-          o('${service.anhTrongNhom}', 'ảnh'),
-          o(
-            service.byteXoaDuoc > 0 ? dungLuong(service.byteXoaDuoc) : '—',
-            'dọn được',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HangLoc extends StatelessWidget {
-  const _HangLoc({
-    required this.dang,
-    required this.doi,
-    required this.soTrung,
-  });
-  final LocNhom dang;
-  final ValueChanged<LocNhom> doi;
-  final int soTrung;
-
-  @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: Row(
-      children: [
-        for (final x in const [
-          (LocNhom.tatCa, 'Tất cả'),
-          (LocNhom.trungTuyetDoi, 'Trùng tuyệt đối'),
-          (LocNhom.ganGiong, 'Gần giống'),
-        ])
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: PillChip(x.$2, on: dang == x.$1, onTap: () => doi(x.$1)),
-          ),
-      ],
-    ),
-  );
-}
-
-class _ChonMuc extends StatelessWidget {
-  const _ChonMuc({required this.gia, required this.doi});
-  final double gia;
-  final ValueChanged<double> doi;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    final dang = mucTu(gia);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-      decoration: BoxDecoration(
-        color: t.card,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(
-              'Độ giống tối thiểu',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: t.ink,
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              for (final m in mucGom) ...[
-                if (m != mucGom.first) const SizedBox(width: 8),
-                Expanded(
-                  child: _OMuc(
-                    muc: m,
-                    chon: m == dang,
-                    onTap: () => doi(m.cosine),
-                  ),
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(
-              moTaNguong(gia),
-              style: TextStyle(fontSize: 12, height: 1.4, color: t.mute),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OMuc extends StatelessWidget {
-  const _OMuc({required this.muc, required this.chon, required this.onTap});
-  final SimilarLevel muc;
-  final bool chon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    return Semantics(
-      button: true,
-      selected: chon,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOut,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(
-            color: chon ? t.accent : t.chip,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Column(
-            children: [
-              Text(
-                muc.label,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: chon ? t.onAccent : t.ink,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                muc.cosine.toStringAsFixed(2).replaceAll('.', ','),
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: chon ? t.onAccent.withValues(alpha: 0.72) : t.mute,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Một dòng cho mỗi mức. Số đi kèm là con số lõi thật sự dùng, không phải
-/// nhãn marketing: 0,90 và 0,94 có precision đo trên UKBench, 0,73 là
-/// `sessionCosine` của bước quét, 0,65 là `memberFloor`.
-String moTaNguong(double v) {
-  if (v >= 0.94) return 'Gần như trùng. Precision 0,98 trên UKBench.';
-  if (v >= 0.90) return 'Chặt. Precision 0,97 trên UKBench.';
-  if (v >= 0.80) return 'Vừa. Precision 0,83; loạt chụp dài có thể bị cắt đôi.';
-  if (v >= 0.65) return 'Rộng. Sàn giống tâm nhóm, mức lỏng nhất lõi còn giữ.';
-  return 'Dưới sàn của lõi — chỉ để xem thử.';
-}
-
-/// Ba mức gom, theo thứ tự lỏng -> chặt.
-///
-/// KHÔNG định nghĩa lại bộ số ở đây: lấy thẳng [SimilarLevel] trong
-/// `scan_session.dart`, nơi ba ngưỡng 0,65 / 0,73 / 0,90 đã được hiệu chỉnh
-/// khi chuyển từ thang cosine centered sang cosine thô. Một bản sao thứ hai
-/// là một chỗ nữa để hai bên lệch nhau.
-const mucGom = [SimilarLevel.wide, SimilarLevel.normal, SimilarLevel.strict];
-
-SimilarLevel mucTu(double cosine) {
-  if (cosine >= SimilarLevel.strict.cosine) return SimilarLevel.strict;
-  if (cosine >= SimilarLevel.normal.cosine) return SimilarLevel.normal;
-  return SimilarLevel.wide;
-}
-
-class _TrongRong extends StatelessWidget {
-  const _TrongRong({required this.loc, required this.daQuet});
-  final LocNhom loc;
-  final bool daQuet;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    final chu = switch (loc) {
-      LocNhom.trungTuyetDoi =>
-        'Chưa tìm thấy ảnh trùng hoàn toàn trong kết quả hiện tại.',
-      LocNhom.ganGiong => 'Không nhóm gần giống nào ở mức này.',
-      LocNhom.tatCa =>
-        daQuet
-            ? 'Không nhóm nào đạt mức này. Kéo thanh độ giống xuống thấp hơn.'
-            : 'Chưa quét. Về trang chủ và bấm quét.',
-    };
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(28),
-      decoration: BoxDecoration(
-        color: t.card,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: t.line),
-      ),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(color: t.limeBg, shape: BoxShape.circle),
-            child: Icon(
-              daQuet
-                  ? Icons.check_circle_outline
-                  : Icons.photo_library_outlined,
-              size: 32,
-              color: t.limeText,
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            daQuet ? 'Chưa có nhóm phù hợp' : 'Bắt đầu với thư viện của bạn',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-              color: t.ink,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            chu,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, height: 1.6, color: t.mute),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Thẻ một nhóm: dải ảnh, số ảnh, và bằng chứng vì sao chúng cùng nhóm.
-class TheNhom extends StatelessWidget {
-  const TheNhom({
-    super.key,
-    required this.nhom,
-    required this.thuTu,
-    this.onTap,
-  });
-
-  final DuplicateGroup nhom;
-  final int thuTu;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
-    final hien = nhom.items.length > 4 ? 4 : nhom.items.length;
-    return Semantics(
-      button: onTap != null,
-      label: 'Nhóm $thuTu, ${nhom.items.length} ảnh',
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: t.card,
-            border: Border.all(color: t.line),
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  // Tên nhóm giữ nguyên bề rộng tự nhiên; dòng bằng chứng co
-                  // lại và cắt bằng "…" nếu không đủ chỗ.
-                  //
-                  // Trước đây là `Spacer()` + `Text` không giới hạn: trên
-                  // Android, chữ Roboto rộng hơn San Francisco của iOS nên
-                  // "cách nhau 1 ngày" đẩy hàng tràn 40px — ra sọc vàng-đen
-                  // RenderFlex và hai dòng chữ đè lên nhau.
-                  Text(
-                    'Nhóm $thuTu · ${nhom.items.length} ảnh',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: t.ink,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      _bangChung(nhom),
-                      textAlign: TextAlign.right,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12, color: t.mute),
-                    ),
-                  ),
-                  if (onTap != null) ...[
-                    const SizedBox(width: 6),
-                    AppIcon(AppIcons.chevronRight, size: 18, color: t.mute),
-                  ],
-                ],
-              ),
-              const SizedBox(height: 10),
-              LayoutBuilder(
-                builder: (context, box) {
-                  final canh = (box.maxWidth - 6 * (hien - 1)) / hien;
-                  return Row(
-                    children: [
-                      for (var i = 0; i < hien; i++) ...[
-                        if (i > 0) const SizedBox(width: 6),
-                        Stack(
-                          children: [
-                            AnhNho(nhom.items[i].asset, canh: canh),
-                            if (i == hien - 1 && nhom.items.length > hien)
-                              Positioned.fill(
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: const Color(0x8C111111),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      '+${nhom.items.length - hien + 1}',
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ],
-                    ],
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Vì sao nhóm này tồn tại: trùng byte, hay chụp cách nhau bao lâu.
-  static String _bangChung(DuplicateGroup g) {
-    if (g.allExact) return 'trùng từng byte';
-    var dau = g.items.first.asset.createDateTime;
-    var cuoi = dau;
-    for (final e in g.items) {
-      final t = e.asset.createDateTime;
-      if (t.isBefore(dau)) dau = t;
-      if (t.isAfter(cuoi)) cuoi = t;
-    }
-    final giay = cuoi.difference(dau).inSeconds;
-    if (giay <= 0) return 'cùng lúc';
-    if (giay < 60) return 'cách nhau $giay giây';
-    final phut = cuoi.difference(dau).inMinutes;
-    if (phut < 60) return 'cách nhau $phut phút';
-    return 'cách nhau ${cuoi.difference(dau).inHours} giờ';
   }
 }

@@ -6,26 +6,33 @@ import 'motion.dart';
 /// từ [center] (tọa độ toàn màn hình) cho tới khi phủ kín. Tắt hiệu ứng (chỉ hiện dần)
 /// khi người dùng bật giảm chuyển động.
 class CircleRevealRoute<T> extends PageRouteBuilder<T> {
-  CircleRevealRoute(
-      {required this.center, required WidgetBuilder builder, super.settings})
-      : super(
-          transitionDuration: const Duration(milliseconds: 750),
-          reverseTransitionDuration: const Duration(milliseconds: 450),
-          pageBuilder: (context, _, _) => builder(context),
-        );
+  CircleRevealRoute({
+    required this.center,
+    required WidgetBuilder builder,
+    super.settings,
+  }) : super(
+         transitionDuration: const Duration(milliseconds: 750),
+         reverseTransitionDuration: const Duration(milliseconds: 450),
+         pageBuilder: (context, _, _) => builder(context),
+       );
 
   final Offset center;
 
   @override
-  Widget buildTransitions(BuildContext context, Animation<double> animation,
-      Animation<double> secondaryAnimation, Widget child) {
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
     if (reduceMotion(context)) {
       return FadeTransition(opacity: animation, child: child);
     }
     final curved = CurvedAnimation(
-        parent: animation,
-        curve: Curves.easeInOutCubic,
-        reverseCurve: Curves.easeInCubic);
+      parent: animation,
+      curve: Curves.easeInOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
     return AnimatedBuilder(
       animation: curved,
       child: child,

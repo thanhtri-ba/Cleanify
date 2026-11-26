@@ -12,6 +12,7 @@ dependencies:
   flutter_onnxruntime: ^1.8.1
   image: ^4.2.0
   flutter_svg: ^2.0.10+1
+  video_player: ^2.9.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -19,5 +20,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/branding/cleanify-icon.png
+    - assets/branding/
+    - assets/scenes/
+    - assets/intro/
     - assets/models/dinov2-small.onnx

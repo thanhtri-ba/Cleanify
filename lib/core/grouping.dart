@@ -150,7 +150,6 @@ class GroupingConfig {
   final double anyTimeStrongCosine;
   final Duration anyTimeWindow;
 
-
   /// Ảnh chụp màn hình không so bằng cosine mà bằng dấu vân tay điểm ảnh: hai
   /// ảnh màn hình khác nội dung vẫn cho cosine 0,99, trong khi dHash lệch tới
   /// 39 bit trở lên còn bản sao thật lệch 0 bit.
@@ -348,8 +347,14 @@ class _Run {
     }
 
     // 3. Cặp gần như trùng, bất kể thời gian.
-    final camera = [for (var i = 0; i < n; i++) if (!photos[i].screenshot) i];
-    final screens = [for (var i = 0; i < n; i++) if (photos[i].screenshot) i];
+    final camera = [
+      for (var i = 0; i < n; i++)
+        if (!photos[i].screenshot) i,
+    ];
+    final screens = [
+      for (var i = 0; i < n; i++)
+        if (photos[i].screenshot) i,
+    ];
     void pairPass(List<int> items, double threshold) {
       if (items.length > config.exhaustiveLimit) return;
       for (var p = 0; p < items.length; p++) {
@@ -577,4 +582,3 @@ double visualDistance(Float32List a, Float32List b) =>
 
 /// Cosine giữa hai embedding, dùng cho tool đo và bảng chẩn đoán.
 double embeddingCosine(Float32List a, Float32List b) => _cosine(a, b);
-

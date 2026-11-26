@@ -1,0 +1,23 @@
+BỘ ẢNH THỬ CLEANIFY
+
+24 ảnh JPG tổng hợp, không chứa dữ liệu cá nhân.
+6 ảnh gốc, mỗi ảnh có 2 bản sao giống từng byte.
+4 ảnh gần giống nhưng khác nội dung tệp.
+2 ảnh riêng biệt.
+
+KẾT QUẢ QUÉT SHA-256 MONG ĐỢI
+- 24 ảnh được nhập.
+- 6 nhóm trùng hoàn toàn, mỗi nhóm 3 ảnh.
+- 18 ảnh nằm trong nhóm trùng; 12 bản sao thừa.
+- Dọn bản thừa, giữ 1 mỗi nhóm: còn 12 ảnh.
+- 4 ảnh gần giống KHÔNG bị tính là trùng hoàn toàn.
+
+CÁCH THỬ
+1. Giải nén cleanify-scan-test.zip.
+2. Mở http://localhost:4173, bấm Quét ảnh.
+3. Chọn tất cả 24 ảnh trong thư mục images.
+4. Xem bộ lọc Ảnh trùng; app hiện 12 bản trùng thừa.
+5. Có thể đánh dấu Bảo vệ hai ảnh cùng nhóm: cả hai phải được giữ.
+   Khi đó sẽ còn nhiều hơn 12 ảnh sau khi dọn.
+
+expected-results.json chứa SHA-256 và nhóm tương ứng của từng ảnh.

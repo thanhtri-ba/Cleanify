@@ -23,8 +23,10 @@ class Appearance {
       final f = await _file();
       if (f == null || !await f.exists()) return;
       final v = (await f.readAsString()).trim();
-      mode.value = ThemeMode.values
-          .firstWhere((m) => m.name == v, orElse: () => ThemeMode.system);
+      mode.value = ThemeMode.values.firstWhere(
+        (m) => m.name == v,
+        orElse: () => ThemeMode.system,
+      );
     } catch (_) {}
   }
 
@@ -38,14 +40,14 @@ class Appearance {
 
   /// Tự động -> Sáng -> Tối -> Tự động.
   static ThemeMode next(ThemeMode m) => switch (m) {
-        ThemeMode.system => ThemeMode.light,
-        ThemeMode.light => ThemeMode.dark,
-        ThemeMode.dark => ThemeMode.system,
-      };
+    ThemeMode.system => ThemeMode.light,
+    ThemeMode.light => ThemeMode.dark,
+    ThemeMode.dark => ThemeMode.system,
+  };
 
   static String label(ThemeMode m) => switch (m) {
-        ThemeMode.system => 'Tự động',
-        ThemeMode.light => 'Sáng',
-        ThemeMode.dark => 'Tối',
-      };
+    ThemeMode.system => 'Tự động',
+    ThemeMode.light => 'Sáng',
+    ThemeMode.dark => 'Tối',
+  };
 }

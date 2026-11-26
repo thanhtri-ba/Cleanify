@@ -51,18 +51,15 @@ List<DuplicateGroup> regroupDuplicates(CosineIndex idx, double minCosine) {
     features,
     config: nguongMoi(idx.config, minCosine),
   );
-  return dungNhom(
-    [for (final i in keep) idx.assets[i]],
-    features,
-    phanHoach,
-  );
+  return dungNhom([for (final i in keep) idx.assets[i]], features, phanHoach);
 }
 
 /// [GroupingConfig] cũ nhưng thay mỗi `sessionCosine`.
 ///
 /// `anyTimeCosine` giữ nguyên: đó là luật riêng cho cặp gần như trùng nối ngoài
 /// loạt chụp, không phải thứ thanh kéo điều khiển.
-GroupingConfig nguongMoi(GroupingConfig g, double sessionCosine) => GroupingConfig(
+GroupingConfig nguongMoi(GroupingConfig g, double sessionCosine) =>
+    GroupingConfig(
       sessionGap: g.sessionGap,
       screenshotGap: g.screenshotGap,
       screenshotSessionCosine: g.screenshotSessionCosine,
@@ -108,9 +105,11 @@ List<DuplicateGroup> dungNhom(
     final items = <DuplicateItem>[];
     for (final m in members) {
       final f = features[m];
-      final cos =
-          m == rep ? 1.0 : embeddingCosine(f.embedding, repFeat.embedding);
-      final exact = m != rep &&
+      final cos = m == rep
+          ? 1.0
+          : embeddingCosine(f.embedding, repFeat.embedding);
+      final exact =
+          m != rep &&
           f.contentHash != null &&
           f.contentHash == repFeat.contentHash;
       items.add(

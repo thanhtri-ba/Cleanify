@@ -15,10 +15,10 @@ enum DiagVerdict { yes, no, unsure }
 
 extension DiagVerdictSymbol on DiagVerdict {
   String get symbol => switch (this) {
-        DiagVerdict.yes => '✓',
-        DiagVerdict.no => '✗',
-        DiagVerdict.unsure => '?',
-      };
+    DiagVerdict.yes => '✓',
+    DiagVerdict.no => '✗',
+    DiagVerdict.unsure => '?',
+  };
 }
 
 /// Số liệu của một ảnh so với ảnh đại diện (anchor) của cùng nhóm.
@@ -105,27 +105,30 @@ class ScanDiagnostics {
   String toCsv(Map<String, List<DuplicateGroup>> tabs) {
     final buf = StringBuffer()
       ..write(
-          'tab,group_id,asset_id,anchor_id,hamming,pdq_percent,cos_dino,'
-          'cos_reid,threshold,reason,verdict\r\n');
+        'tab,group_id,asset_id,anchor_id,hamming,pdq_percent,cos_dino,'
+        'cos_reid,threshold,reason,verdict\r\n',
+      );
     tabs.forEach((tab, groups) {
       for (var i = 0; i < groups.length; i++) {
         final g = groups[i];
         final verdict = _verdicts[g]?.symbol ?? '';
         final groupId = '$tab-${i + 1}';
         for (final r in rowsOf(g)) {
-          buf.write([
-            tab,
-            groupId,
-            r.assetId,
-            r.anchorId,
-            r.hamming,
-            _fmt(r.pdqPercent, 2),
-            _fmt(r.cosDino, 4),
-            _fmt(r.cosReid, 4),
-            r.threshold,
-            r.reason,
-            verdict,
-          ].map(csvEscape).join(','));
+          buf.write(
+            [
+              tab,
+              groupId,
+              r.assetId,
+              r.anchorId,
+              r.hamming,
+              _fmt(r.pdqPercent, 2),
+              _fmt(r.cosDino, 4),
+              _fmt(r.cosReid, 4),
+              r.threshold,
+              r.reason,
+              verdict,
+            ].map(csvEscape).join(','),
+          );
           buf.write('\r\n');
         }
       }
@@ -137,7 +140,8 @@ class ScanDiagnostics {
   Future<File> writeCsv(Map<String, List<DuplicateGroup>> tabs) async {
     final dir = await getApplicationDocumentsDirectory();
     final file = File(
-        '${dir.path}/cleanify_diag_${DateTime.now().millisecondsSinceEpoch}.csv');
+      '${dir.path}/cleanify_diag_${DateTime.now().millisecondsSinceEpoch}.csv',
+    );
     await file.writeAsString(toCsv(tabs));
     return file;
   }
@@ -153,4 +157,5 @@ String csvEscape(Object? value) {
   return s;
 }
 
-String _fmt(double? v, int digits) => v == null ? '' : v.toStringAsFixed(digits);
+String _fmt(double? v, int digits) =>
+    v == null ? '' : v.toStringAsFixed(digits);

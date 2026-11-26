@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 
 import '../../theme/app_icon.dart';
 import '../../theme/app_icons.dart';
-import '../../theme/app_theme.dart';
 import '../../theme/motion.dart';
 import '../../theme/pastel_scheme.dart';
 import 'app_dock.dart';
@@ -19,8 +18,11 @@ class AppToast {
   static Timer? _timer;
   static _ToastHandle? _handle;
 
-  static void show(String message,
-      {AppIconData icon = AppIcons.infoOutline, bool warn = false}) {
+  static void show(
+    String message, {
+    AppIconData icon = AppIcons.infoOutline,
+    bool warn = false,
+  }) {
     final overlay = AppDock.navigatorKey.currentState?.overlay;
     if (overlay == null) return;
     dismiss(immediate: true);
@@ -56,11 +58,12 @@ class _ToastHandle {
 }
 
 class _ToastView extends StatefulWidget {
-  const _ToastView(
-      {required this.message,
-      required this.icon,
-      required this.warn,
-      required this.handle});
+  const _ToastView({
+    required this.message,
+    required this.icon,
+    required this.warn,
+    required this.handle,
+  });
   final String message;
   final AppIconData icon;
   final bool warn;
@@ -73,7 +76,9 @@ class _ToastView extends StatefulWidget {
 class _ToastViewState extends State<_ToastView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 520));
+    vsync: this,
+    duration: const Duration(milliseconds: 520),
+  );
   double _drag = 0;
 
   @override
@@ -85,8 +90,11 @@ class _ToastViewState extends State<_ToastView>
 
   Future<void> hide() async {
     if (mounted) {
-      await _c.animateBack(0,
-          duration: const Duration(milliseconds: 260), curve: Curves.easeIn);
+      await _c.animateBack(
+        0,
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeIn,
+      );
     }
   }
 
@@ -102,8 +110,10 @@ class _ToastViewState extends State<_ToastView>
     final t = PastelScheme.of(context);
     final top = MediaQuery.paddingOf(context).top + 8;
     final calm = reduceMotion(context);
-    final bg = t.dark ? const Color(0xFF2A2A2A) : Pastel.ink;
-    final accent = widget.warn ? const Color(0xFFBDBDBD) : Colors.white;
+    final bg = t.accent;
+    final accent = widget.warn
+        ? t.onAccent.withValues(alpha: 0.72)
+        : t.onAccent;
     return AnimatedBuilder(
       animation: _c,
       builder: (_, child) {
@@ -138,39 +148,49 @@ class _ToastViewState extends State<_ToastView>
                 border: Border.all(color: const Color(0x1FFFFFFF)),
                 boxShadow: const [
                   BoxShadow(
-                      color: Color(0x66000000),
-                      blurRadius: 18,
-                      offset: Offset(0, 7),
-                      spreadRadius: -6),
+                    color: Color(0x66000000),
+                    blurRadius: 18,
+                    offset: Offset(0, 7),
+                    spreadRadius: -6,
+                  ),
                 ],
               ),
-              child: Row(children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration:
-                      BoxDecoration(color: accent, shape: BoxShape.circle),
-                  child: Center(
+              child: Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: accent,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
                       child: AppIcon(
-                          widget.warn
-                              ? AppIcons.warningAmberRounded
-                              : widget.icon,
-                          size: 18,
-                          color: Pastel.ink,
-                          accent: Pastel.ink)),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(widget.message,
+                        widget.warn
+                            ? AppIcons.warningAmberRounded
+                            : widget.icon,
+                        size: 18,
+                        color: t.accent,
+                        accent: t.accent,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      widget.message,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontSize: 14,
-                          height: 1.3,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.white)),
-                ),
-              ]),
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.3,
+                        fontWeight: FontWeight.w500,
+                        color: t.onAccent,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

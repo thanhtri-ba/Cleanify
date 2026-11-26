@@ -55,7 +55,9 @@ int mergeSimilarIntoDuplicates({
     for (var k = 0; k < s.items.length; k++) {
       final e = s.items[k];
       if (have.add(e.asset.id)) {
-        target.items.add(DuplicateItem(e.asset, exact: false, modelCosine: cos[k]));
+        target.items.add(
+          DuplicateItem(e.asset, exact: false, modelCosine: cos[k]),
+        );
       }
     }
     merged++;

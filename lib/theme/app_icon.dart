@@ -9,8 +9,14 @@ import 'app_icons.dart';
 /// lấy từ theme: lime đậm trên nền sáng, lime sáng khi icon có màu sáng (đặt trên nền đậm).
 /// [accent] ghi đè màu nhấn; truyền cùng màu với [color] để có icon một màu.
 class AppIcon extends StatelessWidget {
-  const AppIcon(this.data,
-      {super.key, this.size, this.color, this.accent, this.label});
+  const AppIcon(
+    this.data, {
+    super.key,
+    this.size,
+    this.color,
+    this.accent,
+    this.label,
+  });
   final AppIconData data;
   final double? size;
   final Color? color;
@@ -36,14 +42,20 @@ class AppIcon extends StatelessWidget {
     final sw = s <= 20 ? 1.9 : 1.75;
     final key = '${data.name}|${base.toARGB32()}|${acc.toARGB32()}|$sw';
     final svg = _cache.putIfAbsent(key, () {
-      final body = data.body.replaceAll('class="a"',
-          'stroke="${_hex(acc)}" stroke-opacity="${acc.a.toStringAsFixed(3)}"');
+      final body = data.body.replaceAll(
+        'class="a"',
+        'stroke="${_hex(acc)}" stroke-opacity="${acc.a.toStringAsFixed(3)}"',
+      );
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
           'stroke="${_hex(base)}" stroke-opacity="${base.a.toStringAsFixed(3)}" '
           'stroke-width="$sw" stroke-linecap="round" stroke-linejoin="round">$body</svg>';
     });
-    final pic =
-        SvgPicture.string(svg, width: s, height: s, excludeFromSemantics: true);
+    final pic = SvgPicture.string(
+      svg,
+      width: s,
+      height: s,
+      excludeFromSemantics: true,
+    );
     return label == null
         ? pic
         : Semantics(label: label, image: true, child: pic);

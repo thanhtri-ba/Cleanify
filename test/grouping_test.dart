@@ -53,20 +53,14 @@ void main() {
   });
 
   test('ảnh gần như trùng vẫn gom dù cách nhau một giờ', () {
-    final groups = groupPhotos([
-      photo('a', 0),
-      photo('b', 0, seconds: 3600),
-    ]);
+    final groups = groupPhotos([photo('a', 0), photo('b', 0, seconds: 3600)]);
     expect(groups, [
       [0, 1],
     ]);
   });
 
   test('ảnh chỉ hơi giống và cách xa thời gian thì không gom', () {
-    final groups = groupPhotos([
-      photo('a', 0),
-      photo('b', 25, seconds: 3600),
-    ]);
+    final groups = groupPhotos([photo('a', 0), photo('b', 25, seconds: 3600)]);
     expect(groups, isEmpty);
   });
 

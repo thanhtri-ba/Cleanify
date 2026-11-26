@@ -6,73 +6,71 @@ import 'motion.dart';
 /// Mọi nơi khác phải lấy màu từ đây (hoặc từ [AppColors]), không viết hex riêng.
 abstract final class Mono {
   static const ink = Color(
-    0xFF152D29,
-  ); // đen: chữ chính, nút chính, trạng thái "bật"
-  static const ink2 = Color(0xFF435F53); // chữ phụ
-  static const ink3 = Color(
-    0xFF61756F,
-  ); // chữ mờ (tương phản >= 4,5 trên trắng)
-  static const mid = Color(0xFF8A8A8A); // icon/biểu đồ mức giữa
-  static const soft = Color(0xFFB8B8B8); // biểu đồ mức nhạt, chấm trang trí
-  static const stroke = Color(0xFFD0D0D0); // viền nhấn, nút tắt
-  static const border = Color(0xFFDFE9E5); // viền thẻ, đường kẻ
-  static const chip = Color(0xFFEAF0ED); // nền chip, nút phụ
-  static const surface = Color(0xFFEAF2EE); // nền khối trong thẻ
-  static const bg = Color(0xFFF4F7F6); // nền trang
-  static const faint = Color(0xFFFAFAFA);
-  static const white = Color(0xFFFFFFFF);
+    0xFF242522,
+  ); // mực trên giấy: chữ chính, nút chính, trạng thái "bật"
+  static const ink2 = Color(0xFF5C5648); // chữ phụ
+  static const ink3 = Color(0xFF797468); // chữ mờ (tương phản >= 4,5 trên giấy)
+  static const mid = Color(0xFF9A9284); // icon/biểu đồ mức giữa
+  static const soft = Color(0xFFC3BAA9); // biểu đồ mức nhạt, chấm trang trí
+  static const stroke = Color(0xFFCEC4B4); // viền nhấn, nút tắt
+  static const border = Color(0xFFDED5C6); // viền thẻ, đường kẻ
+  static const chip = Color(0xFFE9E0D1); // nền chip, nút phụ
+  static const surface = Color(0xFFEFE7D9); // nền khối trong thẻ
+  static const bg = Color(0xFFF4ECDF); // nền trang
+  static const faint = Color(0xFFFBF7EF);
+  static const white = Color(0xFFFBF7EF); // "giấy trắng": mặt thẻ
 }
 
 /// Màu ngữ nghĩa, chỉ dùng ở chỗ màu mang thông tin: biểu đồ dung lượng,
 /// trạng thái xóa/lỗi, cảnh báo. Mọi nơi khác giữ đen-trắng-xám ([Mono]).
 abstract final class Semantic {
   // Không còn màu ngữ nghĩa: mọi trạng thái dùng đen/trắng/xám.
-  static const photos = Color(0xFF152D29);
-  static const videos = Color(0xFF61756F);
-  static const other = Color(0xFFB4B4B4);
-  static const danger = Color(0xFF152D29);
-  static const warning = Color(0xFF61756F);
+  static const photos = Color(0xFF252622);
+  static const videos = Color(0xFF797468);
+  static const other = Color(0xFFCEC4B4);
+  static const danger = Color(0xFF252622);
+  static const warning = Color(0xFF797468);
 }
 
-/// Bảng pastel cho trang chủ và màn quét: mỗi loại dữ liệu giữ một màu xuyên suốt
-/// (ảnh lime, video xanh dương, màn hình cam, quét tím). `*Bg` là nền nhạt, `*Deep`
+/// Bảng pastel cho trang chủ và màn quét. Tên lime/blue/amber/lilac giữ từ bảng cũ để
+/// code dùng chung, nhưng mọi giá trị đều là đen/trắng/xám. `*Bg` là nền nhạt, `*Deep`
 /// là chữ/icon đậm trên nền đó, còn lại là màu nhấn.
 abstract final class Pastel {
-  static const page = Color(0xFFF4F7F6);
-  static const ink = Color(0xFF152D29);
-  static const mute = Color(0xFF666666);
-  static const line = Color(0xFFDFE9E5);
-  static const track = Color(0xFFD6D6D6);
+  static const page = Color(0xFFF4ECDF);
+  static const ink = Color(0xFF242522);
+  static const mute = Color(0xFF797468);
+  static const line = Color(0xFFDED5C6);
+  static const track = Color(0xFFD5CCBD);
 
   // Tên giữ từ bảng pastel cũ để code dùng chung, nhưng mọi giá trị đều là đen/trắng/xám.
-  static const lime = Color(0xFF8A8A8A);
-  static const limeGlow = Color(0xFFEAF0ED);
-  static const limeBg = Color(0xFFEAF2EE);
-  static const limeBg2 = Color(0xFFE2E2E2);
-  static const limeDeep = Color(0xFF152D29);
-  static const limeText = Color(0xFF152D29);
-  static const limeSub = Color(0xFF595959);
+  static const lime = Color(0xFF9A9284);
+  static const limeGlow = Color(0xFFE9E0D1);
+  static const limeBg = Color(0xFFEFE7D9);
+  static const limeBg2 = Color(0xFFDED5C6);
+  static const limeDeep = Color(0xFF242522);
+  static const limeText = Color(0xFF242522);
+  static const limeSub = Color(0xFF5C5648);
 
-  static const blue = Color(0xFF61756F);
-  static const blueSoft = Color(0xFFBDBDBD);
-  static const blueBg = Color(0xFFECECEC);
-  static const blueDeep = Color(0xFF152D29);
+  static const blue = Color(0xFF797468);
+  static const blueSoft = Color(0xFFC3BAA9);
+  static const blueBg = Color(0xFFE4DECF);
+  static const blueDeep = Color(0xFF242522);
 
-  static const amber = Color(0xFFB4B4B4);
-  static const amberBg = Color(0xFFF2F2F2);
-  static const amberDeep = Color(0xFF152D29);
+  static const amber = Color(0xFFCEC4B4);
+  static const amberBg = Color(0xFFEFE7D9);
+  static const amberDeep = Color(0xFF242522);
 
-  static const lilac = Color(0xFF4A4A4A);
-  static const lilacBg = Color(0xFFEEEEEE);
-  static const lilacBg2 = Color(0xFFDEDEDE);
-  static const lilacDeep = Color(0xFF152D29);
-  static const lilacSub = Color(0xFF595959);
+  static const lilac = Color(0xFF5C5648);
+  static const lilacBg = Color(0xFFE7E1D4);
+  static const lilacBg2 = Color(0xFFD9D0C0);
+  static const lilacDeep = Color(0xFF242522);
+  static const lilacSub = Color(0xFF5C5648);
 
-  // Màn quét/dọn nền đen.
-  static const night = Color(0xFF0F0F0F);
-  static const night2 = Color(0xFF1A1A1A);
-  static const night3 = Color(0xFF2A2A2A);
-  static const nightMute = Color(0xFF9A9A9A);
+  // Màn quét/dọn nền sâu, cùng họ với chế độ tối của bản giấy.
+  static const night = Color(0xFF101311);
+  static const night2 = Color(0xFF171A19);
+  static const night3 = Color(0xFF343D37);
+  static const nightMute = Color(0xFFC4CDC6);
 }
 
 @immutable
@@ -109,7 +107,7 @@ class AppColors extends ThemeExtension<AppColors> {
     stroke: Mono.stroke,
     text2: Mono.ink2,
     text3: Mono.ink3,
-    accent1: Color(0xFF13795B),
+    accent1: Mono.ink,
     accent2: Mono.ink2,
     accentSoft: Mono.mid,
     tint1: Color(0x14000000),
@@ -117,14 +115,14 @@ class AppColors extends ThemeExtension<AppColors> {
   );
 
   static const dark = AppColors(
-    surfaceAlt: Color(0xFF20382B),
-    line: Color(0xFF2A4036),
-    stroke: Color(0xFF435F53),
-    text2: Color(0xFFBDBDBD),
-    text3: Color(0xFF9E9E9E),
-    accent1: Color(0xFF8DDDB4),
-    accent2: Color(0xFFBDBDBD),
-    accentSoft: Color(0xFFBDBDBD),
+    surfaceAlt: Color(0xFF2E3733),
+    line: Color(0xFF4B584F),
+    stroke: Color(0xFF647169),
+    text2: Color(0xFFC4CDC6),
+    text3: Color(0xFFADB8B1),
+    accent1: Color(0xFFEDF1E6),
+    accent2: Color(0xFFC4CDC6),
+    accentSoft: Color(0xFFC4CDC6),
     tint1: Color(0x24FFFFFF),
     tint2: Color(0x14FFFFFF),
   );
@@ -186,15 +184,13 @@ ThemeData buildAppTheme(Brightness brightness) {
   // Đồng bộ nền và màu nhấn với PastelScheme để hai nguồn màu
   // không lệch nhau — widget lấy qua colorScheme và widget lấy qua PastelScheme
   // phải ra cùng một màu.
-  final bg = dark ? const Color(0xFF0E1916) : const Color(0xFFF4F7F6);
-  final surface = dark ? const Color(0xFF172720) : Mono.white;
-  final primary = dark ? const Color(0xFF8DDDB4) : const Color(0xFF13795B);
-  final onPrimary = dark ? Mono.ink : Mono.white;
-  final primaryContainer = dark
-      ? const Color(0xFF222222)
-      : const Color(0xFFEAF0ED);
-  final ink = dark ? Mono.white : Mono.ink;
-  final inkOn = dark ? Mono.ink : Mono.white;
+  final bg = dark ? const Color(0xFF171A19) : const Color(0xFFF4ECDF);
+  final surface = dark ? const Color(0xFF242927) : const Color(0xFFFBF7EF);
+  final primary = dark ? const Color(0xFFEDF1E6) : const Color(0xFF252622);
+  final onPrimary = dark ? const Color(0xFF17201A) : const Color(0xFFFFF9EF);
+  final primaryContainer = dark ? const Color(0xFF343D37) : Mono.chip;
+  final ink = dark ? const Color(0xFFF5F4ED) : Mono.ink;
+  final inkOn = dark ? const Color(0xFF17201A) : const Color(0xFFFFF9EF);
 
   final scheme = ColorScheme(
     brightness: brightness,
@@ -206,7 +202,7 @@ ThemeData buildAppTheme(Brightness brightness) {
     onSecondaryContainer: primary,
     secondary: ink,
     onSecondary: inkOn,
-    error: const Color(0xFFBC4749),
+    error: const Color(0xFF8C3B32),
     onError: inkOn,
     surface: surface,
     onSurface: ink,
@@ -217,6 +213,7 @@ ThemeData buildAppTheme(Brightness brightness) {
   final shape16 = RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(16),
   );
+  // Bản giấy bo nhẹ hơn bản cũ: thẻ 18, hộp thoại 24.
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
@@ -258,7 +255,7 @@ ThemeData buildAppTheme(Brightness brightness) {
       elevation: 0,
       shape: RoundedRectangleBorder(
         side: BorderSide(color: x.line),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(18),
       ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
@@ -271,7 +268,7 @@ ThemeData buildAppTheme(Brightness brightness) {
     dialogTheme: DialogThemeData(
       backgroundColor: surface,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
@@ -304,8 +301,8 @@ ThemeData buildAppTheme(Brightness brightness) {
         elevation: 0,
         backgroundColor: primary,
         foregroundColor: onPrimary,
-        disabledBackgroundColor: dark ? const Color(0xFF242424) : Mono.chip,
-        disabledForegroundColor: dark ? const Color(0xFF6E6E6E) : Mono.mid,
+        disabledBackgroundColor: dark ? const Color(0xFF2E3733) : Mono.chip,
+        disabledForegroundColor: dark ? const Color(0xFF8A958D) : Mono.mid,
         textStyle: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w600,

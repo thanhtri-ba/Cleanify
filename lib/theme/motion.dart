@@ -6,7 +6,8 @@ const Duration kMotionMed = Duration(milliseconds: 280);
 const Curve kMotionCurve = Curves.easeOutCubic;
 
 /// Người dùng bật "Reduce Motion" (iOS) / tắt animation (Android).
-bool reduceMotion(BuildContext context) => MediaQuery.disableAnimationsOf(context);
+bool reduceMotion(BuildContext context) =>
+    MediaQuery.disableAnimationsOf(context);
 
 /// Chuyển trang cho Android: trang mới trượt vào từ phải, trang cũ lùi nhẹ sang
 /// trái rồi dừng. iOS không dùng builder này (giữ chuyển trang Cupertino để còn
@@ -21,15 +22,22 @@ bool reduceMotion(BuildContext context) => MediaQuery.disableAnimationsOf(contex
 class SlidePageTransitionsBuilder extends PageTransitionsBuilder {
   const SlidePageTransitionsBuilder();
   @override
-  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context,
-      Animation<double> animation, Animation<double> secondaryAnimation, Widget child) {
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
     if (reduceMotion(context)) return child;
-    final enter = Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
-        .chain(CurveTween(curve: kMotionCurve))
-        .animate(animation);
-    final leave = Tween<Offset>(begin: Offset.zero, end: const Offset(-0.22, 0))
-        .chain(CurveTween(curve: kMotionCurve))
-        .animate(secondaryAnimation);
+    final enter = Tween<Offset>(
+      begin: const Offset(1, 0),
+      end: Offset.zero,
+    ).chain(CurveTween(curve: kMotionCurve)).animate(animation);
+    final leave = Tween<Offset>(
+      begin: Offset.zero,
+      end: const Offset(-0.22, 0),
+    ).chain(CurveTween(curve: kMotionCurve)).animate(secondaryAnimation);
     return SlideTransition(
       position: leave,
       child: SlideTransition(position: enter, child: child),
@@ -55,22 +63,27 @@ class _PressScaleState extends State<PressScale> {
 
   @override
   Widget build(BuildContext context) => Listener(
-        onPointerDown: (_) => _set(true),
-        onPointerUp: (_) => _set(false),
-        onPointerCancel: (_) => _set(false),
-        child: AnimatedScale(
-          scale: _down && !reduceMotion(context) ? 0.97 : 1,
-          duration: const Duration(milliseconds: 90),
-          curve: Curves.easeOut,
-          child: widget.child,
-        ),
-      );
+    onPointerDown: (_) => _set(true),
+    onPointerUp: (_) => _set(false),
+    onPointerCancel: (_) => _set(false),
+    child: AnimatedScale(
+      scale: _down && !reduceMotion(context) ? 0.97 : 1,
+      duration: const Duration(milliseconds: 90),
+      curve: Curves.easeOut,
+      child: widget.child,
+    ),
+  );
 }
 
 /// Hiện lần lượt: fade + trượt lên 12px, trễ [index] x 60ms. Chỉ chạy lần đầu widget
 /// được dựng; [index] từ [maxAnimated] trở đi hiện ngay (danh sách dài không bị trễ).
 class Reveal extends StatelessWidget {
-  const Reveal({super.key, required this.index, required this.child, this.maxAnimated = 8});
+  const Reveal({
+    super.key,
+    required this.index,
+    required this.child,
+    this.maxAnimated = 8,
+  });
   final int index;
   final int maxAnimated;
   final Widget child;
@@ -95,8 +108,13 @@ class Reveal extends StatelessWidget {
 
 /// Số đếm từ 0 (lần đầu) hoặc từ giá trị cũ lên giá trị mới.
 class CountUp extends StatelessWidget {
-  const CountUp(
-      {super.key, required this.value, required this.builder, this.duration = const Duration(milliseconds: 600), this.decimals = 0});
+  const CountUp({
+    super.key,
+    required this.value,
+    required this.builder,
+    this.duration = const Duration(milliseconds: 600),
+    this.decimals = 0,
+  });
   final double value;
   final int decimals;
   final Duration duration;

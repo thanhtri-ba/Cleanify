@@ -288,7 +288,8 @@ class _ScanPageState extends State<ScanPage> {
           Map<String, Uint8List> rawVision = const {};
           if (Platform.isIOS) {
             try {
-              rawVision = await _vision.invokeMapMethod<String, Uint8List>(
+              rawVision =
+                  await _vision.invokeMapMethod<String, Uint8List>(
                     'featurePrints',
                     pending.map((a) => a.id).toList(),
                   ) ??

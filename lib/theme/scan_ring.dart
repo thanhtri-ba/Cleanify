@@ -6,11 +6,13 @@ import 'app_theme.dart';
 
 /// Vòng tiến độ nền tối: phần đã chạy tô gradient lime sang xanh, đầu nét tròn.
 class ScanRingPainter extends CustomPainter {
-  ScanRingPainter(this.f,
-      {this.width = 12,
-      this.track = Pastel.night3,
-      this.from = Colors.white,
-      this.to = const Color(0xFFBDBDBD)});
+  ScanRingPainter(
+    this.f, {
+    this.width = 12,
+    this.track = Pastel.night3,
+    this.from = Colors.white,
+    this.to = const Color(0xFFBDBDBD),
+  });
   final double f;
   final double width;
   final Color track;

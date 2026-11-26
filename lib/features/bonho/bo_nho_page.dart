@@ -1,234 +1,245 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../../core/platform/device_storage.dart';
-import '../../core/platform/device_text.dart';
+import '../../core/platform/file_share.dart';
 import '../../core/scanner/scan_service.dart';
-import '../../theme/pastel_scheme.dart';
-import '../../theme/tick_dial.dart';
-import '../nhom/nhom_page.dart' show dungLuong;
+import '../../theme/paper.dart';
+import '../../theme/pal.dart';
+import '../shell/app_dock.dart';
 import '../shell/page_kit.dart';
 
-class BoNhoPage extends StatefulWidget {
-  const BoNhoPage({super.key, required this.service});
-  final ScanService service;
+String _sp(double x, [int d = 1]) => x.toStringAsFixed(d).replaceAll('.', ',');
 
-  @override
-  State<BoNhoPage> createState() => _BoNhoPageState();
+// Màu cố định cho bảng dung lượng: đã dùng, ảnh trùng có thể dọn, còn trống.
+const _mauDung = Color(0xFF2F6F73);
+const _mauDon = Color(0xFFD9824B);
+const _mauTrong = Color(0xFFCFE2D6);
+
+String _csvO(String v) {
+  var x = v;
+  if (RegExp(r'^[=+@\-]').hasMatch(x)) x = "'$x";
+  return '"${x.replaceAll('"', '""')}"';
 }
 
-class _BoNhoPageState extends State<BoNhoPage> {
-  int _tong = 0;
-  int _trong = 0;
+/// Bộ nhớ: vòng dung lượng máy, thanh phân đoạn, nút dọn và xuất CSV.
+class BoNhoPage extends StatelessWidget {
+  const BoNhoPage({super.key, required this.service});
 
-  @override
-  void initState() {
-    super.initState();
-    _nap();
-  }
+  final ScanService service;
 
-  Future<void> _nap() async {
-    final r = await DeviceStorage.read();
-    if (!mounted || r == null) return;
-    setState(() {
-      _tong = r.total;
-      _trong = r.free;
-    });
+  Future<void> _xuatCsv(BuildContext context) async {
+    final s = service;
+    final rows = <List<String>>[
+      ['Nhóm', 'Số ảnh', 'Ảnh đề xuất dọn', 'Dung lượng dọn (MB)'],
+    ];
+    for (var i = 0; i < s.nhom.length; i++) {
+      final g = s.nhom[i];
+      var bytes = 0;
+      for (final it in g.items.skip(1)) {
+        bytes += s.kichThuoc(it.asset.id) ?? 0;
+      }
+      rows.add([
+        '${i + 1}',
+        '${g.items.length}',
+        '${g.items.length - 1}',
+        (bytes / (1024 * 1024)).toStringAsFixed(2),
+      ]);
+    }
+    final csv = '﻿${rows.map((r) => r.map(_csvO).join(',')).join('\r\n')}';
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/cleanify-bao-cao.csv');
+    await file.writeAsString(csv);
+    final ok = await FileShare.share(file.path);
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(content: Text('Không mở được bảng chia sẻ.')),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
+    final p = Pal.of(context);
     return ListenableBuilder(
-      listenable: widget.service,
-      builder: (context, _) {
-        final s = widget.service;
-        final daDung = _tong - _trong;
-        final f = _tong <= 0 ? 0.0 : daDung / _tong;
-        final sauDon = _trong + s.byteXoaDuoc;
-
-        return PageScaffold(
-          title: 'Bộ nhớ',
-          subtitle: _tong <= 0
-              ? 'Chưa đọc được dung lượng máy'
-              : '${dungLuong(daDung)} / ${dungLuong(_tong)} đã dùng',
-          showBack: false,
-          children: [
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.fromLTRB(22, 26, 22, 20),
-              decoration: BoxDecoration(
-                color: t.card,
-                borderRadius: BorderRadius.circular(28),
+      listenable: service,
+      builder: (context, _) => FutureBuilder<({int total, int free})?>(
+        future: DeviceStorage.read(),
+        builder: (context, snap) {
+          final o = snap.data;
+          final total = o?.total ?? 0;
+          final free = o?.free ?? 0;
+          final used = total - free;
+          final don = service.byteXoaDuoc;
+          final donGb = don / (1024 * 1024 * 1024);
+          final dungKhac = (used - don).clamp(0, used).toInt();
+          double gb(int b) => b / (1024 * 1024 * 1024);
+          final f = total == 0 ? 0.0 : used / total;
+          return PaperPage(
+            bleed: SizedBox(
+              height: 330,
+              width: double.infinity,
+              child: TornTop(
+                height: 34,
+                seed: 11,
+                child: Image.asset(
+                  Sceneries.tram,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.bottomCenter,
+                  width: double.infinity,
+                ),
               ),
-              child: Column(
-                children: [
-                  TickRing(
-                    parts: [(f.clamp(0.0, 1.0).toDouble(), t.accent)],
-                    size: 196,
-                    track: t.track,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          '${(f * 100).round()}',
+            ),
+            children: [
+              const ScreenTitle('Bộ nhớ'),
+              if (total > 0) ...[
+                const SizedBox(height: 14),
+                PalCard(
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+                  radius: 28,
+                  child: Column(
+                    children: [
+                      TickRing(
+                        progress: f,
+                        size: 196,
+                        segments: [
+                          (dungKhac / total, _mauDung),
+                          (don / total, _mauDon),
+                          (free / total, _mauTrong),
+                        ],
+                        center: Text(
+                          '${(f * 100).round()}%',
                           style: TextStyle(
                             fontSize: 46,
                             fontWeight: FontWeight.w700,
                             letterSpacing: -1.5,
-                            color: t.ink,
+                            color: p.ink,
                           ),
                         ),
-                        Text(
-                          '%',
-                          style: TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w600,
-                            color: t.mute,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  if (_tong > 0)
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(999),
-                      child: SizedBox(
-                        height: 14,
-                        child: Row(
-                          children: [
-                            Expanded(
-                              flex: daDung < 1 ? 1 : daDung ~/ 1000000,
-                              child: Container(color: t.accent),
-                            ),
-                            const SizedBox(width: 2),
-                            Expanded(
-                              flex: _trong < 1 ? 1 : _trong ~/ 1000000,
-                              child: Container(color: t.track),
-                            ),
-                          ],
-                        ),
                       ),
-                    ),
-                  const SizedBox(height: 16),
-                  _Dong(mau: t.accent, ten: 'Đã dùng', gia: dungLuong(daDung)),
-                  _Dong(
-                    mau: t.track,
-                    ten: 'Còn trống',
-                    phu: 'theo số hệ điều hành hiện trong $storageSettingsPath',
-                    gia: dungLuong(_trong),
-                    dau: false,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            if (s.pha == PhaQuet.xong && s.anhXoaDuoc > 0)
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 16,
-                ),
-                decoration: BoxDecoration(
-                  color: t.card,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(
-                  children: [
-                    _Dong(
-                      mau: t.mute,
-                      ten: 'Ảnh trùng dọn được',
-                      phu: '${s.anhXoaDuoc} ảnh trong ${s.nhom.length} nhóm',
-                      gia: s.byteXoaDuoc > 0 ? dungLuong(s.byteXoaDuoc) : '—',
-                    ),
-                    if (s.byteXoaDuoc > 0)
-                      _Dong(
-                        mau: t.ink,
-                        ten: 'Còn trống sau khi dọn',
-                        gia: dungLuong(sauDon),
-                        dau: false,
+                      const SizedBox(height: 14),
+                      Text(
+                        '${_sp(gb(used))} / ${_sp(gb(total))} GB đã dùng',
+                        style: TextStyle(fontSize: 14, color: p.mute),
                       ),
-                  ],
+                      const SizedBox(height: 18),
+                      _Muc(
+                        color: _mauDung,
+                        ten: 'Đã dùng',
+                        mota: 'ảnh, app và hệ thống',
+                        gia: '${_sp(gb(dungKhac))} GB',
+                        p: p,
+                      ),
+                      _Muc(
+                        color: _mauDon,
+                        ten: 'Dọn được',
+                        mota: 'ảnh trùng trong nhóm',
+                        gia: '${_sp(donGb, 2)} GB',
+                        p: p,
+                      ),
+                      _Muc(
+                        color: _mauTrong,
+                        ten: 'Trống',
+                        mota: 'theo số iOS hiện trong Cài đặt',
+                        gia: '${_sp(gb(free))} GB',
+                        p: p,
+                      ),
+                    ],
+                  ),
                 ),
-              )
-            else
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text(
-                  s.pha == PhaQuet.xong
-                      ? 'Lần quét gần nhất không tìm thấy nhóm nào.'
-                      : 'Quét thư viện để biết bao nhiêu dung lượng là ảnh trùng.',
-                  style: TextStyle(fontSize: 13, height: 1.5, color: t.mute),
-                ),
+              ],
+              const SizedBox(height: 14),
+              Text(
+                'Dung lượng của ảnh bạn đã nhập, không phải bộ nhớ toàn thiết bị.',
+                style: TextStyle(fontSize: 12, height: 1.5, color: p.mute),
               ),
-            const SizedBox(height: 10),
-            if (_tong <= 0)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text(
-                  'Dung lượng máy đọc qua kênh native của hệ điều hành, '
-                  'nên trên máy ảo có thể không có số.',
-                  style: TextStyle(fontSize: 12, height: 1.5, color: t.mute),
+              const SizedBox(height: 18),
+              if (don > 0)
+                PrimaryBtn(
+                  label: 'Dọn ${_sp(donGb, 2)} GB ảnh trùng',
+                  icon: 'o',
+                  onTap: () => AppDock.goTab('thuvien'),
+                )
+              else
+                Text(
+                  'Quét thư viện để biết bao nhiêu trong phần "Ảnh" là ảnh trùng.',
+                  style: TextStyle(fontSize: 13, height: 1.5, color: p.mute),
                 ),
+              const SizedBox(height: 12),
+              GhostBtn(
+                label: 'Xuất báo cáo CSV',
+                onTap: service.nhom.isEmpty ? () {} : () => _xuatCsv(context),
               ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 }
 
-class _Dong extends StatelessWidget {
-  const _Dong({
-    required this.mau,
+/// Một mục trong bảng dung lượng: chấm màu, tên, mô tả ngắn và số GB.
+class _Muc extends StatelessWidget {
+  const _Muc({
+    required this.color,
     required this.ten,
+    required this.mota,
     required this.gia,
-    this.phu,
-    this.dau = true,
+    required this.p,
   });
-  final Color mau;
-  final String ten;
-  final String gia;
-  final String? phu;
-  final bool dau;
+
+  final Color color;
+  final String ten, mota, gia;
+  final Pal p;
 
   @override
   Widget build(BuildContext context) {
-    final t = PastelScheme.of(context);
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 11),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-        border: dau ? null : Border(top: BorderSide(color: t.line)),
+        border: Border(top: BorderSide(color: p.line)),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              color: mau,
-              borderRadius: BorderRadius.circular(3),
+          Padding(
+            padding: const EdgeInsets.only(top: 5),
+            child: Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(ten, style: TextStyle(fontSize: 14, color: t.ink)),
-                if (phu != null)
-                  Text(phu!, style: TextStyle(fontSize: 12, color: t.mute)),
+                Text(
+                  ten,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: p.ink,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  mota,
+                  style: TextStyle(fontSize: 12, height: 1.4, color: p.mute),
+                ),
               ],
             ),
           ),
+          const SizedBox(width: 10),
           Text(
             gia,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: t.ink,
+              color: p.ink,
             ),
           ),
         ],
