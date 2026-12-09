@@ -10,7 +10,8 @@ Người phụ trách sản phẩm: overview → requirements → UI/UX → qual
 
 | Tài liệu | Nội dung / nhóm prompt |
 | --- | --- |
-| [README](../README.md) | Tổng quan, chạy dự án, bảng đối chiếu |
+| [README](../README.md) | Giới thiệu sản phẩm, hình UI, mô hình, chạy dự án, bảng đối chiếu |
+| [Visual assets](assets/readme/README.md) | Logo, icon, poster, screenshot và nguồn thiết kế README |
 | [AGENTS](../AGENTS.md) | Hướng dẫn agent và giới hạn phạm vi |
 | [CONTRIBUTING](../CONTRIBUTING.md) | Đóng góp, coding standards, lỗi và review; 27–28 |
 | [CHANGELOG](../CHANGELOG.md) | Lịch sử thay đổi có thể đối chiếu |
@@ -33,3 +34,11 @@ Người phụ trách sản phẩm: overview → requirements → UI/UX → qual
 “Hiện có” nghĩa là tìm thấy code hoặc cấu hình, chưa chứng minh chạy thành công. “Đề xuất” chưa được phê duyệt triển khai. “Chưa xác minh” cần truy vết hoặc chạy thử. Task `COMPLETED` chỉ áp dụng cho deliverable và acceptance criteria của task đó.
 
 Không có tài liệu API server, RBAC server, Docker hay env example riêng vì chưa có nhu cầu/cấu hình thực tế được xác nhận. Hợp đồng native và quyền hệ điều hành được mô tả ở các tài liệu tương ứng. Bộ tài liệu hiện tại không thay thế nghiên cứu tham chiếu hoặc nghiệm thu thiết bị.
+
+## Đọc phần đặc tả chi tiết
+
+- Muốn biết thao tác phải xử lý thế nào: đọc “Đặc tả nghiệp vụ chi tiết” trong [Requirements](04-REQUIREMENTS.md).
+- Muốn kiểm vì sao hai ảnh được gom: đọc G-01 đến G-09 trong [Grouping Rules](18-GROUPING-RULES.md), phân biệt default config và config service.
+- Muốn triển khai/test phục hồi phiên: đọc data dictionary, snapshot JSON và ma trận vòng đời trong [Data Design](13-DATA-DESIGN.md).
+- Muốn kiểm tính đúng đắn trước sửa: đọc các TC có dữ liệu cụ thể trong [Quality](29-QUALITY-AND-ACCEPTANCE.md).
+- Muốn chọn việc tiếp theo: đọc work package ARCH-01/SAFE-01/DATA-01/DATA-02/QA-01 trong [Implementation Plan](37-IMPLEMENTATION-PLAN.md).

@@ -12,6 +12,8 @@ Có source Flutter Android/iOS và website riêng. Bản khai báo là `0.1.0+1`
 
 | ID | Trạng thái | Bằng chứng / bước tiếp theo |
 | --- | --- | --- |
+| DOC-03 | COMPLETED | Thiết kế README dạng giới thiệu sản phẩm, logo/icon vector, poster, badge và bộ hình UI/model; xem nhật ký visual bên dưới |
+| DOC-02 | COMPLETED | Viết sâu 10 tài liệu theo nghiệp vụ, dữ liệu, nhánh thuật toán, test case và work package; kiểm tra theo nhật ký bên dưới |
 | DOC-01 | COMPLETED | README, 3 file quản trị và 14 file docs; kiểm tra liên kết, heading và diff theo nhật ký dưới |
 | RES-01 | TODO | Chưa đọc/đánh giá Immich; cần nghiên cứu riêng và ghi nguồn |
 | PROD-01 | TODO | Chờ chốt câu hỏi trong overview và yêu cầu; chưa có phê duyệt MVP |
@@ -55,3 +57,45 @@ Trạng thái hợp lệ: `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `BLOCKED`, `COMPLE
 ### Quyết định mới
 
 ADR-001 và ADR-004 áp dụng cho cách tổ chức/diễn giải tài liệu; ADR-002 ghi nhận code đã tồn tại; ADR-003 vẫn là đề xuất kiến trúc. Xem [Decision Log](43-DECISION-LOG.md).
+
+## Phiên viết sâu tài liệu 09/12/2026
+
+### Phạm vi DOC-02
+
+Phản hồi của người dùng: tài liệu trước quá khái quát. Bổ sung chi tiết cho 10 tài liệu nghiệp vụ/kỹ thuật thay vì chỉ mở rộng checklist. Không sửa source ứng dụng.
+
+- Requirements: tiền điều kiện, đầu vào/đầu ra, lỗi, ví dụ, chính sách tập ID và các quyết định sản phẩm.
+- Architecture/grouping: state machine, tensor/model lifecycle, cấu hình service thật, thứ tự thuật toán, điều kiện gate/ngoại lệ và metadata UI.
+- Data: dictionary, JSON minh họa, bố cục cache theo byte, vòng đời dữ liệu và snapshot thiếu feature.
+- Quality: TC-DELETE-01/02, TC-RESTORE-01, TC-EXACT-01, TC-ALBUM-01, TC-GROUP-01; quy trình benchmark và nhãn độc lập.
+- UX/security: trạng thái từng màn, partial success, ranh giới xóa, dữ liệu dump và runbook nghi xóa nhầm.
+- Plan/release/overview: work package theo dependency, file dự kiến, DoD, cách chẩn đoán và tình huống sản phẩm thực tế.
+- Known issues bổ sung ISS-14–19, cập nhật ISS-03 theo caller đã truy vết.
+
+### Kiểm tra và giới hạn
+
+Kiểm toàn bộ 18 file Markdown quản trị/docs: liên kết file, anchor nội bộ, code fence và trailing whitespace bằng script; kết quả không có lỗi. `git diff --check` đạt. Chưa chạy analyze/test/build hoặc thử thiết bị; các phát hiện mới được gắn nhãn đọc code, chưa đóng issue hay đánh dấu tính năng đạt nghiệm thu.
+
+### Công việc tiếp theo
+
+Nội dung chi tiết đủ để review luồng và chọn task; chưa có bằng chứng chạy baseline. Ưu tiên xác minh ISS-03/15/16 bằng fake API, chốt định nghĩa exact và kỳ vọng screenshot trước sửa code khi được giao. RES-01 và PROD-01 vẫn TODO; viết sâu không thay phê duyệt MVP hay nghiên cứu tham chiếu.
+
+## Phiên thiết kế README trực quan 09/12/2026
+
+Người dùng yêu cầu README có nhiều hình ảnh như trang giới thiệu app, tham khảo bố cục Immich. Đã đưa logo, tagline, badge local và poster lên đầu; thêm feature matrix, UI showcase, light/dark, bảng tín hiệu AI, brand kit, quickstart và liên kết tài liệu. Nội dung đối chiếu cũ được giữ trong phần details mở rộng.
+
+### Tài nguyên
+
+`docs/assets/readme/` chứa poster PNG tạo bằng built-in imagegen, prompt gốc, SVG logo nền sáng/tối, icon CF phát triển từ nhận diện hiện có, 5 badge local, 7 screenshot web và 4 board PNG kèm nguồn HTML. [Visual assets README](assets/readme/README.md) ghi nguồn, kích thước và cách xuất lại.
+
+### Xác minh và giới hạn
+
+Đã kiểm trực quan poster và bốn board; render README local để kiểm logo/badge/hình. Kiểm liên kết Markdown, tham chiếu ảnh HTML/SVG và `git diff --check`. Chỉ thay tài liệu và tài nguyên giới thiệu; không thay launcher icon, UI ứng dụng, model hoặc cấu hình build. Không gắn AGPL/Discord/store badge chưa có căn cứ. Chưa push hoặc xác minh hiển thị trên GitHub thật; chưa chạy test ứng dụng vì code không đổi trong task này.
+
+## Chỉnh logo theo phản hồi người dùng
+
+Thay monogram CF góc cạnh trong bộ README bằng CF nét tròn lồng nhau theo ảnh poster; chỉnh chữ đen than trên nền ngà và chữ ngà trên nền than. Đồng bộ icon, wordmark, brand kit và preview local. Không thay asset branding đang dùng trong ứng dụng hoặc launcher icon. Kiểm SVG XML, xem ảnh render sáng/tối và `git diff --check`; không chạy test app cho thay đổi tài nguyên README.
+
+## Đồng bộ logo theo ảnh lựa chọn mới nhất
+
+Người dùng yêu cầu áp dụng logo CF góc cạnh trong ảnh mới nhất cho toàn bộ README. Bản chuẩn hiện tại thay thế lựa chọn nét tròn trước đó: đồng bộ wordmark sáng/tối, icon, brand kit, logo preview và poster bằng cùng mẫu góc cạnh. README tham chiếu file hậu tố v3 để tránh cache. Các mục chỉnh nét tròn phía trên là nhật ký lịch sử, không phải bản chuẩn đang dùng. Chưa thay launcher hoặc branding nội bộ app.

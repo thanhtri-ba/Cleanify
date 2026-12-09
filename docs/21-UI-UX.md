@@ -40,3 +40,43 @@ Nguồn thiết kế hiện tại nằm trong `lib/theme/`: `Pal`, `PaperPage`, 
 - Màn còn trống phải có trạng thái trung thực; chưa quảng bá là chức năng video hoàn chỉnh.
 
 Liên quan: [yêu cầu](04-REQUIREMENTS.md), [kiểm thử UI](29-QUALITY-AND-ACCEPTANCE.md), [kiến trúc](10-SYSTEM-ARCHITECTURE.md).
+
+## Đặc tả trạng thái từng màn quan trọng
+
+### Trang chủ và màn quét
+
+| Trạng thái | Nội dung cần hiển thị | Hành động | Điều kiện thoát |
+| --- | --- | --- | --- |
+| Chưa quét | Mục đích và phạm vi quét, không dùng số liệu giả | Quét ảnh, xem quyền | Người dùng bắt đầu |
+| Không có quyền | Giải thích thiếu quyền, không hiển thị “0 ảnh trùng” | Mở cài đặt/thử lại | Quyền thay đổi |
+| Limited | Nhãn tập ảnh đã chọn, số ảnh trong phạm vi | Chọn thêm ảnh | Đọc lại trạng thái và quét phù hợp |
+| Đang quét | Ảnh vừa đọc, đã duyệt/tổng, trạng thái pause, ước lượng khi đủ mẫu | Pause/resume/hủy | Hoàn tất/hủy/lỗi |
+| Kết quả một phần | Số ảnh thành công và chưa đọc được | Xem nhóm, thử lại | Không biến thành đủ nếu chỉ đổi tab |
+| Kết quả cũ | Thời điểm phiên, chú thích thư viện có thể thay đổi | Xem, quét lại | Phiên mới hoàn tất |
+| Vượt giới hạn | Nêu rõ số ảnh và giới hạn 2.000 | Điều chỉnh quyền hoặc quay lại | Tập hợp lệ, không tự cắt âm thầm |
+
+`conLai` hiện chỉ ước lượng sau ít nhất 12 ảnh và dựa thời gian trôi/daQuet. Chưa có cơ chế loại thời gian pause trong getter này; không khẳng định ETA phản ánh chính xác thời gian tính toán còn lại.
+
+### Màn chi tiết nhóm
+
+Hiển thị vị trí ảnh đang xem, ảnh chọn giữ và trạng thái bảo vệ. Đại diện kỹ thuật là đề xuất ban đầu; cần phân biệt “được đề xuất giữ” với “đã được người dùng bảo vệ”. Nhãn cosine phải có lời giải thích, đặc biệt khi nhân 100 để hiển thị.
+
+Ví dụ nhóm A/B/C, người dùng chọn giữ C: UI cần cập nhật dấu giữ trước khi mở dialog. Nếu B được bảo vệ, xác nhận phải tính số ảnh thực sự đủ điều kiện thay vì vẫn ghi dọn A/B. Sau API trả chỉ A, C và B phải còn trên màn hoặc được đồng bộ lại từ service.
+
+Hiện màn chi tiết có state `_anh` và `_giu` riêng; service cũng có nhóm riêng. Đây là hai nguồn state cần đồng bộ sau xóa một phần, thay ngưỡng hoặc quyền ảnh đổi. Không chỉ kiểm dịch vụ notifyListeners rồi mặc định màn chi tiết tự đúng.
+
+### Hộp xác nhận dọn
+
+Nội dung đề xuất gồm số ảnh đủ điều kiện, số ảnh bị giữ do bảo vệ, ảnh/nhóm bị tác động và hành động quay lại. Không hứa “được chuyển vào mục đã xóa” như một bảo đảm đa nền tảng khi chưa xác nhận hành vi OS. Sau thao tác, phân biệt đã xóa, chưa xóa và hủy hệ thống.
+
+Ví dụ copy đề xuất: “Bạn đang chọn dọn 3 ảnh. 2 ảnh được bảo vệ sẽ được giữ lại. Kiểm tra lựa chọn trước khi tiếp tục.” Con số phải tính từ cùng policy dùng khi gửi API, không tính một lần ở UI rồi bỏ kiểm tại service.
+
+## Checklist tương tác và khả năng truy cập
+
+- Nhãn giữ/bảo vệ có text hoặc semantics, không chỉ icon/màu.
+- Khi tăng cỡ chữ, dialog vẫn cuộn/đọc và nút hủy không ra ngoài màn.
+- Screen reader đọc được số ảnh, trạng thái chọn và tiến trình theo mức cập nhật hợp lý.
+- Khi lỗi hoặc hủy, focus quay về hành động phù hợp; không tự mở lại dialog xóa.
+- Thử quay lại từ chi tiết trong khi service có kết quả mới; không giữ một nhóm stale rồi dọn bằng chỉ số cũ.
+
+Các mục này là tiêu chí thiết kế/kiểm thử, chưa có bằng chứng accessibility audit đạt.

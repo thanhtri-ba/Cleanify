@@ -52,3 +52,27 @@ Chưa thấy workflow CI trong danh sách file cấu hình đã kiểm. Đề xu
 6. Chuẩn bị kênh tiếp nhận lỗi và hướng khắc phục. Rollback binary không tự khôi phục ảnh đã xóa hoặc dữ liệu đã migration.
 
 Liên quan: [an toàn dữ liệu](20-SECURITY-AND-DATA-SAFETY.md), [trạng thái](42-PROJECT-STATUS.md).
+
+## Chẩn đoán theo triệu chứng
+
+| Triệu chứng | Kiểm tra có căn cứ | Bằng chứng cần ghi |
+| --- | --- | --- |
+| Dart SDK không thỏa pubspec | Đọc `flutter --version`, SDK constraint; chọn Flutter tương thích thay vì hạ constraint tùy tiện | Phiên bản Flutter/Dart, lỗi solver |
+| Bấm quét rồi lỗi model | Kiểm model asset, đường load file/asset, log ONNX và RAM | Platform, build mode, backend, lỗi đầy đủ đã khử riêng tư |
+| Android debug chạy, release lỗi | Kiểm rules R8/ONNX và artifact release thực tế | Cấu hình rules và stack trace release |
+| Chọn thêm ảnh không mở bảng | Kiểm quyền hiện tại, manifest và fallback cài đặt | OS/API, permission state trước/sau |
+| Quét xong nhưng thiếu nhóm | Kiểm n đọc được, config thực tế, cache, screenshot và ảnh xoay | Dump bằng ảnh thử, không chỉ ảnh chụp màn hình |
+| Mở lại thấy nhóm nhưng dọn lỗi | Kiểm snapshot và feature list trước thao tác | TC-RESTORE-01 bằng mock, tránh ảnh thật |
+| Website trông khác mobile | Xác định đang chạy HTML trong sites hay Flutter | URL, entrypoint và README tương ứng |
+
+## Quy trình candidate release đề xuất
+
+1. Đóng băng commit candidate và ghi version/build từ pubspec, app/bundle ID, SDK và dependency lockfile.
+2. Chạy analyze/test trên candidate; lưu lệnh, exit status và mọi case bị bỏ qua.
+3. Build release theo từng nền tảng; kiểm signing thực tế, không suy từ tên file `release`.
+4. Cài lên thiết bị mục tiêu; chạy quyền full/limited/denied, cold/warm scan, pause/hủy và xóa bộ ảnh thử.
+5. Đối chiếu release gate với requirements; mọi ngoại lệ có người phụ trách chấp thuận và ghi decision log.
+6. Tạo bản ghi phát hành gồm commit, artifact, checksum theo quy trình đội ngũ, kết quả kiểm, known issues và cách xử lý sự cố.
+7. Chỉ phân phối khi có chỉ dẫn phát hành cụ thể. File IPA chưa ký không được gọi là bản App Store đã sẵn sàng.
+
+Nếu candidate lỗi, giữ kết quả để tái hiện và tạo candidate mới sau sửa; không ghi đè bằng chứng cũ rồi gọi toàn bộ phiên bản “đã test”. Khi đổi schema, rollback phải xem tương thích dữ liệu, không chỉ đưa binary cũ trở lại.

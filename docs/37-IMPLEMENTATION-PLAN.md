@@ -9,6 +9,8 @@ Chia việc tiếp theo theo dependency. Đây là kế hoạch đề xuất; ph
 | Task ID | Công việc / đầu ra | Dependency | File/khu vực ảnh hưởng | Acceptance / Definition of Done |
 | --- | --- | --- | --- | --- |
 | DOC-01 | README và bộ tài liệu nền tảng, index, status, decision log | Không | README, AGENTS, CONTRIBUTING, CHANGELOG, docs | Liên kết hợp lệ, trạng thái không mâu thuẫn, giả định tách khỏi hiện trạng |
+| DOC-03 | Thiết kế README trực quan và bộ tài nguyên giới thiệu app | DOC-01 | README, docs/assets/readme, changelog/status | Có logo, poster, UI preview có nguồn, model board, badge đúng dữ liệu; kiểm render và liên kết |
+| DOC-02 | Viết sâu đặc tả theo phản hồi người dùng | DOC-01 | Requirements, architecture, data, grouping, UX, security, quality, plan, release, overview và nhật ký | Có ví dụ, luồng lỗi, hợp đồng dữ liệu, test case và kiểm liên kết; chỉ tài liệu |
 | RES-01 | Đánh giá cách tổ chức tài liệu Immich và chọn phần phù hợp | DOC-01 | Overview, architecture, decision log | Ghi nguồn/ngày đọc, ưu/nhược và lý do áp dụng hoặc bỏ qua |
 | PROD-01 | Chốt MVP, OS, định nghĩa nhóm và ngưỡng nghiệm thu | DOC-01, tham khảo RES-01 | Overview, requirements, quality | Người phụ trách xác nhận phạm vi và các ngưỡng đo |
 | ARCH-01 | Truy vết end-to-end, caller bridge và nguồn exact/hash | DOC-01 | Architecture, grouping rules, data design | Có bảng caller → implementation → test; xác định mọi comment lệch |
@@ -47,3 +49,65 @@ Repository đã có code trước bộ tài liệu; các phase kỹ thuật khô
 Mỗi task triển khai khi được giao phải ghi: mục tiêu; phạm vi; prerequisite; subtask theo dependency; file dự kiến sửa; deliverable; AC; lệnh kiểm tra/kết quả; rủi ro/fallback; người review. Nếu thiếu thông tin chỉ chặn phần phụ thuộc, tiếp tục việc độc lập đã được giao.
 
 Trạng thái task được quản lý tại [42-PROJECT-STATUS](42-PROJECT-STATUS.md), không dùng bảng kế hoạch này làm bằng chứng hoàn thành.
+
+## Work package chi tiết cho các bước ưu tiên
+
+### ARCH-01 — Chốt đường chạy thật trước khi sửa
+
+**Mục tiêu:** bỏ sự mơ hồ giữa comment, thuật toán thuần và hành vi UI. **Điều kiện trước:** đọc bộ docs và code hiện tại; chưa cần thiết bị để hoàn thành bản đồ tĩnh. **Phạm vi:** chỉ truy vết và đặc tả; không đổi ngưỡng.
+
+1. Lập bảng `main → ScanService → DinoEmbedder/grouping → dungNhom → UI`.
+2. Đánh dấu trường nào scanner tạo, trường nào chỉ có trong test: contentHash, exact, modelCosine, pdqHamming, GroupKind.
+3. Lập từng caller xóa: nơi tạo danh sách, nơi lọc keeper/protection, kiểu kết quả và nơi cập nhật state.
+4. Truy native method từ Dart tới Swift/Kotlin; method thiếu handler phải ghi unsupported rõ.
+5. So default config với service config thực tế; ghi các nhánh bỏ qua gate và ngoại lệ ảnh xoay.
+6. Chuyển mỗi mâu thuẫn thành issue có cách tái hiện và quyết định nghiệp vụ cần chốt.
+
+**Deliverable:** bảng luồng, cập nhật grouping/data/security, test plan có fixture. **DoD:** mỗi khẳng định quan trọng có symbol/file và phân biệt đọc code với kết quả chạy. **Rủi ro:** vô tình suy pipeline khác là đang hoạt động; xử lý bằng truy import/caller thay vì chỉ tìm tên file.
+
+### SAFE-01 — Đặc tả sửa an toàn xóa để phê duyệt
+
+**Đề xuất thay đổi khi được giao:** ranh giới xóa nhận ID đã xác nhận, áp bảo vệ thủ công/favorite và trả thông tin phân biệt requested/eligible/deleted/kept/failed thay vì chỉ số hoặc boolean không đủ nghĩa. Tên kiểu trả về cuối cùng do task implementation chốt; đây chưa phải API đã tồn tại.
+
+**Subtask theo dependency:**
+
+1. Chốt chính sách bảo vệ và ý nghĩa keeper theo tác vụ (PROD-01).
+2. Viết test mục tiêu bằng fake delete API cho cancel, favorite, protection, partial và exception.
+3. Enforce policy tại service hoặc ranh giới được thống nhất; không phụ thuộc từng UI tự nhớ lọc.
+4. Đồng bộ hai helper `xacNhanDon` đang trùng và các caller để dùng kết quả thực.
+5. Sửa cập nhật `_anh` riêng của màn chi tiết: chỉ loại ID hệ thống xác nhận.
+6. Thử mở lại snapshot rồi dọn; nếu cần tách phần DATA-02 trước thì cập nhật dependency.
+7. Thử release trên thiết bị bằng ảnh tổng hợp sau khi test logic đạt.
+
+**File dự kiến:** scan_service, nhom_chung, nhom_page, chi_tiet_page, thu_vien_page, test tương ứng; chỉ sửa file cần thiết sau khi truy caller. **Acceptance:** TC-DELETE-01/02 và TC-RESTORE-01 đạt; không mất ảnh được giữ; kết quả rỗng không làm ảnh biến mất khỏi UI. **Fallback:** nếu chưa thể bảo đảm một đường dọn thì ghi issue và đề xuất vô hiệu hóa đường đó để review, không tự phát hành.
+
+### DATA-01 — Thêm ảnh album không làm mất dữ liệu
+
+**Điều kiện:** xác nhận “thêm” là tích lũy. **Kế hoạch:** sao chép input nếu cần → tạo tập hợp từ IDs cũ trước mọi mutation → cập nhật kho → ghi file → kiểm load lại. Thử `[A,B]+[B,C]`, input rỗng, input alias với ids cũ và lỗi ghi. Cần chốt phản hồi UI khi RAM cập nhật nhưng file không ghi được; không nhận pass chỉ dựa state trong cùng phiên.
+
+**Deliverable:** thay đổi nhỏ ở album_store, test hành vi và cập nhật data docs. **DoD:** ảnh cũ còn sau reload, duplicate ID không tăng thêm, lỗi ghi có chính sách rõ. Chưa tự mở rộng thành đồng bộ album hệ thống.
+
+### DATA-02 — Phục hồi và cache có tính toàn vẹn
+
+Tách thành hai phần review độc lập: (A) snapshot/feature index và (B) cache freshness. Phần A ưu tiên trước thử dọn sau mở lại vì có nguy cơ lỗi sau khi OS xóa. Không buộc thêm database để giải quyết lỗi index.
+
+- A1: fixture snapshot có nhóm nhưng feature list rỗng; mock xóa một ID.
+- A2: quyết định khôi phục feature từ cache, lazy rebuild hay cập nhật asset không dựa index feature; ghi ADR trade-off.
+- A3: kiểm mất quyền/ảnh mất, schema cũ và file dang dở.
+- B1: xác định metadata thay đổi ảnh đáng tin trên hai nền tảng.
+- B2: chọn fingerprint freshness và version policy, đo chi phí warm scan.
+- B3: test sửa giữ ID, thay model/tiền xử lý, cache version cũ và thiếu đĩa.
+
+**Acceptance:** không sai mapping ID-feature; không dùng feature cũ sau thay nội dung theo chính sách; dữ liệu cũ đọc/fallback có bằng chứng; cache và dữ liệu album không bị xử lý cùng một chính sách xóa.
+
+### QA-01 — Baseline trước tối ưu
+
+**Đầu ra phải review được:** manifest ảnh thử, nhãn độc lập, môi trường, config service, số đo cold/warm, kết quả từng AC và danh sách case chưa chạy. Không chỉ chụp màn hình số nhóm.
+
+Thứ tự: unit/fake cho rủi ro dữ liệu → thiết bị với tập 24 ảnh → tập thực được phép → các mức 100/500/2.000 → phân tích lỗi theo nhóm và nền tảng. Có thể phát hiện test cũ mâu thuẫn default config; chốt nghiệp vụ trước cập nhật expectation.
+
+**Gate:** chưa có baseline thì PERF-01 chưa được chứng minh tối ưu. Nếu chưa chọn thiết bị mục tiêu, ghi số đo khám phá và không tuyên bố đạt SLA.
+
+## Điều kiện không vượt phạm vi
+
+Tất cả work package trên là nội dung kế hoạch để review. Việc viết chi tiết không tự cho phép sửa ứng dụng, xóa ảnh thật, thêm dịch vụ hoặc phát hành. Task tài liệu có thể tiếp tục; implementation cần chỉ dẫn người dùng theo phạm vi cụ thể.
