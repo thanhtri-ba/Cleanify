@@ -1,5 +1,7 @@
 import 'dart:ui' show ImageFilter;
 
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 
 import '../../theme/pal.dart';
@@ -134,9 +136,12 @@ class _DockLayer extends StatelessWidget {
             bottom: 26,
             child: Row(
               children: [
+                // Android: thanh tab chiếm cả hàng, công cụ mở từ nút ở đầu trang.
                 const Expanded(child: _TabPill()),
-                const SizedBox(width: 8),
-                _FabButton(open: open),
+                if (!Platform.isAndroid) ...[
+                  const SizedBox(width: 8),
+                  _FabButton(open: open),
+                ],
               ],
             ),
           ),
@@ -164,6 +169,7 @@ class _TabPill extends StatelessWidget {
     return ValueListenableBuilder<String>(
       valueListenable: AppDock.tab,
       builder: (_, cur, _) {
+        if (Platform.isAndroid) return _thanhAndroid(p, cur);
         final index = _tabs
             .indexWhere((t) => t.$1 == cur)
             .clamp(0, _tabs.length - 1);
@@ -232,6 +238,71 @@ class _TabPill extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Thanh dưới kiểu HTML Android: tab đang chọn là viên có nhãn, các tab còn lại
+/// chỉ có biểu tượng. Chỉ chạy trên Android; iOS vẫn dùng thanh tròn ở trên.
+extension _ThanhAndroid on _TabPill {
+  Widget _thanhAndroid(Pal p, String cur) {
+    return Container(
+      height: _TabPill._h,
+      padding: const EdgeInsets.symmetric(horizontal: _TabPill._pad),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: p.line),
+      ),
+      child: Row(
+        children: [
+          for (final t in _tabs)
+            Expanded(
+              flex: t.$1 == cur ? 3 : 1,
+              child: Semantics(
+                button: true,
+                label: t.$3,
+                selected: t.$1 == cur,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => AppDock.goTab(t.$1),
+                  child: Center(
+                    child: t.$1 == cur
+                        ? Container(
+                            height: _TabPill._chip,
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            decoration: BoxDecoration(
+                              color: p.chip,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Ico(t.$2, size: 20, color: p.ink),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    t.$3,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color: p.ink,
+                                      decoration: TextDecoration.none,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        : Ico(t.$2, size: 21, color: p.mute),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

@@ -240,6 +240,20 @@ class _ScanPageState extends State<ScanPage> {
       final albums = await PhotoManager.getAssetPathList(
         type: RequestType.image,
         onlyAll: true,
+        // PHẢI khai thứ tự, dù mình không quan tâm sắp xếp thế nào.
+        //
+        // `FilterOptionGroup.orders` mặc định là danh sách RỖNG. Phía Android
+        // của photo_manager vẫn ghép chuỗi "ORDER BY" vào câu truy vấn rồi mới
+        // nối LIMIT/OFFSET, nên khi orders rỗng nó sinh ra
+        //     ... ORDER BY LIMIT 332 OFFSET 0
+        // SQLite từ chối ngay: near "LIMIT": syntax error. Máy nào dính thì
+        // getAssetListRange ném PlatformException và lần quét chết từ đầu.
+        // Bản vá upstream chưa ra, 3.12.0 vẫn còn lỗi, nên tự khai ở đây.
+        filterOption: FilterOptionGroup(
+          orders: [
+            const OrderOption(type: OrderOptionType.createDate, asc: false),
+          ],
+        ),
       );
       if (albums.isEmpty) {
         if (mounted) setState(() => status = 'Không tìm thấy ảnh.');

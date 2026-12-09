@@ -1,9 +1,11 @@
-import 'dart:io' show Platform;
+import 'dart:io' show File, Platform;
 import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:image/image.dart' as img;
 
 /// Bộ embedding cho bước AI. Đường đi đang dùng trong app là DINOv2 Small
@@ -236,6 +238,29 @@ img.Image _xoayLaiNeuLech(img.Image anh, KhoAnh? kho) {
   }
 }
 
+/// Chép model từ asset ra thư mục dữ liệu app, trả về đường dẫn file.
+///
+/// Chỉ chép lần đầu: lần sau thấy file đã có và không rỗng thì dùng luôn, nên
+/// không phải nạp 88 MB vào bộ nhớ nữa. `rootBundle` có đệm riêng và giữ lại
+/// mọi thứ đã `load`, nên phải `evict` ngay sau khi ghi, không thì 88 MB đó
+/// nằm lại trong bộ nhớ suốt phiên.
+Future<String?> _chepModelRaDia(String asset) async {
+  try {
+    final thuMuc = await getApplicationSupportDirectory();
+    final f = File('${thuMuc.path}/${asset.split('/').last}');
+    if (await f.exists() && await f.length() > 1024 * 1024) return f.path;
+    final data = await rootBundle.load(asset);
+    await f.writeAsBytes(
+      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      flush: true,
+    );
+    rootBundle.evict(asset);
+    return f.path;
+  } catch (_) {
+    return null;
+  }
+}
+
 class DinoEmbedder {
   DinoEmbedder({this.useDinoV2 = true});
 
@@ -271,6 +296,28 @@ class DinoEmbedder {
           ),
         );
         _backend = 'Core ML';
+      } catch (_) {
+        s = null;
+      }
+    }
+    // Android: dựng phiên từ FILE trên đĩa, không từ asset.
+    //
+    // `createSessionFromAsset` đọc nguyên asset vào một mảng byte trên heap
+    // Java rồi mới giao cho ORT. Model này là fp32 88,5 MB, trần heap mặc
+    // định của máy thường 128-256 MB và Flutter đã chiếm một phần — một lần
+    // cấp phát liền khối 88 MB là đủ ném OutOfMemoryError ngay lúc bấm quét.
+    // Chép ra đĩa một lần rồi đưa đường dẫn thì ORT ánh xạ thẳng file, không
+    // đi qua heap Java nữa, và lần mở sau không phải chép lại.
+    //
+    // Hỏng ở bất kỳ bước nào thì rơi về đường cũ, để máy nào chép không được
+    // vẫn quét được như trước.
+    if (s == null && Platform.isAndroid) {
+      try {
+        final duong = await _chepModelRaDia(asset);
+        if (duong != null) {
+          s = await ort.createSession(duong);
+          _backend = 'CPU';
+        }
       } catch (_) {
         s = null;
       }

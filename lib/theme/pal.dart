@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -70,11 +72,43 @@ class Pal {
     stage: Color(0xFF101311),
   );
 
+  /// Bảng màu Android, lấy đúng từ biến CSS của bản HTML (--page, --card, …).
+  static const android = Pal(
+    page: Color(0xFFF5F5F5),
+    card: Color(0xFFFFFFFF),
+    ink: Color(0xFF111111),
+    mute: Color(0xFF666666),
+    line: Color(0xFFE4E4E4),
+    chip: Color(0xFFEDEDED),
+    track: Color(0xFFD6D6D6),
+    accent: Color(0xFF111111),
+    onAccent: Color(0xFFFFFFFF),
+    stage: Color(0xFFECECEC),
+  );
+
+  static const androidDark = Pal(
+    page: Color(0xFF0A0A0A),
+    card: Color(0xFF141414),
+    ink: Color(0xFFF2F2F2),
+    mute: Color(0xFF8E8E8E),
+    line: Color(0xFF262626),
+    chip: Color(0xFF222222),
+    track: Color(0xFF3A3A3A),
+    accent: Color(0xFFF2F2F2),
+    onAccent: Color(0xFF111111),
+    stage: Color(0xFF1A1A1A),
+  );
+
+  /// Bảng màu của Thư viện: núi tuyết trên iOS, bảng HTML trên Android.
+  static Pal get thuVienSang => Platform.isAndroid ? android : fuji;
+  static Pal get thuVienToi => Platform.isAndroid ? androidDark : fujiDark;
+
   /// Mặc định theo sáng/toi của Theme.
   static Pal of(BuildContext context) {
     final o = context.dependOnInheritedWidgetOfExactType<PalOverride>();
     final toi = Theme.of(context).brightness == Brightness.dark;
     if (o != null) return toi ? o.dark : o.light;
+    if (Platform.isAndroid) return toi ? androidDark : android;
     return toi ? paperDark : paper;
   }
 }
@@ -123,6 +157,7 @@ const Map<String, String> _icon = {
       '<path d="M12 3.5l7 2.6v5.2c0 4.2-2.9 7.3-7 8.7-4.1-1.4-7-4.5-7-8.7V6.1z"/>',
   'o':
       '<rect x="3.5" y="3.5" width="9" height="9" rx="2"/><rect x="11.5" y="11.5" width="9" height="9" rx="2"/>',
+  'anh': '<rect x="3.5" y="4" width="17" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 2.5-2 4.5 4"/>',
   'thung':
       '<path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 12h8l1-12"/>',
 };

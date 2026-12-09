@@ -77,8 +77,8 @@ class _ThuVienPageState extends State<ThuVienPage> {
       barrierColor: const Color(0x52242019),
       transitionDuration: const Duration(milliseconds: 320),
       pageBuilder: (ctx, _, _) => PalOverride(
-        light: Pal.fuji,
-        dark: Pal.fujiDark,
+        light: Pal.thuVienSang,
+        dark: Pal.thuVienToi,
         child: Align(
           alignment: Alignment.centerRight,
           child: _TuyChonDrawer(
@@ -116,8 +116,8 @@ class _ThuVienPageState extends State<ThuVienPage> {
   Widget build(BuildContext context) {
     final p = Pal.of(context);
     return PalOverride(
-      light: Pal.fuji,
-      dark: Pal.fujiDark,
+      light: Pal.thuVienSang,
+      dark: Pal.thuVienToi,
       child: ListenableBuilder(
         listenable: s,
         builder: (context, _) {
@@ -471,11 +471,16 @@ class _The extends StatelessWidget {
               color: p.ink,
             ),
           ),
-          if (bytes != null)
-            Text(
-              '${(bytes / (1024 * 1024)).toStringAsFixed(2).replaceAll('.', ',')} MB',
-              style: TextStyle(fontSize: 10, color: p.mute),
-            ),
+          // Luôn có dòng dung lượng (để trống khi chưa biết) để các nút ở
+          // cùng một độ cao trên mọi thẻ; Spacer đẩy nút xuống đáy thẻ.
+          Text(
+            bytes == null
+                ? ' '
+                : '${(bytes / (1024 * 1024)).toStringAsFixed(2).replaceAll('.', ',')} MB',
+            maxLines: 1,
+            style: TextStyle(fontSize: 10, color: p.mute),
+          ),
+          const Spacer(),
           const SizedBox(height: 8),
           Row(
             children: [

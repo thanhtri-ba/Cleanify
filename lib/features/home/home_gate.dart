@@ -430,17 +430,29 @@ class _Buoc extends StatelessWidget {
               ),
             ),
           const SizedBox(width: 10),
-          Text(
-            ten,
-            style: TextStyle(
-              fontSize: 14,
-              color: xong || dang ? pal.ink : pal.mute,
-              fontWeight: dang ? FontWeight.w600 : FontWeight.w400,
+          Flexible(
+            child: Text(
+              ten,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 14,
+                color: xong || dang ? pal.ink : pal.mute,
+                fontWeight: dang ? FontWeight.w600 : FontWeight.w400,
+              ),
             ),
           ),
           if (phu != null) ...[
             const Spacer(),
-            Text(phu!, style: TextStyle(fontSize: 13, color: pal.mute)),
+            Flexible(
+              child: Text(
+                phu!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.end,
+                style: TextStyle(fontSize: 13, color: pal.mute),
+              ),
+            ),
           ],
         ],
       ),

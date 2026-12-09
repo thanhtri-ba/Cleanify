@@ -36,6 +36,15 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // Flutter bật R8 cho bản release, và AGP CHỈ nạp những file rule
+            // được khai ở đây — template Flutter không khai cái nào, nên
+            // android/app/proguard-rules.pro nằm đó cũng vô tác dụng. Thiếu
+            // dòng này thì R8 cắt mất phần ai.onnxruntime mà JNI tra theo tên,
+            // và app release chết ngay khi bắt đầu quét.
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }

@@ -8,9 +8,16 @@
          PermissionState.limited và presentLimited() mở lại được bảng chọn. -->
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- largeHeap: model DINOv2 là file fp32 88,5 MB. Phía Android của
+         flutter_onnxruntime đọc asset đó vào một mảng byte trên HEAP JAVA
+         trước khi dựng phiên, mà trần heap mặc định của máy thường chỉ
+         128-256 MB và Flutter đã ăn một phần. Một lần cấp phát 88 MB liền
+         khối là đủ ném OutOfMemoryError ngay lúc bấm quét. largeHeap nâng
+         trần đó lên (thường 512 MB tùy máy). -->
     <application
-        android:label="cleanify_new"
+        android:label="Cleanify"
         android:name="${applicationName}"
+        android:largeHeap="true"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

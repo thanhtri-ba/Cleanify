@@ -377,6 +377,20 @@ class ScanService extends ChangeNotifier {
       final album = await PhotoManager.getAssetPathList(
         type: RequestType.image,
         onlyAll: true,
+        // PHẢI khai thứ tự, dù mình không quan tâm sắp xếp thế nào.
+        //
+        // `FilterOptionGroup.orders` mặc định là danh sách RỖNG. Phía Android
+        // của photo_manager vẫn ghép chuỗi "ORDER BY" vào câu truy vấn rồi mới
+        // nối LIMIT/OFFSET, nên khi orders rỗng nó sinh ra
+        //     ... ORDER BY LIMIT 332 OFFSET 0
+        // SQLite từ chối ngay: near "LIMIT": syntax error. Máy nào dính thì
+        // getAssetListRange ném PlatformException và lần quét chết từ đầu.
+        // Bản vá upstream chưa ra, 3.12.0 vẫn còn lỗi, nên tự khai ở đây.
+        filterOption: FilterOptionGroup(
+          orders: [
+            const OrderOption(type: OrderOptionType.createDate, asc: false),
+          ],
+        ),
       );
       if (album.isEmpty) throw StateError('Không tìm thấy ảnh nào.');
 
@@ -563,6 +577,16 @@ class ScanService extends ChangeNotifier {
       }
     } finally {
       await model?.close();
+      // photo_manager tự lưu file ảnh/thumbnail của từng asset vào thư mục cache
+      // của app và không xóa; trên Android nó chiếm vài trăm KB mỗi ảnh. Đặc
+      // trưng đã nằm trong FeatureCache nên xóa đệm này không làm chậm lần quét sau.
+      if (Platform.isAndroid) {
+        try {
+          await PhotoManager.clearFileCache();
+        } catch (_) {
+          // Không xóa được thì thôi, lần sau thử lại.
+        }
+      }
       notifyListeners();
     }
   }
@@ -880,10 +904,12 @@ class ScanService extends ChangeNotifier {
         resizeContentMode: ResizeContentMode.fill,
       );
     }
-    // Xin cạnh dài hơn để sau khi cắt giữa vẫn còn đủ điểm ảnh cho 168x168.
+    // Xin cạnh dài 224 px (4:3 vẫn còn cạnh ngắn ≥ 168 để cắt giữa). Bản cũ
+    // 336 px chất lượng 100 nặng vài trăm KB mỗi ảnh, và thumbnail đó bị lưu
+    // lại trên máy; mô hình chỉ dùng 168 px nên không cần lớn hơn.
     return ThumbnailOption(
-      size: const ThumbnailSize(dinoSize * 2, dinoSize * 2),
-      quality: 100,
+      size: const ThumbnailSize(224, 224),
+      quality: 85,
     );
   }
 

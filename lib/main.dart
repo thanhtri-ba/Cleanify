@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'features/home/lan_quet.dart';
+import 'features/album/album_store.dart';
 
 import 'core/scanner/scan_service.dart';
 import 'features/bonho/bo_nho_page.dart';
@@ -24,6 +25,7 @@ Future<void> main() async {
   await Sceneries.load();
   await Onboarding.load();
   await LanQuet.load();
+  await Albums.load();
   runApp(const CleanifyApp());
 }
 

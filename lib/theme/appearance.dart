@@ -5,9 +5,15 @@ import 'package:path_provider/path_provider.dart';
 
 /// Chế độ giao diện của trang chủ và màn quét: theo hệ thống, luôn sáng hoặc luôn tối.
 /// Lưu bằng một file nhỏ trong thư mục dữ liệu app (không cần thêm thư viện mới).
+///
+/// Mặc định là SÁNG, không phải theo hệ thống: cả bộ màu giấy của app (nền
+/// #F8F4EB, chữ #242522, ba tấm tranh màn chào) được vẽ cho nền sáng, nên máy
+/// đang để chế độ tối mà mở app lần đầu là ra một giao diện chưa ai ngắm tới.
+/// Người dùng vẫn đổi sang Tối hoặc Tự động được trong Cài đặt, và lựa chọn đó
+/// ghi xuống file nên lần mở sau vẫn giữ.
 class Appearance {
   Appearance._();
-  static final ValueNotifier<ThemeMode> mode = ValueNotifier(ThemeMode.system);
+  static final ValueNotifier<ThemeMode> mode = ValueNotifier(ThemeMode.light);
 
   static Future<File?> _file() async {
     try {
@@ -25,7 +31,7 @@ class Appearance {
       final v = (await f.readAsString()).trim();
       mode.value = ThemeMode.values.firstWhere(
         (m) => m.name == v,
-        orElse: () => ThemeMode.system,
+        orElse: () => ThemeMode.light,
       );
     } catch (_) {}
   }

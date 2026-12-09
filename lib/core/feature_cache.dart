@@ -27,7 +27,9 @@ class FeatureCache {
   /// Nâng số để bỏ mọi file đệm của các bản thử chiều nay.
   /// 5 (19/11/2026): thumbnail bị xoay sai giờ được xoay lại trước khi tính
   /// đặc trưng, nên embedding của mấy ảnh đó khác hẳn bản đang nằm trong đệm.
-  static const int _version = 5;
+  /// 6: thumbnail Android đổi sang 224 px / chất lượng 85, nên embedding và
+  /// dấu vân tay tính lại khác bản cũ. Nâng số để bỏ đệm cũ.
+  static const int _version = 6;
 
   /// Null khi không lấy được thư mục hỗ trợ: cache vẫn chạy trong bộ nhớ,
   /// chỉ không lưu ra đĩa.

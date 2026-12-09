@@ -358,39 +358,85 @@ class _TrangLamQuen extends StatelessWidget {
                       child: SizedBox(height: 70, width: double.infinity),
                     ),
                   ),
-                  SafeArea(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(25, 10, 25, 0),
-                      child: Row(
-                        children: [
-                          const Text(
-                            'Cleanify',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.8,
-                              color: Color(0xFF25352E),
-                            ),
-                          ),
-                          const Spacer(),
-                          TextButton(
-                            onPressed: onSkip,
-                            style: TextButton.styleFrom(
-                              backgroundColor: const Color(0x99FFFFFF),
-                              foregroundColor: const Color(0xFF5D655F),
-                              shape: RoundedRectangleBorder(
-                                side: const BorderSide(
-                                  color: Color(0xFFD8D4CA),
-                                ),
-                                borderRadius: BorderRadius.circular(22),
+                  // Dải giấy mờ ở mép trên.
+                  //
+                  // Tên app (#25352E) và nút "Bỏ qua" nằm thẳng trên tranh, mà
+                  // cả ba tranh đều có chỗ sáng chỗ tối ngay vùng đó — tường
+                  // xanh, tán lá, vòm đá — nên chữ chìm hẳn, không đọc được.
+                  // Mép dưới đã có dải chuyển sang màu giấy rồi; mép trên thì
+                  // chưa có gì. Phủ cùng màu giấy #F8F4EB, đậm ở sát mép rồi
+                  // tắt dần, để header luôn tách khỏi tranh dù đổi trang.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    child: DecoratedBox(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0, 0.55, 1],
+                          colors: [
+                            Color(0xF2F8F4EB),
+                            Color(0x8FF8F4EB),
+                            Color(0x00F8F4EB),
+                          ],
+                        ),
+                      ),
+                      child: SizedBox(
+                        height: MediaQuery.paddingOf(context).top + 92,
+                        width: double.infinity,
+                      ),
+                    ),
+                  ),
+                  // Ghim header lên mép trên.
+                  //
+                  // SafeArea trước đây là con KHÔNG positioned của Stack
+                  // StackFit.expand, nên bị ép cao bằng cả dải tranh. Row
+                  // mặc định căn giữa theo trục dọc, thành ra tên app và
+                  // nút "Bỏ qua" rơi xuống đúng GIỮA tấm tranh thay vì nằm
+                  // trên đầu. Positioned top: 0 cho nó tự cao theo nội dung
+                  // và dính mép trên; bottom: false để SafeArea không chừa
+                  // thêm lề dưới vô ích ở đây.
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: SafeArea(
+                      bottom: false,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(25, 10, 25, 0),
+                        child: Row(
+                          children: [
+                            const Text(
+                              'Cleanify',
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.8,
+                                color: Color(0xFF25352E),
                               ),
                             ),
-                            child: const Text(
-                              'Bỏ qua',
-                              style: TextStyle(fontSize: 12),
+                            const Spacer(),
+                            TextButton(
+                              onPressed: onSkip,
+                              style: TextButton.styleFrom(
+                                backgroundColor: const Color(0xF2FFFCF3),
+                                foregroundColor: const Color(0xFF4A544D),
+                                shape: RoundedRectangleBorder(
+                                  side: const BorderSide(
+                                    color: Color(0xFFC8C3B4),
+                                  ),
+                                  borderRadius: BorderRadius.circular(22),
+                                ),
+                              ),
+                              child: const Text(
+                                'Bỏ qua',
+                                style: TextStyle(fontSize: 12),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),

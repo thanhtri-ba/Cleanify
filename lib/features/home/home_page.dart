@@ -1,15 +1,16 @@
+import 'dart:io' show Platform;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import 'lan_quet.dart';
+import 'home_android.dart';
 
 import '../../core/scanner/scan_service.dart';
 import '../../theme/paper.dart';
 import '../../theme/pal.dart';
 // moChonKhungCanh có hai bản; trang chủ dùng bản trong paper.dart.
 import '../nhom/nhom_chung.dart';
-import '../shell/app_dock.dart';
 import '../shell/page_kit.dart';
 
 /// Trang chủ kiểu dán đáy của bản HTML: con số lớn, ba ô thống kê,
@@ -21,13 +22,14 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Android có bố cục riêng theo bản HTML; iOS giữ nguyên.
+    if (Platform.isAndroid) return HomeAndroid(service: service);
     final p = Pal.of(context);
     return ListenableBuilder(
       listenable: Listenable.merge([service, LanQuet.value]),
       builder: (context, _) {
         final s = service;
         final dang = s.pha == PhaQuet.dangQuet;
-        final co = s.pha == PhaQuet.xong;
         final cu = LanQuet.value.value;
         final coPhien = s.pha == PhaQuet.dangQuet || s.pha == PhaQuet.xong;
         final tong = coPhien ? s.tongAnh : (cu?.tong ?? 0);
@@ -38,17 +40,13 @@ class HomePage extends StatelessWidget {
 
         final String cta;
         final VoidCallback? onTap;
+        // Nút luôn quét: có kết quả cũ thì là "Quét lại", chưa có thì "Quét ảnh".
         if (dang) {
           cta = 'Đang quét…';
           onTap = null;
-        } else if (co && trong > 0) {
-          cta = 'Xem & dọn';
-          onTap = () => AppDock.goTab('thuvien');
         } else {
           cta = tong > 0 ? 'Quét lại' : 'Quét ảnh';
-          onTap = () {
-            s.quet();
-          };
+          onTap = () => s.quet();
         }
 
         final Widget hero;
