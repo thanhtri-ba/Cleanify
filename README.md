@@ -1,5 +1,4 @@
-# cleanify_new
-
+# Cleanify Application
 A new Flutter project.
 
 ## Getting Started
