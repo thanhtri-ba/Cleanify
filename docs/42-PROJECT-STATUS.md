@@ -99,3 +99,11 @@ Thay monogram CF góc cạnh trong bộ README bằng CF nét tròn lồng nhau 
 ## Đồng bộ logo theo ảnh lựa chọn mới nhất
 
 Người dùng yêu cầu áp dụng logo CF góc cạnh trong ảnh mới nhất cho toàn bộ README. Bản chuẩn hiện tại thay thế lựa chọn nét tròn trước đó: đồng bộ wordmark sáng/tối, icon, brand kit, logo preview và poster bằng cùng mẫu góc cạnh. README tham chiếu file hậu tố v3 để tránh cache. Các mục chỉnh nét tròn phía trên là nhật ký lịch sử, không phải bản chuẩn đang dùng. Chưa thay launcher hoặc branding nội bộ app.
+
+## Tab tài liệu trong preview
+
+Bổ sung tab README / Contributing theo ảnh người dùng, render nội dung thật từ hai file Markdown ở gốc. Thêm `tool/preview_readme.py` để xuất lại preview; có trạng thái active, điều khiển bàn phím và theme theo hệ thống. Không nhúng tab giả vào Markdown GitHub. Bản preview local và README hiện có dùng cùng nội dung nguồn.
+
+## Mở rộng các tab tài liệu
+
+Theo yêu cầu thêm các mục ngoài README/Contributing, preview hiện có 8 tab: README, Contributing, Code of Conduct, Security, Tài liệu, Roadmap, Changelog và Tiến độ. Tạo `CODE_OF_CONDUCT.md` và `SECURITY.md` với nội dung phù hợp Cleanify; không tự đặt email hỗ trợ, SLA, bug bounty hoặc giấy phép chưa được chọn. Các tab còn lại render từ tài liệu có sẵn. Đã chuẩn hóa liên kết tương đối theo từng file và prefix heading ID để tránh trùng anchor giữa panel. Giữ điều hướng phím và thanh tab cuộn ngang trên màn nhỏ.

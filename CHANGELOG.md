@@ -18,6 +18,10 @@ Ghi thay đổi có thể đối chiếu trong repository. Phiên bản ứng d�
 
 - Đồng bộ lại toàn bộ logo README theo mẫu CF góc cạnh người dùng chọn mới nhất, gồm poster và file ảnh có version để tránh cache; thay thế lựa chọn nét tròn trước đó.
 
+- Bổ sung tab README / Contributing cho preview local, có công cụ render lại từ Markdown nguồn.
+
+- Mở rộng preview thành 8 tab; thêm CODE_OF_CONDUCT.md, SECURITY.md và liên kết từ README.
+
 ### Giới hạn
 
 Chỉ cập nhật tài liệu. Chưa có thay đổi code ứng dụng, số đo hiệu năng mới hoặc kết quả test thiết bị trong phiên này. Xem [trạng thái dự án](docs/42-PROJECT-STATUS.md).

@@ -17,7 +17,7 @@
   <img src="docs/assets/readme/badge-status.svg" alt="Bản thử nghiệm">
 </p>
 
-[Tính năng](#trải-nghiệm-cleanify) · [Giao diện](#giao-diện) · [AI & mô hình](#ai-và-các-tín-hiệu-gom-ảnh) · [Chạy thử](#chạy-thử) · [Tài liệu](#khám-phá-tài-liệu) · [Đóng góp](CONTRIBUTING.md)
+[Tính năng](#trải-nghiệm-cleanify) · [Giao diện](#giao-diện) · [AI & mô hình](#ai-và-các-tín-hiệu-gom-ảnh) · [Chạy thử](#chạy-thử) · [Tài liệu](#khám-phá-tài-liệu) · [Đóng góp](CONTRIBUTING.md) · [Security](SECURITY.md) · [Ứng xử](CODE_OF_CONDUCT.md)
 
 </div>
 
@@ -195,7 +195,7 @@ Checkbox “có source” không thay nghiệm thu tính năng. Task và depende
 
 ## Đóng góp và theo dõi
 
-Xem [CONTRIBUTING](CONTRIBUTING.md), [CHANGELOG](CHANGELOG.md) và [quy tắc dành cho agent](AGENTS.md). Khi báo lỗi, ghi nền tảng, phiên bản, thao tác tái hiện và kết quả mong đợi; dùng ảnh thử khi cần cung cấp dữ liệu.
+Xem [CONTRIBUTING](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Security](SECURITY.md), [CHANGELOG](CHANGELOG.md) và [quy tắc dành cho agent](AGENTS.md). Khi báo lỗi, ghi nền tảng, phiên bản, thao tác tái hiện và kết quả mong đợi; dùng ảnh thử khi cần cung cấp dữ liệu.
 
 [Repository trên GitHub](https://github.com/thanhtri-ba/Cleanify) · [Issues](https://github.com/thanhtri-ba/Cleanify/issues) · [Lịch sử thay đổi](CHANGELOG.md)
 

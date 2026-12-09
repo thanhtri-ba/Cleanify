@@ -14,6 +14,8 @@ Người phụ trách sản phẩm: overview → requirements → UI/UX → qual
 | [Visual assets](assets/readme/README.md) | Logo, icon, poster, screenshot và nguồn thiết kế README |
 | [AGENTS](../AGENTS.md) | Hướng dẫn agent và giới hạn phạm vi |
 | [CONTRIBUTING](../CONTRIBUTING.md) | Đóng góp, coding standards, lỗi và review; 27–28 |
+| [Code of Conduct](../CODE_OF_CONDUCT.md) | Quy tắc trao đổi và cách xử lý vi phạm |
+| [Security](../SECURITY.md) | Hướng dẫn báo cáo vấn đề an toàn và bảo vệ dữ liệu |
 | [CHANGELOG](../CHANGELOG.md) | Lịch sử thay đổi có thể đối chiếu |
 | [01 — Tổng quan](01-PROJECT-OVERVIEW.md) | Tầm nhìn, nghiệp vụ, MVP; 01–03 |
 | [04 — Yêu cầu](04-REQUIREMENTS.md) | Chức năng, phi chức năng, user stories/use cases/flow; 04–09 |

@@ -1,0 +1,1245 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README · Cleanify</title><base href="file:///Users/thanhtri/Desktop/nhom-anh/"><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#1f2328;font:16px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif}.shell{max-width:1340px;margin:32px auto;border:1px solid #d0d7de;border-radius:8px;overflow:hidden}.tabs{display:flex;overflow-x:auto;gap:4px;padding:0 16px;border-bottom:1px solid #d0d7de;background:#f6f8fa}.tabs button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:10px;position:relative;padding:19px 12px;border:0;border-bottom:3px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer}.tabs button[aria-selected=true]{font-weight:650;border-bottom-color:#fd8c73}.tabs button:focus-visible{outline:2px solid #0969da;outline-offset:-5px;border-radius:5px}.tabs svg{width:22px;height:22px;fill:none;stroke:#656d76;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}article{padding:42px}article[hidden]{display:none}img{max-width:100%;vertical-align:middle}h1,h2{border-bottom:1px solid #d8dee4;padding-bottom:10px}h2{margin-top:32px}h3{margin-top:24px}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:12px}blockquote{margin:16px 0;padding:0 16px;border-left:4px solid #d0d7de;color:#59636e}pre{background:#f6f8fa;padding:16px;overflow:auto}code{font-family:monospace}summary{cursor:pointer}p{margin:16px 0}@media(max-width:700px){.shell{margin:12px 8px}article{padding:22px 16px}.tabs{padding:0 5px}.tabs button{padding:15px 10px}}@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.shell,.tabs,td,th{border-color:#30363d}.tabs{background:#0d1117}h1,h2{border-color:#30363d}a{color:#58a6ff}blockquote{color:#8b949e;border-color:#30363d}pre{background:#161b22}.tabs svg{stroke:#8b949e}}</style><main class="shell"><nav class="tabs" role="tablist" aria-label="Tài liệu dự án"><button id="tab-readme" role="tab" data-panel="readme" aria-controls="panel-readme" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1m0-15c3-2 6-2 9-1v15c-3-1-6-1-9 1V5Z"/></svg>README</button><button id="tab-contributing" role="tab" data-panel="contributing" aria-controls="panel-contributing" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-16a3 3 0 0 1 0 6m4 10v-2a6 6 0 0 0-4-5"/></svg>Contributing</button><button id="tab-conduct" role="tab" data-panel="conduct" aria-controls="panel-conduct" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-9-5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 7-9 12-9 12Z"/></svg>Code of Conduct</button><button id="tab-security" role="tab" data-panel="security" aria-controls="panel-security" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 6 9 10 9 10s9-4 9-10V6Z"/></svg>Security</button><button id="tab-docs" role="tab" data-panel="docs" aria-controls="panel-docs" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1m0-15c3-2 6-2 9-1v15c-3-1-6-1-9 1V5Z"/></svg>Tài liệu</button><button id="tab-roadmap" role="tab" data-panel="roadmap" aria-controls="panel-roadmap" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3Zm6-3v17m6-14v17"/></svg>Roadmap</button><button id="tab-changelog" role="tab" data-panel="changelog" aria-controls="panel-changelog" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4Zm4 5h8m-8 4h8m-8 4h5"/></svg>Changelog</button><button id="tab-status" role="tab" data-panel="status" aria-controls="panel-status" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Tiến độ</button></nav><article id="panel-readme" role="tabpanel" aria-labelledby="tab-readme"><div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/cleanify-wordmark-dark-v3.svg">
+  <img src="docs/assets/readme/cleanify-wordmark-light-v3.svg" alt="Cleanify — logo CF" width="340">
+</picture>
+<h3>Giữ kỷ niệm. Nhẹ thư viện.</h3>
+<p>Ứng dụng xem lại và dọn thư viện ảnh, với AI xử lý trên thiết bị và giao diện tiếng Việt.</p>
+<p>
+  <img src="docs/assets/readme/badge-version.svg" alt="Phiên bản 0.1.0+1">
+  <img src="docs/assets/readme/badge-flutter.svg" alt="Được xây dựng bằng Flutter">
+  <img src="docs/assets/readme/badge-platforms.svg" alt="iOS và Android">
+  <img src="docs/assets/readme/badge-ai.svg" alt="DINOv2 trên thiết bị">
+  <img src="docs/assets/readme/badge-status.svg" alt="Bản thử nghiệm">
+</p>
+<p><a href="README.md#tr%E1%BA%A3i-nghi%E1%BB%87m-cleanify">Tính năng</a> · <a href="README.md#giao-di%E1%BB%87n">Giao diện</a> · <a href="README.md#ai-v%C3%A0-c%C3%A1c-t%C3%ADn-hi%E1%BB%87u-gom-%E1%BA%A3nh">AI &amp; mô hình</a> · <a href="README.md#ch%E1%BA%A1y-th%E1%BB%AD">Chạy thử</a> · <a href="README.md#kh%C3%A1m-ph%C3%A1-t%C3%A0i-li%E1%BB%87u">Tài liệu</a> · <a href="CONTRIBUTING.md">Đóng góp</a> · <a href="SECURITY.md">Security</a> · <a href="CODE_OF_CONDUCT.md">Ứng xử</a></p>
+</div>
+<p><img src="docs/assets/readme/cleanify-poster-v3.png" alt="Poster Cleanify — Giữ kỷ niệm. Nhẹ thư viện." /></p>
+<blockquote>
+<p><strong>Đang phát triển · <code>0.1.0+1</code></strong> — Mobile hiện giới hạn tối đa <strong>2.000 ảnh</strong> trong tập được cấp quyền. Hình UI bên dưới được chụp từ bản web trong repository; poster là thiết kế minh họa thương hiệu. Chưa có bản phát hành chính thức được xác nhận.</p>
+</blockquote>
+<h2>Trải nghiệm Cleanify</h2>
+<p>Những khung hình cùng cảnh, những bản sao và những lần chụp liên tiếp có thể khiến thư viện khó xem lại. Cleanify gợi ý các nhóm ảnh để bạn so sánh, chọn ảnh giữ và quyết định ảnh muốn dọn.</p>
+<table>
+<tr>
+<td width="33%" valign="top">
+<h3>Quét và xem nhóm</h3>
+<p>Trích đặc trưng bằng DINOv2, kết hợp thông tin hình ảnh và thời gian chụp để gợi ý các nhóm cần xem lại.</p>
+</td>
+<td width="33%" valign="top">
+<h3>Chọn điều muốn giữ</h3>
+<p>Xem ảnh trong nhóm, chọn bản giữ, đánh dấu bảo vệ và kiểm tra lựa chọn trước khi xác nhận dọn.</p>
+</td>
+<td width="33%" valign="top">
+<h3>Một không gian của bạn</h3>
+<p>Giao diện tiếng Việt, chất giấy ấm, khung cảnh minh họa, chế độ sáng/tối và album lưu cục bộ.</p>
+</td>
+</tr>
+</table>
+<h3>Tính năng và mức hỗ trợ</h3>
+<p><strong>Có code</strong> nghĩa là tìm thấy triển khai trong repository; vẫn cần kiểm thử trên thiết bị để nghiệm thu. Bản web có đường xử lý riêng, không được dùng thay bằng chứng tính năng native.</p>
+<table>
+<thead>
+<tr>
+<th>Khả năng</th>
+<th>Mobile Flutter</th>
+<th>Web trong repository</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giao diện tiếng Việt</td>
+<td>Có code</td>
+<td>Có UI</td>
+</tr>
+<tr>
+<td>Trang chủ, thư viện, bộ nhớ, cài đặt</td>
+<td>Có code</td>
+<td>Có UI</td>
+</tr>
+<tr>
+<td>DINOv2 qua ONNX Runtime</td>
+<td>Có code</td>
+<td>Không dùng pipeline Flutter này</td>
+</tr>
+<tr>
+<td>Apple Vision feature print</td>
+<td>Nhánh iOS</td>
+<td>Không áp dụng</td>
+</tr>
+<tr>
+<td>Quyền thư viện đầy đủ / hạn chế</td>
+<td>Có code theo nền tảng</td>
+<td>Dùng lựa chọn tệp của trình duyệt</td>
+</tr>
+<tr>
+<td>Pause / hủy quét</td>
+<td>Có code</td>
+<td>Có luồng minh họa riêng</td>
+</tr>
+<tr>
+<td>So sánh và xem nhóm ảnh</td>
+<td>Có code</td>
+<td>Có UI / luồng riêng</td>
+</tr>
+<tr>
+<td>Đánh dấu bảo vệ</td>
+<td>Có code; cần kiểm mọi đường dọn</td>
+<td>Có UI / luồng riêng</td>
+</tr>
+<tr>
+<td>Xóa ảnh gốc qua API hệ điều hành</td>
+<td>Có code, cần nghiệm thu an toàn</td>
+<td>Không xóa tệp gốc trên máy</td>
+</tr>
+<tr>
+<td>Theme sáng/tối và khung cảnh</td>
+<td>Có code</td>
+<td>Có UI</td>
+</tr>
+<tr>
+<td>Album và dữ liệu cục bộ</td>
+<td>File trong ứng dụng</td>
+<td>Có lưu album trên trình duyệt</td>
+</tr>
+<tr>
+<td>Video lớn / trang công cụ ảnh màn hình</td>
+<td>Đích điều hướng còn trống</td>
+<td>Không dùng làm bằng chứng mobile đã hoàn thiện</td>
+</tr>
+<tr>
+<td>Backend, tài khoản, cloud sync</td>
+<td>Chưa xác định triển khai</td>
+<td>Không phải backend mobile</td>
+</tr>
+</tbody>
+</table>
+<h2>Giao diện</h2>
+<h3>Bốn góc nhìn, cùng một Cleanify</h3>
+<p><img src="docs/assets/readme/cleanify-ui-showcase.png" alt="Bộ UI Cleanify: Trang chủ, Thư viện, Bộ nhớ và Cài đặt" /></p>
+<p>Bộ hình được dựng từ các màn của <code>sites/cleanify-web/dist/index.html</code>. Nội dung trống hoặc số liệu xuất hiện trong hình là trạng thái của bản preview khi chụp, không phải kết quả benchmark hay thư viện thật của người dùng.</p>
+<h3>Sáng, tối và những khung cảnh riêng</h3>
+<p><img src="docs/assets/readme/cleanify-themes.png" alt="Cleanify sáng và tối, chất giấy ấm và khung cảnh minh họa" /></p>
+<table>
+<tr>
+<td align="center" width="33%"><strong>Thư viện</strong><br><br><img src="docs/assets/readme/screens/thuvien-light.png" width="230" alt="UI preview màn thư viện Cleanify"></td>
+<td align="center" width="33%"><strong>Cá nhân hóa</strong><br><br><img src="docs/assets/readme/screens/canhanhoa-light.png" width="230" alt="UI preview màn cá nhân hóa Cleanify"></td>
+<td align="center" width="33%"><strong>Bộ nhớ</strong><br><br><img src="docs/assets/readme/screens/bonho-light.png" width="230" alt="UI preview màn bộ nhớ Cleanify"></td>
+</tr>
+</table>
+<p>Chi tiết màn hình, trạng thái và tương tác: <a href="docs/21-UI-UX.md">UI/UX</a>.</p>
+<h2>AI và các tín hiệu gom ảnh</h2>
+<p><img src="docs/assets/readme/cleanify-models.png" alt="DINOv2, Apple Vision, dHash và thời gian trong Cleanify" /></p>
+<p>Cleanify có một model embedding DINOv2 trong đường quét hiện tại, kết hợp API thị giác và các luật so khớp. dHash và SHA-256 là thuật toán hash, không phải các model AI bổ sung.</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Vai trò</th>
+<th>Phạm vi hiện tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DINOv2 Small</strong></td>
+<td>Biểu diễn nội dung ảnh bằng vector 384 chiều để so cosine</td>
+<td>Model <code>dinov2-small.onnx</code>, chạy qua ONNX Runtime; đầu vào hiện là 168 × 168</td>
+</tr>
+<tr>
+<td><strong>Apple Vision</strong></td>
+<td>Bổ sung feature print để đối chiếu hình ảnh</td>
+<td>Nhánh iOS; gate chỉ có ý nghĩa khi có dữ liệu phù hợp</td>
+</tr>
+<tr>
+<td><strong>dHash</strong></td>
+<td>Dấu vân tay điểm ảnh cho một số nhánh screenshot</td>
+<td>Có trong <code>PhotoFeatures</code> và luật gom; không đồng nhất với PDQ</td>
+</tr>
+<tr>
+<td><strong>Thời gian chụp</strong></td>
+<td>Cung cấp ngữ cảnh cho các loạt ảnh liên tiếp</td>
+<td>Kết hợp gap, cosine, phanh cụm và giới hạn span tùy nhánh</td>
+</tr>
+<tr>
+<td><strong>SHA-256 / content hash</strong></td>
+<td>Kiểm chứng trùng nội dung file khi có hash hợp lệ</td>
+<td>Lõi có nhận contentHash; chưa thấy bước tính trong đường quét hiện tại</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">flowchart LR
+    A[Ảnh được cấp quyền] --&gt; B[Cache / Thumbnail]
+    B --&gt; C[DINOv2]
+    B --&gt; D[dHash]
+    A --&gt; E[Vision trên iOS]
+    C --&gt; F[Luật gom nhóm]
+    D --&gt; F
+    E --&gt; F
+    F --&gt; G[Xem và chọn ảnh giữ]
+    G --&gt; H[Xác nhận trước khi dọn]
+</code></pre>
+<p><strong>Độ giống không phải xác suất trùng ảnh.</strong> Nhóm gợi ý cũng không tự chứng minh mọi thành viên là bản sao có thể xóa. Xem <a href="docs/18-GROUPING-RULES.md">quy tắc gom chi tiết</a> và <a href="docs/44-KNOWN-ISSUES.md">các vấn đề đang mở</a>.</p>
+<h2>Logo, icon và poster</h2>
+<p><img src="docs/assets/readme/cleanify-brand-kit-v3.png" alt="Bộ nhận diện Cleanify — biểu tượng CF, wordmark và bảng màu" /></p>
+<p>Nhận diện README dùng monogram <strong>CF góc cạnh</strong>, theo mẫu biểu tượng trong ảnh người dùng chọn: đen than, giấy ngà và các điểm nhấn dịu. Logo nền sáng dùng chữ đen than; logo nền tối dùng chữ ngà trên nền tối riêng để luôn rõ. Logo và icon ở đây là tài nguyên giới thiệu repository; lần cập nhật này chưa thay launcher icon hoặc giao diện ứng dụng.</p>
+<table>
+<thead>
+<tr>
+<th>Tài nguyên</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logo cho nền sáng</td>
+<td><a href="docs/assets/readme/cleanify-wordmark-light-v3.svg">Wordmark SVG</a></td>
+</tr>
+<tr>
+<td>Logo cho nền tối</td>
+<td><a href="docs/assets/readme/cleanify-wordmark-dark-v3.svg">Wordmark SVG</a></td>
+</tr>
+<tr>
+<td>App icon CF</td>
+<td><a href="docs/assets/readme/cleanify-app-icon-v3.svg">Icon SVG</a></td>
+</tr>
+<tr>
+<td>Logo sau chỉnh màu</td>
+<td><a href="docs/assets/readme/cleanify-logo-preview-v3.png">So sánh sáng/tối</a></td>
+</tr>
+<tr>
+<td>Poster giới thiệu</td>
+<td><a href="docs/assets/readme/cleanify-poster-v3.png">Poster PNG</a></td>
+</tr>
+<tr>
+<td>Bộ UI</td>
+<td><a href="docs/assets/readme/cleanify-ui-showcase.png">UI showcase PNG</a></td>
+</tr>
+<tr>
+<td>Quy cách và nguồn hình</td>
+<td><a href="docs/assets/readme/README.md">Visual assets</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Chạy thử</h2>
+<h3>Mobile · iOS / Android</h3>
+<p>Cần Flutter có Dart <code>&gt;=3.12.0 &lt;4.0.0</code>, Android SDK hoặc môi trường Xcode phù hợp. iOS project hiện đặt target 16.0; Android minSdk lấy mức lớn hơn giữa Flutter và API 24.</p>
+<pre><code class="language-bash">flutter doctor
+flutter pub get
+flutter devices
+flutter run -d &lt;device-id&gt;
+</code></pre>
+<p>Thay <code>&lt;device-id&gt;</code> bằng ID trong danh sách thiết bị. Dùng bộ ảnh thử khi kiểm chức năng dọn. Chưa có link tải App Store/Google Play hoặc tài khoản demo để công bố.</p>
+<h3>Web preview · chạy local</h3>
+<pre><code class="language-bash">python3 -m http.server 4173 --directory sites/cleanify-web/dist
+</code></pre>
+<p>Mở <strong>http://localhost:4173</strong>. Đây là bản web riêng để xem giao diện và thử các luồng của trình duyệt, không phải build Flutter Web. Không xóa tệp gốc trên thiết bị. Xem <a href="sites/cleanify-web/README.md">README web</a>.</p>
+<h2>Khám phá tài liệu</h2>
+<table>
+<thead>
+<tr>
+<th>Bạn muốn…</th>
+<th>Bắt đầu tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hiểu mục tiêu và phạm vi sản phẩm</td>
+<td><a href="docs/01-PROJECT-OVERVIEW.md">Tổng quan</a> · <a href="docs/04-REQUIREMENTS.md">Yêu cầu nghiệp vụ</a></td>
+</tr>
+<tr>
+<td>Hiểu cách ứng dụng hoạt động</td>
+<td><a href="docs/10-SYSTEM-ARCHITECTURE.md">Kiến trúc</a> · <a href="docs/13-DATA-DESIGN.md">Dữ liệu</a></td>
+</tr>
+<tr>
+<td>Tìm hiểu AI và cách gom ảnh</td>
+<td><a href="docs/18-GROUPING-RULES.md">Quy tắc gom nhóm</a></td>
+</tr>
+<tr>
+<td>Đọc thiết kế màn hình và state</td>
+<td><a href="docs/21-UI-UX.md">UI/UX</a></td>
+</tr>
+<tr>
+<td>Đánh giá an toàn và độ chính xác</td>
+<td><a href="docs/20-SECURITY-AND-DATA-SAFETY.md">An toàn dữ liệu</a> · <a href="docs/29-QUALITY-AND-ACCEPTANCE.md">Kiểm thử</a></td>
+</tr>
+<tr>
+<td>Build, đóng gói hoặc chuẩn bị phát hành</td>
+<td><a href="docs/32-DEVELOPMENT-AND-RELEASE.md">Development &amp; Release</a></td>
+</tr>
+<tr>
+<td>Biết việc đang làm và việc còn thiếu</td>
+<td><a href="docs/42-PROJECT-STATUS.md">Tiến độ</a> · <a href="docs/44-KNOWN-ISSUES.md">Known issues</a></td>
+</tr>
+<tr>
+<td>Tiếp tục bằng Coding Agent</td>
+<td><a href="AGENTS.md">AGENTS</a> · <a href="docs/37-IMPLEMENTATION-PLAN.md">Kế hoạch triển khai</a></td>
+</tr>
+</tbody>
+</table>
+<p>Toàn bộ tài liệu: <a href="docs/00-DOCUMENTATION-INDEX.md">Documentation Index</a>.</p>
+<h2>Lộ trình</h2>
+<ul>
+<li>[x] Có source Flutter Android/iOS và các màn hình chính.</li>
+<li>[x] Có đường quét DINOv2 và luật gom nhóm trong source.</li>
+<li>[x] Có bộ tài liệu nghiệp vụ/kỹ thuật và bộ hình giới thiệu README.</li>
+<li>[ ] Chốt MVP, thiết bị mục tiêu và tiêu chí chất lượng.</li>
+<li>[ ] Xác minh và xử lý các vấn đề bảo vệ ảnh, xóa một phần và phục hồi phiên.</li>
+<li>[ ] Chuẩn hóa khái niệm exact/hash và kiểm thử xuyên UI → service → hệ điều hành.</li>
+<li>[ ] Đo chất lượng trên tập ảnh độc lập, benchmark cold/warm trên thiết bị.</li>
+<li>[ ] Hoàn thiện signing, CI và kiểm tra bản release trước phát hành.</li>
+</ul>
+<p>Checkbox “có source” không thay nghiệm thu tính năng. Task và dependency chi tiết ở <a href="docs/37-IMPLEMENTATION-PLAN.md">Implementation Plan</a>.</p>
+<h2>Đóng góp và theo dõi</h2>
+<p>Xem <a href="CONTRIBUTING.md">CONTRIBUTING</a>, <a href="CODE_OF_CONDUCT.md">Code of Conduct</a>, <a href="SECURITY.md">Security</a>, <a href="CHANGELOG.md">CHANGELOG</a> và <a href="AGENTS.md">quy tắc dành cho agent</a>. Khi báo lỗi, ghi nền tảng, phiên bản, thao tác tái hiện và kết quả mong đợi; dùng ảnh thử khi cần cung cấp dữ liệu.</p>
+<p><a href="https://github.com/thanhtri-ba/Cleanify">Repository trên GitHub</a> · <a href="https://github.com/thanhtri-ba/Cleanify/issues">Issues</a> · <a href="CHANGELOG.md">Lịch sử thay đổi</a></p>
+<h2>Giấy phép</h2>
+<p>Chưa tìm thấy file <code>LICENSE</code> của Cleanify trong repository khi cập nhật README. Chủ dự án cần chọn giấy phép trước khi công bố quyền sử dụng/phân phối. Ví dụ AGPLv3 và Discord trong README Immich là tham khảo bố cục, không phải giấy phép hay kênh cộng đồng của Cleanify.</p>
+<hr />
+<details>
+<summary><strong>Chi tiết đối chiếu dự án, setup và bộ tài liệu</strong></summary>
+<h2>Phạm vi và tính năng</h2>
+<p>Đối tượng sử dụng dự kiến là người muốn xem xét các ảnh tương tự trước khi dọn thư viện cá nhân. Chân dung người dùng, mô hình kinh doanh và phạm vi MVP chính thức cần được xác nhận.</p>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Hiện trạng trong repository</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mobile</td>
+<td>Có cấu hình Android và iOS; iOS deployment target hiện là 16.0</td>
+</tr>
+<tr>
+<td>Quét ảnh</td>
+<td>Xin quyền qua <code>photo_manager</code>, đọc ảnh, trích đặc trưng và gom nhóm</td>
+</tr>
+<tr>
+<td>Quyền hạn chế</td>
+<td>Có nhận biết trường hợp người dùng chỉ cấp quyền cho tập ảnh đã chọn</td>
+</tr>
+<tr>
+<td>Gom nhóm</td>
+<td>Có DINOv2, dấu vân tay ảnh, thông tin thời gian và nhánh Apple Vision trên iOS</td>
+</tr>
+<tr>
+<td>Dọn ảnh</td>
+<td>Có gọi API xóa ảnh thật; mặc định bảo vệ ảnh yêu thích, có thể thay đổi thiết lập</td>
+</tr>
+<tr>
+<td>Lưu cục bộ</td>
+<td>Có cache đặc trưng, phiên quét, album và các thiết lập giao diện</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Có onboarding, trang chủ, thư viện, nhóm ảnh, bộ nhớ, cài đặt và chẩn đoán</td>
+</tr>
+<tr>
+<td>Video lớn / Ảnh màn hình</td>
+<td>Hai đích điều hướng trong <code>lib/main.dart</code> còn là trang trống; không đồng nghĩa pipeline chưa xử lý phân loại ảnh màn hình</td>
+</tr>
+<tr>
+<td>Web</td>
+<td>Có website riêng tại <code>sites/cleanify-web</code>, README riêng mô tả dữ liệu minh họa</td>
+</tr>
+<tr>
+<td>Backend / tài khoản</td>
+<td>Chưa thấy dịch vụ backend, API server hoặc luồng đăng nhập trong mã nguồn đã đối chiếu</td>
+</tr>
+</tbody>
+</table>
+<h3>Giới hạn cần biết</h3>
+<ul>
+<li><code>ScanService.gioiHanAnh</code> hiện là <strong>2.000 ảnh</strong>. Khi tập ảnh được cấp quyền vượt giới hạn, luồng quét báo lỗi; không tự quét toàn bộ thư viện lớn.</li>
+<li>Khi quyền ảnh bị hạn chế, kết quả chỉ phản ánh tập ảnh được phép truy cập.</li>
+<li>Có code xử lý riêng cho từng nền tảng; cần kiểm chứng trên thiết bị thật trước khi công bố mức hỗ trợ hoặc hiệu năng.</li>
+<li>Kết quả gom tương tự là gợi ý để người dùng kiểm tra. Chưa có báo cáo chất lượng độc lập hay cam kết thời gian quét trong README này.</li>
+<li>Xóa ảnh trong bản mobile tác động đến thư viện thật. Kiểm tra luồng xóa bằng bộ ảnh thử; khả năng phục hồi phụ thuộc hệ điều hành và ứng dụng quản lý ảnh.</li>
+</ul>
+<h2>Chạy dự án</h2>
+<h3>Yêu cầu</h3>
+<ul>
+<li>Flutter có Dart thỏa <code>&gt;=3.12.0 &lt;4.0.0</code> theo <a href="pubspec.yaml">pubspec.yaml</a>.</li>
+<li>Android SDK và thiết bị/emulator cho Android.</li>
+<li>macOS, Xcode và môi trường iOS do <code>flutter doctor</code> kiểm tra nếu chạy iOS.</li>
+<li>Ưu tiên thiết bị thật có ảnh thử để đánh giá quyền truy cập, model và thao tác xóa.</li>
+</ul>
+<p>Từ thư mục gốc repository:</p>
+<pre><code class="language-bash">flutter doctor
+flutter pub get
+flutter devices
+flutter run -d &lt;device-id&gt;
+</code></pre>
+<p><code>&lt;device-id&gt;</code> được thay bằng ID từ <code>flutter devices</code>. Giữ model <code>assets/models/dinov2-small.onnx</code> và các thư mục assets được khai báo trong <code>pubspec.yaml</code> để Flutter đóng gói tài nguyên.</p>
+<p>Chưa thấy cấu hình biến môi trường bắt buộc cho luồng mobile hiện tại. Không cần tạo API key để làm theo hướng dẫn này.</p>
+<h3>Website riêng</h3>
+<pre><code class="language-bash">cd sites/cleanify-web
+python3 -m http.server 4173 --directory dist
+</code></pre>
+<p>Mở <code>http://localhost:4173</code>. Xem <a href="sites/cleanify-web/README.md">README website</a> để biết phạm vi mô phỏng; website này không phải bản build Flutter Web của ứng dụng mobile.</p>
+<h3>Sử dụng mobile</h3>
+<ol>
+<li>Mở ứng dụng, hoàn tất màn giới thiệu và cấp quyền truy cập ảnh.</li>
+<li>Bắt đầu quét tập ảnh thử nằm trong giới hạn hiện tại.</li>
+<li>Xem các nhóm và kiểm tra từng ảnh trước khi chọn dọn.</li>
+<li>Xác nhận thao tác xóa; kiểm tra kết quả trong ứng dụng và thư viện hệ thống.</li>
+</ol>
+<h2>Kiến trúc và dữ liệu</h2>
+<p>Hiện tại là ứng dụng mobile với mã Dart tổ chức theo tính năng, dùng native bridge cho các khả năng riêng của hệ điều hành. <code>ScanService</code> kế thừa <code>ChangeNotifier</code>; các kho dữ liệu và thiết lập còn sử dụng <code>ValueNotifier</code>. Chưa có căn cứ để gọi đây là triển khai Clean Architecture hoặc hệ microservices.</p>
+<pre><code class="language-mermaid">flowchart TD
+    UI[Flutter UI theo tính năng] --&gt; SCAN[ScanService / ScanSession]
+    SCAN --&gt; PM[photo_manager]
+    PM --&gt; LIB[Thư viện ảnh được cấp quyền]
+    SCAN --&gt; CACHE[FeatureCache cục bộ]
+    SCAN --&gt; MODEL[DINOv2 / ONNX Runtime]
+    SCAN --&gt; NATIVE[Native bridge Android / iOS]
+    SCAN --&gt; GROUP[Luật gom nhóm]
+    GROUP --&gt; UI
+    UI --&gt; STORE[Album / phiên quét / thiết lập cục bộ]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Công nghệ / nơi đối chiếu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giao diện</td>
+<td>Flutter, <code>lib/features/</code>, <code>lib/theme/</code></td>
+</tr>
+<tr>
+<td>Điều phối quét</td>
+<td><code>lib/core/scanner/scan_service.dart</code>, <code>scan_session.dart</code></td>
+</tr>
+<tr>
+<td>Suy luận model</td>
+<td><code>flutter_onnxruntime</code>, <code>lib/core/dino_engine.dart</code></td>
+</tr>
+<tr>
+<td>Gom nhóm</td>
+<td><code>lib/core/grouping.dart</code>, các bộ hỗ trợ trong <code>lib/core/scanner/</code></td>
+</tr>
+<tr>
+<td>Truy cập thư viện</td>
+<td><code>photo_manager</code></td>
+</tr>
+<tr>
+<td>Lưu dữ liệu</td>
+<td><code>path_provider</code>, file JSON và cache nhị phân</td>
+</tr>
+<tr>
+<td>Native</td>
+<td>Swift tại <code>ios/Runner/</code>, Kotlin tại <code>android/app/src/main/kotlin/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Album ứng dụng lưu danh sách ID ảnh trong <code>albums.json</code>; cache đặc trưng dùng <code>dac_trung_v1.bin</code> trong thư mục hỗ trợ ứng dụng. Đây không phải bản sao lưu ảnh gốc. Chưa có schema database server hoặc ERD quan hệ để mô tả.</p>
+<p><strong>Đề xuất kiến trúc:</strong> tiếp tục mô hình ứng dụng xử lý trên thiết bị, làm rõ ranh giới UI → điều phối → thuật toán → truy cập nền tảng trước khi cân nhắc backend. Microservices và Event-Driven Architecture chưa có nhu cầu được xác nhận; DDD hoặc Clean Architecture chỉ nên áp dụng ở mức giúp kiểm thử và bảo trì thực tế. Quyết định chính thức cần ghi trong Decision Log sau khi thống nhất yêu cầu.</p>
+<h2>Cấu trúc repository</h2>
+<pre><code class="language-text">lib/
+  main.dart               Điểm khởi động và điều hướng chung
+  core/                   Model, cache, thuật toán và tích hợp nền tảng
+    scanner/              Điều phối, phiên quét, tiến độ, chẩn đoán
+    platform/             Native bridge và thông tin thiết bị
+  features/               Các màn hình và dữ liệu theo tính năng
+  theme/                  Theme, thành phần hiển thị và chuyển động
+android/                  Android host và Kotlin
+ios/                      iOS host và Swift
+assets/                   Model, branding, khung cảnh và video giới thiệu
+test/                     Unit test và widget test
+test-data/                Bộ ảnh thử, hướng dẫn, kết quả mong đợi
+tool/                     Đánh giá gom nhóm và script đóng gói iOS
+sites/cleanify-web/        Website riêng, có README riêng
+</code></pre>
+<p>Các file <code>.bak</code> là bản sao lưu nằm trong repository; không dùng chúng làm nguồn xác định hành vi hiện tại.</p>
+<h2>Kiểm tra và đánh giá</h2>
+<p>Các lệnh kiểm tra dành cho thay đổi code:</p>
+<pre><code class="language-bash">flutter analyze
+flutter test
+</code></pre>
+<p>Các test hiện có bao phủ luật gom nhóm (<code>test/grouping_test.dart</code>) và một số hành vi bố cục/điều hướng (<code>test/ui_layout_test.dart</code>, <code>test/navigation_test.dart</code>). Chúng chưa thay thế kiểm tra tích hợp quyền ảnh, native bridge, hiệu năng model và xóa ảnh trên thiết bị thật.</p>
+<p>Đánh giá thuật toán bằng đặc trưng đã trích:</p>
+<pre><code class="language-bash">dart run tool/eval_grouping.dart dump.json
+</code></pre>
+<p>Xem <a href="tool/README.md">hướng dẫn công cụ đánh giá</a> về định dạng dump và cách đo cặp đúng, bỏ sót, ghép sai. Chọn ngưỡng và đánh giá cuối cùng cần dùng các tập dữ liệu tách biệt.</p>
+<p><a href="test-data/cleanify-scan/HUONG-DAN.txt">test-data/cleanify-scan/HUONG-DAN.txt</a> mô tả bộ 24 ảnh tổng hợp và kết quả SHA-256 mong đợi. Hướng dẫn đó có bước thao tác qua localhost; cần đối chiếu riêng khi dùng bộ ảnh để thử mobile. Kết quả mong đợi của dữ liệu thử chưa phải bằng chứng ứng dụng đã đạt kết quả đó.</p>
+<p><strong>Các phiên bổ sung tài liệu:</strong> chỉ đối chiếu mã nguồn và tài liệu; đã kiểm liên kết Markdown và diff, chưa chạy <code>flutter analyze</code>, <code>flutter test</code>, build hoặc thử thiết bị. Không thay đổi code ứng dụng.</p>
+<h2>Đối chiếu bộ tài liệu</h2>
+<p>Prompt đề xuất 45 tài liệu trong <code>docs/</code> cùng các file quản trị ở thư mục gốc. Khi bắt đầu đối chiếu, README còn là mẫu Flutter và chưa có bộ tài liệu quản trị. Hiện đã bổ sung <code>AGENTS.md</code>, <code>CONTRIBUTING.md</code>, <code>CHANGELOG.md</code> cùng 14 tài liệu trong <code>docs/</code>. Xem <a href="docs/00-DOCUMENTATION-INDEX.md">mục lục tài liệu</a> và <a href="docs/42-PROJECT-STATUS.md">trạng thái dự án</a>. Chưa tạo <code>.env.example</code> vì chưa xác định biến môi trường bắt buộc.</p>
+<p>Bảng dưới giữ số thứ tự của prompt để truy vết cách gộp. Các tài liệu được nêu đã được tạo theo cấu trúc này; nội dung yêu cầu và kế hoạch trong đó vẫn cần được duyệt trước khi triển khai code.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm trong prompt</th>
+<th>Đề xuất tài liệu</th>
+<th>Lý do / nội dung cần bổ sung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td><code>docs/00-DOCUMENTATION-INDEX.md</code></td>
+<td>Cần khi có nhiều tài liệu; chỉ liên kết tài liệu thực sự tồn tại</td>
+</tr>
+<tr>
+<td>01–03</td>
+<td>Gộp thành <code>docs/01-PROJECT-OVERVIEW.md</code></td>
+<td>Tầm nhìn, người dùng, mục tiêu và nghiệp vụ liên quan chặt chẽ; cần xác nhận trước</td>
+</tr>
+<tr>
+<td>04–09</td>
+<td>Gộp thành <code>docs/04-REQUIREMENTS.md</code></td>
+<td>Phạm vi MVP, tính năng, user stories, use cases, user flow và yêu cầu phi chức năng có tiêu chí đo được</td>
+</tr>
+<tr>
+<td>10–12, 19</td>
+<td>Gộp thành <code>docs/10-SYSTEM-ARCHITECTURE.md</code></td>
+<td>Kiến trúc, tech stack, cấu trúc và luồng dữ liệu; đối chiếu cả native bridge</td>
+</tr>
+<tr>
+<td>13–14</td>
+<td>Gộp thành <code>docs/13-DATA-DESIGN.md</code></td>
+<td>Mô tả file/cache, ID ảnh, vòng đời và migration; chưa cần ERD quan hệ riêng</td>
+</tr>
+<tr>
+<td>15–17</td>
+<td>Gộp vào tài liệu kiến trúc và bảo mật</td>
+<td>Ghi hợp đồng native bridge và quyền hệ điều hành; API server, đăng nhập, RBAC chờ nhu cầu xác nhận</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>docs/18-GROUPING-RULES.md</code></td>
+<td>Cần riêng vì thuật toán, ngưỡng, bảo vệ ảnh và tính đúng đắn khi xóa là nghiệp vụ cốt lõi</td>
+</tr>
+<tr>
+<td>20, 36</td>
+<td>Gộp thành <code>docs/20-SECURITY-AND-DATA-SAFETY.md</code></td>
+<td>Quyền ảnh, dữ liệu chẩn đoán, lưu trữ, xóa và phục hồi; phân biệt cache với backup ảnh</td>
+</tr>
+<tr>
+<td>21–26</td>
+<td>Gộp thành <code>docs/21-UI-UX.md</code></td>
+<td>Danh sách màn hình, điều hướng, theme, component và state; ghi rõ các màn còn trống</td>
+</tr>
+<tr>
+<td>27–28</td>
+<td><code>CONTRIBUTING.md</code></td>
+<td>Quy ước code, xử lý lỗi và quy trình review; tránh lặp quy tắc ở nhiều nơi</td>
+</tr>
+<tr>
+<td>29–31, 40</td>
+<td>Gộp thành <code>docs/29-QUALITY-AND-ACCEPTANCE.md</code></td>
+<td>Test, chất lượng gom nhóm, hiệu năng, logging và acceptance criteria cần chung bằng chứng</td>
+</tr>
+<tr>
+<td>32–35</td>
+<td>Gộp thành <code>docs/32-DEVELOPMENT-AND-RELEASE.md</code></td>
+<td>Setup, build, ký ứng dụng, CI và phát hành mobile; Docker chưa cần cho luồng hiện tại</td>
+</tr>
+<tr>
+<td>37–39</td>
+<td>Gộp thành <code>docs/37-IMPLEMENTATION-PLAN.md</code></td>
+<td>Roadmap, dependency và task nhỏ có deliverables/Definition of Done</td>
+</tr>
+<tr>
+<td>41, 44</td>
+<td>Gộp thành <code>docs/44-KNOWN-ISSUES.md</code></td>
+<td>Theo dõi hạn chế, rủi ro, mức ảnh hưởng và hướng xử lý</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Giữ <code>docs/42-PROJECT-STATUS.md</code> riêng</td>
+<td>Nguồn tiến độ chính sau khi được tạo; không suy ra hoàn thành chỉ từ việc có code</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Giữ <code>docs/43-DECISION-LOG.md</code> riêng</td>
+<td>Ghi quyết định kiến trúc và ngoại lệ khi dự án đã có code trước bộ tài liệu</td>
+</tr>
+<tr>
+<td>File gốc</td>
+<td>Bổ sung <code>AGENTS.md</code>, <code>CONTRIBUTING.md</code>, <code>CHANGELOG.md</code></td>
+<td>Tách hướng dẫn agent, quy trình đóng góp và lịch sử thay đổi</td>
+</tr>
+<tr>
+<td><code>.env.example</code></td>
+<td>Chưa cần ở luồng hiện tại</td>
+<td>Chỉ tạo khi có biến cấu hình thực tế; không tạo file rỗng để đủ danh sách</td>
+</tr>
+</tbody>
+</table>
+<h3>Điểm cần làm rõ trước khi chốt yêu cầu</h3>
+<ul>
+<li>MVP ưu tiên iOS, Android hay cả hai; thiết bị và phiên bản OS nào phải hỗ trợ?</li>
+<li>“Trùng hoàn toàn”, “gần trùng” và “cùng cảnh” có tiêu chí nghiệp vụ nào; mức ghép sai và bỏ sót chấp nhận được là bao nhiêu?</li>
+<li>Giới hạn ảnh, thời gian quét, RAM và dung lượng cache mục tiêu là bao nhiêu?</li>
+<li>Có cần tài khoản, đồng bộ, backend, thanh toán hoặc telemetry không?</li>
+<li>Website tiếp tục là bản minh họa hay sẽ xử lý thư viện ảnh thật?</li>
+</ul>
+<p>Có điểm lệch cần xác minh: comment của <code>scan_mode.dart</code> nhắc MobileNetV3/PDQ/SHA-256, trong khi luồng <code>ScanService.quet()</code> hiện khởi tạo <code>DinoEmbedder(useDinoV2: true)</code>. Không dùng riêng comment để khẳng định pipeline đang chạy; cần truy vết và đo trên từng nền tảng trước khi viết đặc tả thuật toán chính thức.</p>
+<p>Prompt yêu cầu chưa viết code trước khi thống nhất kế hoạch, nhưng repository đã có ứng dụng. Lần cập nhật này chỉ bổ sung tài liệu. Hiện trạng này đã được ghi nhận trong <a href="docs/43-DECISION-LOG.md">Decision Log</a>, không mô tả dự án như đang bắt đầu từ đầu.</p>
+<h3>Tham chiếu để nghiên cứu tiếp</h3>
+<p>Prompt nêu <a href="https://github.com/immich-app/immich">Immich repository</a> và <a href="https://docs.immich.app/">Immich documentation</a>. Đây là đầu vào cho bước nghiên cứu tiếp theo; lần bổ sung README này chưa thực hiện đánh giá các nguồn đó. Chỉ nên áp dụng cách tổ chức tài liệu và kiến trúc phù hợp sau khi đối chiếu với ứng dụng xử lý trên thiết bị hiện tại.</p>
+<h2>Roadmap đề xuất</h2>
+<p>Các bước sau thích nghi Phase 0–13 trong prompt với repository đã có code. Bảng này không phải bằng chứng hoàn thành phase; riêng task soạn bộ tài liệu DOC-01 được theo dõi trong file trạng thái.</p>
+<table>
+<thead>
+<tr>
+<th>Thứ tự / Phase</th>
+<th>Công việc và đầu ra</th>
+<th>Điều kiện chuyển bước</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 / 0–1</td>
+<td>Xác nhận người dùng, MVP, định nghĩa nhóm ảnh và yêu cầu phi chức năng; tạo overview và requirements</td>
+<td>Phạm vi, giả định và acceptance criteria được người phụ trách thống nhất</td>
+</tr>
+<tr>
+<td>2 / 2–3</td>
+<td>Truy vết pipeline Dart/native, dữ liệu và UX; tạo architecture, data design, grouping rules, UI/UX, decision log</td>
+<td>Tài liệu khớp code; mọi lệch hoặc tính năng chưa làm được ghi rõ</td>
+</tr>
+<tr>
+<td>3 / 4</td>
+<td>Chuẩn hóa setup, hướng dẫn đóng góp, trạng thái dự án và quy trình kiểm tra</td>
+<td>Môi trường mới chạy được hướng dẫn; ghi lại kết quả kiểm tra thực tế</td>
+</tr>
+<tr>
+<td>4 / 5–9</td>
+<td>Lập task cho phần còn thiếu theo MVP đã duyệt; backend/auth chỉ đưa vào khi có nhu cầu</td>
+<td>Mỗi task có ID, dependency, file ảnh hưởng, test và Definition of Done; kế hoạch được phê duyệt trước khi sửa code</td>
+</tr>
+<tr>
+<td>5 / 10–11</td>
+<td>Đánh giá thuật toán trên tập độc lập, thử quyền ảnh/xóa/hủy quét, đo hiệu năng thiết bị</td>
+<td>Có bằng chứng đạt các ngưỡng đã thống nhất và xử lý lỗi quan trọng</td>
+</tr>
+<tr>
+<td>6 / 12–13</td>
+<td>Tài liệu ký/phát hành, CI, quyền riêng tư, recovery và bảo trì</td>
+<td>Kiểm tra release trên nền tảng mục tiêu; có người chịu trách nhiệm và quy trình xử lý sự cố</td>
+</tr>
+</tbody>
+</table>
+<p>Trong <a href="docs/42-PROJECT-STATUS.md">docs/42-PROJECT-STATUS.md</a>, mỗi task dùng ID duy nhất và trạng thái <code>TODO</code>, <code>IN_PROGRESS</code>, <code>IN_REVIEW</code>, <code>BLOCKED</code> hoặc <code>COMPLETED</code>. Mỗi phiên ghi công việc, file thay đổi, lệnh kiểm tra và kết quả thật, vấn đề còn mở, quyết định mới và bước tiếp theo.</p>
+<h2>Quy tắc làm việc tiếp theo</h2>
+<ul>
+<li>Đọc README, <code>AGENTS.md</code> nếu đã có và tài liệu liên quan trước khi thay đổi.</li>
+<li>Xác định phạm vi, file ảnh hưởng và kế hoạch; phân biệt yêu cầu đã xác nhận với đề xuất.</li>
+<li>Không tự đổi kiến trúc hoặc thêm tính năng ngoài phạm vi được giao.</li>
+<li>Không đưa khóa, mật khẩu hoặc dữ liệu ảnh cá nhân vào source và dump chẩn đoán dùng để chia sẻ.</li>
+<li>Khi sửa code, kiểm tra phù hợp với thay đổi; ghi rõ lệnh chưa chạy hoặc bị chặn.</li>
+<li>Chỉ đánh dấu task hoàn thành khi có bằng chứng đạt acceptance criteria; cập nhật tài liệu tiến độ và quyết định tương ứng.</li>
+</ul>
+</details>
+<div align="center">
+<p><strong>Cleanify — Giữ kỷ niệm. Nhẹ thư viện.</strong></p>
+<p>Xây dựng bằng Flutter · Giao diện tiếng Việt · Xử lý ảnh trên thiết bị</p>
+</div>
+</article><article id="panel-contributing" role="tabpanel" aria-labelledby="tab-contributing" hidden><h1>Quy trình đóng góp</h1>
+<h2>Mục đích và phạm vi</h2>
+<p>Hướng dẫn thay đổi Flutter, native host và tài liệu Cleanify. Đọc <a href="README.md">README</a> và <a href="docs/10-SYSTEM-ARCHITECTURE.md">kiến trúc</a> trước khi sửa.</p>
+<h2>Chuẩn bị thay đổi</h2>
+<ul>
+<li>Đối chiếu task trong <a href="docs/37-IMPLEMENTATION-PLAN.md">kế hoạch</a>; ghi rõ mục tiêu và acceptance criteria.</li>
+<li>Nhánh mới dùng tiền tố <code>codex/</code> khi không có yêu cầu khác. Không commit file build hoặc thay đổi không thuộc task.</li>
+<li>Với yêu cầu chưa chốt, ghi đề xuất và ảnh hưởng trong tài liệu thay vì tự đưa vào ứng dụng.</li>
+</ul>
+<h2>Coding standards và lỗi</h2>
+<p>Dùng định dạng Dart chuẩn, tên và cách chia module nhất quán với khu vực đang sửa. Widget tập trung hiển thị và tương tác; luật gom nhóm phải có khả năng kiểm thử bằng dữ liệu thuần. Native bridge phải kiểm tra kiểu đầu vào và trả kết quả/lỗi có ý nghĩa.</p>
+<p>Phân biệt lỗi ngăn toàn bộ quét (quyền, model không tải được) với lỗi từng ảnh/lô. Lỗi cache có thể phục hồi bằng quét lại; không diễn giải kết quả một phần thành đã quét đủ. Khi xử lý lỗi xóa, chỉ loại khỏi giao diện ID mà hệ thống xác nhận đã xóa. Không thêm <code>catch</code> rỗng cho lỗi nghiệp vụ; các fallback hiện có cần được đánh giá theo từng task.</p>
+<h2>Kiểm tra và review</h2>
+<pre><code class="language-bash">flutter analyze
+flutter test
+</code></pre>
+<p>Thay thuật toán: thêm trường hợp hồi quy và đo ghép sai/bỏ sót trên tập độc lập. Thay native hoặc quyền: thử thiết bị thật trên nền tảng bị ảnh hưởng. Thay UI: kiểm tra sáng/tối, cỡ chữ và điều hướng. Thay tài liệu: kiểm liên kết tương đối và <code>git diff --check</code>; không cần chạy toàn bộ test ứng dụng nếu code không đổi.</p>
+<p>PR mô tả vấn đề, kết quả thay đổi, bằng chứng kiểm tra và rủi ro còn lại. Không ghi “pass” cho lệnh chưa chạy; mặc định tạo draft PR nếu được yêu cầu mở PR. Cập nhật <a href="CHANGELOG.md">changelog</a>, <a href="docs/42-PROJECT-STATUS.md">trạng thái</a> và <a href="docs/43-DECISION-LOG.md">decision log</a> theo nội dung thay đổi.</p>
+<h2>Definition of Done</h2>
+<p>Phạm vi được đáp ứng, acceptance criteria có bằng chứng, không có thay đổi ngoài ý muốn, tài liệu khớp code và các kiểm tra chưa thể chạy được ghi rõ. Việc merge, ký hoặc phát hành thực hiện theo yêu cầu cụ thể của người phụ trách.</p>
+</article><article id="panel-conduct" role="tabpanel" aria-labelledby="tab-conduct" hidden><h1>Quy tắc ứng xử</h1>
+<h2>Mục đích và phạm vi</h2>
+<p>Tạo môi trường trao đổi rõ ràng, tôn trọng khi đóng góp source, tài liệu, thiết kế và báo lỗi Cleanify. Áp dụng cho issue, pull request và những không gian trao đổi được chủ dự án sử dụng cho công việc này.</p>
+<h2>Hành vi mong đợi</h2>
+<ul>
+<li>Phản biện ý tưởng và bằng chứng kỹ thuật, tôn trọng người tham gia.</li>
+<li>Nêu bước tái hiện, kết quả mong đợi và giới hạn kiểm thử khi báo lỗi.</li>
+<li>Tôn trọng quyết định bảo vệ dữ liệu ảnh cá nhân; dùng ảnh tổng hợp hoặc được phép chia sẻ.</li>
+<li>Ghi nhận nguồn thiết kế, code và dữ liệu tham khảo; không nhận nội dung của người khác làm của mình.</li>
+<li>Khi bất đồng về thuật toán, đối chiếu cấu hình và số đo thay vì công kích người viết.</li>
+</ul>
+<h2>Hành vi không được chấp nhận</h2>
+<p>Quấy rối, đe dọa, phân biệt đối xử, xúc phạm cá nhân, phát tán thông tin riêng tư, đăng ảnh người khác khi chưa được phép hoặc cố tình đưa khóa/API key vào thảo luận công khai.</p>
+<p>Không gây áp lực yêu cầu người báo lỗi cung cấp thư viện ảnh thật. Một báo cáo có thể dùng ID giả, dữ liệu tổng hợp hoặc mô tả hành vi để bắt đầu xác minh.</p>
+<h2>Báo cáo và xử lý</h2>
+<p>Nếu nội dung công khai vi phạm, báo cho người quản lý repository bằng mô tả ngắn, vị trí nội dung và tác động. Không lặp lại thông tin riêng tư trong báo cáo công khai. Dự án chưa công bố địa chỉ liên hệ riêng hoặc đội moderation chuyên trách; khi cần trao đổi nhạy cảm, yêu cầu người quản lý thống nhất kênh riêng trước khi cung cấp chi tiết.</p>
+<p>Quy trình đề xuất cho người quản lý: ghi nhận báo cáo, đánh giá bằng chứng, hạn chế nội dung gây hại và thông báo biện pháp phù hợp. Tùy mức độ có thể yêu cầu sửa nội dung, cảnh báo, đóng trao đổi hoặc hạn chế tham gia. Không công bố danh tính người báo khi chưa được phép.</p>
+<h2>Liên quan</h2>
+<p><a href="CONTRIBUTING.md">Hướng dẫn đóng góp</a> · <a href="SECURITY.md">Báo cáo vấn đề an toàn</a> · <a href="README.md">README</a></p>
+</article><article id="panel-security" role="tabpanel" aria-labelledby="tab-security" hidden><h1>Security — Báo cáo vấn đề an toàn</h1>
+<h2>Phạm vi</h2>
+<p>Cleanify truy cập thư viện và có chức năng xóa ảnh thật trên mobile. Các vấn đề ưu tiên gồm bỏ qua bảo vệ ảnh, xóa ngoài lựa chọn đã xác nhận, sử dụng quyền không đúng phạm vi, lộ ảnh/đặc trưng qua báo cáo và lỗi phục hồi dẫn đến thao tác sai dữ liệu.</p>
+<p>Phiên bản khai báo hiện tại là <code>0.1.0+1</code>, đang thử nghiệm. Chưa có cam kết thời hạn hỗ trợ, phản hồi sự cố hoặc danh sách bản production được hỗ trợ.</p>
+<h2>Cách báo cáo</h2>
+<p>Dự án chưa công bố email an toàn hoặc một kênh nhận lỗ hổng riêng đã được xác nhận. Nếu vấn đề chứa dữ liệu riêng tư hoặc cách khai thác, chỉ gửi thông báo công khai tối thiểu để đề nghị người quản lý bố trí kênh riêng; chưa đăng ảnh, dump, khóa hoặc hướng khai thác chi tiết vào issue công khai.</p>
+<p>Với lỗi có thể mô tả an toàn, báo cáo nên gồm:</p>
+<ol>
+<li>Phiên bản/commit, nền tảng, OS, loại thiết bị và build mode.</li>
+<li>Đường thao tác: thư viện, chi tiết nhóm, mở lại phiên hay tác vụ khác.</li>
+<li>Quyền ảnh full/limited, lựa chọn bảo vệ/favorite và ảnh được chọn giữ.</li>
+<li>Bước tái hiện bằng dữ liệu giả, kết quả mong đợi và thực tế.</li>
+<li>Phạm vi ảnh hưởng: sai giao diện, dữ liệu không lưu, ảnh thực sự bị xóa hay nghi ngờ lộ dữ liệu.</li>
+<li>Log đã khử thông tin cá nhân, nếu cần; phân biệt đọc code, mock test và thử thiết bị thật.</li>
+</ol>
+<h2>Nếu nghi ngờ xóa nhầm</h2>
+<p>Dừng dọn thêm; kiểm thư viện và khả năng phục hồi trên thiết bị. Không coi cache hoặc snapshot Cleanify là backup ảnh. Không thử lại lỗi trên ảnh cá nhân để thu bằng chứng; ưu tiên bộ ảnh tổng hợp hoặc fake API. Khả năng khôi phục phụ thuộc tình trạng ảnh và hệ điều hành, chưa có cơ chế phục hồi ảnh gốc riêng trong app.</p>
+<h2>Nguyên tắc xử lý</h2>
+<p>Người quản lý cần phân loại tác động, tái hiện an toàn, đánh giá các đường gọi cùng chức năng và ghi test hồi quy trước khi đóng vấn đề. Không đánh dấu xử lý xong chỉ vì thay thông báo UI. Chưa có chương trình bug bounty hoặc mức thưởng được công bố.</p>
+<p>Chi tiết ranh giới dữ liệu và runbook: <a href="docs/20-SECURITY-AND-DATA-SAFETY.md">Security &amp; Data Safety</a>. Vấn đề đã biết: <a href="docs/44-KNOWN-ISSUES.md">Known Issues</a>. Quy trình phát hành: <a href="docs/32-DEVELOPMENT-AND-RELEASE.md">Development &amp; Release</a>.</p>
+</article><article id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" hidden><h1>00 — Mục lục tài liệu Cleanify</h1>
+<h2>Mục đích và phạm vi</h2>
+<p>Điểm bắt đầu để đọc bộ tài liệu đối chiếu mã nguồn ngày 09/12/2026. Các mục được gộp từ master prompt theo bảng giải thích trong <a href="README.md#%C4%91%E1%BB%91i-chi%E1%BA%BFu-b%E1%BB%99-t%C3%A0i-li%E1%BB%87u">README</a>, phù hợp ứng dụng xử lý ảnh trên thiết bị.</p>
+<h2>Thứ tự đọc</h2>
+<p>Người phụ trách sản phẩm: overview → requirements → UI/UX → quality → implementation plan. Người phát triển: README → AGENTS → status → architecture → data/grouping/security → development. Phiên tiếp theo đọc status và known issues trước khi chọn task.</p>
+<table>
+<thead>
+<tr>
+<th>Tài liệu</th>
+<th>Nội dung / nhóm prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="README.md">README</a></td>
+<td>Giới thiệu sản phẩm, hình UI, mô hình, chạy dự án, bảng đối chiếu</td>
+</tr>
+<tr>
+<td><a href="docs/assets/readme/README.md">Visual assets</a></td>
+<td>Logo, icon, poster, screenshot và nguồn thiết kế README</td>
+</tr>
+<tr>
+<td><a href="AGENTS.md">AGENTS</a></td>
+<td>Hướng dẫn agent và giới hạn phạm vi</td>
+</tr>
+<tr>
+<td><a href="CONTRIBUTING.md">CONTRIBUTING</a></td>
+<td>Đóng góp, coding standards, lỗi và review; 27–28</td>
+</tr>
+<tr>
+<td><a href="CODE_OF_CONDUCT.md">Code of Conduct</a></td>
+<td>Quy tắc trao đổi và cách xử lý vi phạm</td>
+</tr>
+<tr>
+<td><a href="SECURITY.md">Security</a></td>
+<td>Hướng dẫn báo cáo vấn đề an toàn và bảo vệ dữ liệu</td>
+</tr>
+<tr>
+<td><a href="CHANGELOG.md">CHANGELOG</a></td>
+<td>Lịch sử thay đổi có thể đối chiếu</td>
+</tr>
+<tr>
+<td><a href="docs/01-PROJECT-OVERVIEW.md">01 — Tổng quan</a></td>
+<td>Tầm nhìn, nghiệp vụ, MVP; 01–03</td>
+</tr>
+<tr>
+<td><a href="docs/04-REQUIREMENTS.md">04 — Yêu cầu</a></td>
+<td>Chức năng, phi chức năng, user stories/use cases/flow; 04–09</td>
+</tr>
+<tr>
+<td><a href="docs/10-SYSTEM-ARCHITECTURE.md">10 — Kiến trúc</a></td>
+<td>Tech stack, module, data flow và native contract; 10–12, 15, 19</td>
+</tr>
+<tr>
+<td><a href="docs/13-DATA-DESIGN.md">13 — Dữ liệu</a></td>
+<td>File, cache, snapshot và quan hệ ID; 13–14</td>
+</tr>
+<tr>
+<td><a href="docs/18-GROUPING-RULES.md">18 — Gom nhóm</a></td>
+<td>Cấu hình, đường quét, ngoại lệ và an toàn xóa; 18</td>
+</tr>
+<tr>
+<td><a href="docs/20-SECURITY-AND-DATA-SAFETY.md">20 — An toàn dữ liệu</a></td>
+<td>Quyền OS, dữ liệu nhạy cảm, xóa và phục hồi; 16–17, 20, 36</td>
+</tr>
+<tr>
+<td><a href="docs/21-UI-UX.md">21 — UI/UX</a></td>
+<td>Screen list, điều hướng, component và state; 21–26</td>
+</tr>
+<tr>
+<td><a href="docs/29-QUALITY-AND-ACCEPTANCE.md">29 — Chất lượng</a></td>
+<td>Test, performance, logging, nghiệm thu; 29–31, 40</td>
+</tr>
+<tr>
+<td><a href="docs/32-DEVELOPMENT-AND-RELEASE.md">32 — Phát triển/phát hành</a></td>
+<td>Setup, build, Docker, CI, signing và release; 32–35</td>
+</tr>
+<tr>
+<td><a href="docs/37-IMPLEMENTATION-PLAN.md">37 — Kế hoạch</a></td>
+<td>Roadmap, dependency và task breakdown; 37–39</td>
+</tr>
+<tr>
+<td><a href="docs/42-PROJECT-STATUS.md">42 — Trạng thái</a></td>
+<td>Nguồn tiến độ chính; 42</td>
+</tr>
+<tr>
+<td><a href="docs/43-DECISION-LOG.md">43 — Quyết định</a></td>
+<td>ADR, ngoại lệ và đề xuất; 43</td>
+</tr>
+<tr>
+<td><a href="docs/44-KNOWN-ISSUES.md">44 — Vấn đề/rủi ro</a></td>
+<td>Phát hiện từ code và hướng xử lý; 41, 44</td>
+</tr>
+</tbody>
+</table>
+<h2>Quy ước bằng chứng</h2>
+<p>“Hiện có” nghĩa là tìm thấy code hoặc cấu hình, chưa chứng minh chạy thành công. “Đề xuất” chưa được phê duyệt triển khai. “Chưa xác minh” cần truy vết hoặc chạy thử. Task <code>COMPLETED</code> chỉ áp dụng cho deliverable và acceptance criteria của task đó.</p>
+<p>Không có tài liệu API server, RBAC server, Docker hay env example riêng vì chưa có nhu cầu/cấu hình thực tế được xác nhận. Hợp đồng native và quyền hệ điều hành được mô tả ở các tài liệu tương ứng. Bộ tài liệu hiện tại không thay thế nghiên cứu tham chiếu hoặc nghiệm thu thiết bị.</p>
+<h2>Đọc phần đặc tả chi tiết</h2>
+<ul>
+<li>Muốn biết thao tác phải xử lý thế nào: đọc “Đặc tả nghiệp vụ chi tiết” trong <a href="docs/04-REQUIREMENTS.md">Requirements</a>.</li>
+<li>Muốn kiểm vì sao hai ảnh được gom: đọc G-01 đến G-09 trong <a href="docs/18-GROUPING-RULES.md">Grouping Rules</a>, phân biệt default config và config service.</li>
+<li>Muốn triển khai/test phục hồi phiên: đọc data dictionary, snapshot JSON và ma trận vòng đời trong <a href="docs/13-DATA-DESIGN.md">Data Design</a>.</li>
+<li>Muốn kiểm tính đúng đắn trước sửa: đọc các TC có dữ liệu cụ thể trong <a href="docs/29-QUALITY-AND-ACCEPTANCE.md">Quality</a>.</li>
+<li>Muốn chọn việc tiếp theo: đọc work package ARCH-01/SAFE-01/DATA-01/DATA-02/QA-01 trong <a href="docs/37-IMPLEMENTATION-PLAN.md">Implementation Plan</a>.</li>
+</ul>
+</article><article id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" hidden><h1>37 — Roadmap, implementation plan và task breakdown</h1>
+<h2>Mục đích và phạm vi</h2>
+<p>Chia việc tiếp theo theo dependency. Đây là kế hoạch đề xuất; phiên hiện tại chỉ được giao viết tài liệu. Các task sửa code bên dưới chưa được phép bắt đầu từ riêng kế hoạch này.</p>
+<h2>Task và dependency</h2>
+<table>
+<thead>
+<tr>
+<th>Task ID</th>
+<th>Công việc / đầu ra</th>
+<th>Dependency</th>
+<th>File/khu vực ảnh hưởng</th>
+<th>Acceptance / Definition of Done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOC-01</td>
+<td>README và bộ tài liệu nền tảng, index, status, decision log</td>
+<td>Không</td>
+<td>README, AGENTS, CONTRIBUTING, CHANGELOG, docs</td>
+<td>Liên kết hợp lệ, trạng thái không mâu thuẫn, giả định tách khỏi hiện trạng</td>
+</tr>
+<tr>
+<td>DOC-03</td>
+<td>Thiết kế README trực quan và bộ tài nguyên giới thiệu app</td>
+<td>DOC-01</td>
+<td>README, docs/assets/readme, changelog/status</td>
+<td>Có logo, poster, UI preview có nguồn, model board, badge đúng dữ liệu; kiểm render và liên kết</td>
+</tr>
+<tr>
+<td>DOC-02</td>
+<td>Viết sâu đặc tả theo phản hồi người dùng</td>
+<td>DOC-01</td>
+<td>Requirements, architecture, data, grouping, UX, security, quality, plan, release, overview và nhật ký</td>
+<td>Có ví dụ, luồng lỗi, hợp đồng dữ liệu, test case và kiểm liên kết; chỉ tài liệu</td>
+</tr>
+<tr>
+<td>RES-01</td>
+<td>Đánh giá cách tổ chức tài liệu Immich và chọn phần phù hợp</td>
+<td>DOC-01</td>
+<td>Overview, architecture, decision log</td>
+<td>Ghi nguồn/ngày đọc, ưu/nhược và lý do áp dụng hoặc bỏ qua</td>
+</tr>
+<tr>
+<td>PROD-01</td>
+<td>Chốt MVP, OS, định nghĩa nhóm và ngưỡng nghiệm thu</td>
+<td>DOC-01, tham khảo RES-01</td>
+<td>Overview, requirements, quality</td>
+<td>Người phụ trách xác nhận phạm vi và các ngưỡng đo</td>
+</tr>
+<tr>
+<td>ARCH-01</td>
+<td>Truy vết end-to-end, caller bridge và nguồn exact/hash</td>
+<td>DOC-01</td>
+<td>Architecture, grouping rules, data design</td>
+<td>Có bảng caller → implementation → test; xác định mọi comment lệch</td>
+</tr>
+<tr>
+<td>QA-01</td>
+<td>Lập baseline thiết bị và tập ảnh độc lập</td>
+<td>PROD-01, ARCH-01</td>
+<td>Quality, test-data, báo cáo đo</td>
+<td>Có cấu hình và số đo tái lập; không dùng tập dò ngưỡng làm tập kết luận</td>
+</tr>
+<tr>
+<td>SAFE-01</td>
+<td>Bảo vệ ảnh tại mọi đường xóa</td>
+<td>PROD-01, ARCH-01; duyệt sửa code</td>
+<td>ScanService, UI dọn, test phù hợp</td>
+<td>AC-06/07 đạt; chặn ID bảo vệ theo chính sách tại ranh giới phù hợp</td>
+</tr>
+<tr>
+<td>DATA-01</td>
+<td>Sửa hành vi thêm album sau khi xác nhận nghiệp vụ</td>
+<td>PROD-01; duyệt sửa code</td>
+<td>album_store, test phù hợp</td>
+<td>AC-09 đạt, không mất ID cũ khi thêm tích lũy</td>
+</tr>
+<tr>
+<td>DATA-02</td>
+<td>Xử lý snapshot cũ/cache invalidation</td>
+<td>ARCH-01, QA-01; duyệt sửa code</td>
+<td>FeatureCache, LanQuet, ScanService</td>
+<td>Thử ảnh sửa giữ ID, mất quyền, file hỏng; migration/fallback rõ</td>
+</tr>
+<tr>
+<td>UX-01</td>
+<td>Hoàn thiện trạng thái lỗi/partial và màn trong MVP</td>
+<td>PROD-01, QA-01; duyệt sửa code</td>
+<td>features, theme, widget tests</td>
+<td>AC liên quan đạt, không nhầm “chưa làm” với “không có dữ liệu”</td>
+</tr>
+<tr>
+<td>PERF-01</td>
+<td>Tối ưu phần có số đo nút thắt</td>
+<td>QA-01, các sửa an toàn; duyệt sửa code</td>
+<td>Scanner, model/cache theo kết quả đo</td>
+<td>Đạt ngân sách đã chốt, chất lượng không thoái lui</td>
+</tr>
+<tr>
+<td>REL-01</td>
+<td>Signing, build và CI theo nền tảng</td>
+<td>SAFE-01, DATA-01/02, UX-01, PERF-01 theo MVP</td>
+<td>Android/iOS config, CI, release docs</td>
+<td>Release gate đạt và artifact truy vết được</td>
+</tr>
+<tr>
+<td>OPS-01</td>
+<td>Tiếp nhận lỗi và bảo trì sau phát hành</td>
+<td>REL-01</td>
+<td>Known issues, status, changelog</td>
+<td>Có chủ sở hữu, quy trình và dữ liệu không nhạy cảm để tái hiện</td>
+</tr>
+</tbody>
+</table>
+<h2>Phase và điều kiện chuyển</h2>
+<table>
+<thead>
+<tr>
+<th>Phase prompt</th>
+<th>Áp dụng thực tế</th>
+<th>Điều kiện tiên quyết / đầu ra</th>
+<th>Rủi ro và xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 — Discovery</td>
+<td>RES-01, kiểm kê code</td>
+<td>DOC-01; báo cáo tham chiếu và khoảng trống</td>
+<td>Kiến trúc tham chiếu quá lớn: chỉ chọn thực hành phù hợp</td>
+</tr>
+<tr>
+<td>1 — Requirements</td>
+<td>PROD-01</td>
+<td>Có inventory; yêu cầu và tiêu chí được chốt</td>
+<td>Giả định thành yêu cầu: ghi rõ đề xuất/chờ xác nhận</td>
+</tr>
+<tr>
+<td>2 — System Design</td>
+<td>ARCH-01, thiết kế xử lý issues</td>
+<td>Yêu cầu đủ rõ; bản đồ code và dữ liệu</td>
+<td>Comment cũ: truy caller và kiểm thực nghiệm</td>
+</tr>
+<tr>
+<td>3 — UI/UX</td>
+<td>Đặc tả trạng thái và flow MVP</td>
+<td>PROD-01; UI/UX và AC có thể review</td>
+<td>Xóa khó hiểu: xác nhận, bảo vệ và trạng thái lỗi rõ</td>
+</tr>
+<tr>
+<td>4 — Initialization</td>
+<td>Chuẩn hóa môi trường/CI nền</td>
+<td>Code đã tồn tại, không tạo lại app</td>
+<td>Setup lệch: chốt SDK và chạy trên môi trường mới</td>
+</tr>
+<tr>
+<td>5 — Data/Backend</td>
+<td>DATA-01/02; backend chưa trong scope</td>
+<td>ARCH-01 và duyệt sửa; dữ liệu/migration</td>
+<td>ID/snapshot cũ: revalidate và test hồi quy</td>
+</tr>
+<tr>
+<td>6 — Auth</td>
+<td>Kiểm quyền OS; tài khoản/RBAC chưa xác nhận</td>
+<td>PROD-01; ma trận quyền</td>
+<td>Tự thêm server: chỉ lập task khi có nhu cầu</td>
+</tr>
+<tr>
+<td>7 — Core</td>
+<td>SAFE-01 và luật được duyệt</td>
+<td>QA baseline; code/test từng phần</td>
+<td>Gom sai: tập độc lập và kiểm an toàn xóa</td>
+</tr>
+<tr>
+<td>8 — Frontend/Mobile</td>
+<td>UX-01</td>
+<td>Flow và component hiện có</td>
+<td>Scope lan rộng: chỉ màn thuộc MVP</td>
+</tr>
+<tr>
+<td>9 — Integration</td>
+<td>Dart/native/model/storage</td>
+<td>Hợp đồng bridge rõ; thiết bị kiểm thử</td>
+<td>Thiếu handler: test kết quả/lỗi từng nền tảng</td>
+</tr>
+<tr>
+<td>10 — Testing/Security</td>
+<td>Ma trận AC và review dữ liệu</td>
+<td>Các phần MVP tích hợp</td>
+<td>Unit test thiếu thực tế: bổ sung thiết bị thật</td>
+</tr>
+<tr>
+<td>11 — Performance</td>
+<td>PERF-01</td>
+<td>Có baseline và ngưỡng</td>
+<td>Tăng giới hạn sớm: đo RAM/CPU trước</td>
+</tr>
+<tr>
+<td>12 — Deployment</td>
+<td>REL-01</td>
+<td>Release gate và duyệt phát hành</td>
+<td>Debug signing: cấu hình signing và thử release</td>
+</tr>
+<tr>
+<td>13 — Maintenance</td>
+<td>OPS-01</td>
+<td>Có artifact/commit và đầu mối</td>
+<td>Không tái hiện được lỗi: ghi môi trường và dữ liệu thử</td>
+</tr>
+</tbody>
+</table>
+<p>Repository đã có code trước bộ tài liệu; các phase kỹ thuật không được coi đã hoàn thành chỉ vì có file tương ứng. Có thể thực hiện phần nghiên cứu/tài liệu độc lập trong cùng giai đoạn; chỉ chuyển gate khi có bằng chứng hoặc ngoại lệ được ghi trong <a href="docs/43-DECISION-LOG.md">decision log</a>.</p>
+<h2>Task execution template</h2>
+<p>Mỗi task triển khai khi được giao phải ghi: mục tiêu; phạm vi; prerequisite; subtask theo dependency; file dự kiến sửa; deliverable; AC; lệnh kiểm tra/kết quả; rủi ro/fallback; người review. Nếu thiếu thông tin chỉ chặn phần phụ thuộc, tiếp tục việc độc lập đã được giao.</p>
+<p>Trạng thái task được quản lý tại <a href="docs/42-PROJECT-STATUS.md">42-PROJECT-STATUS</a>, không dùng bảng kế hoạch này làm bằng chứng hoàn thành.</p>
+<h2>Work package chi tiết cho các bước ưu tiên</h2>
+<h3>ARCH-01 — Chốt đường chạy thật trước khi sửa</h3>
+<p><strong>Mục tiêu:</strong> bỏ sự mơ hồ giữa comment, thuật toán thuần và hành vi UI. <strong>Điều kiện trước:</strong> đọc bộ docs và code hiện tại; chưa cần thiết bị để hoàn thành bản đồ tĩnh. <strong>Phạm vi:</strong> chỉ truy vết và đặc tả; không đổi ngưỡng.</p>
+<ol>
+<li>Lập bảng <code>main → ScanService → DinoEmbedder/grouping → dungNhom → UI</code>.</li>
+<li>Đánh dấu trường nào scanner tạo, trường nào chỉ có trong test: contentHash, exact, modelCosine, pdqHamming, GroupKind.</li>
+<li>Lập từng caller xóa: nơi tạo danh sách, nơi lọc keeper/protection, kiểu kết quả và nơi cập nhật state.</li>
+<li>Truy native method từ Dart tới Swift/Kotlin; method thiếu handler phải ghi unsupported rõ.</li>
+<li>So default config với service config thực tế; ghi các nhánh bỏ qua gate và ngoại lệ ảnh xoay.</li>
+<li>Chuyển mỗi mâu thuẫn thành issue có cách tái hiện và quyết định nghiệp vụ cần chốt.</li>
+</ol>
+<p><strong>Deliverable:</strong> bảng luồng, cập nhật grouping/data/security, test plan có fixture. <strong>DoD:</strong> mỗi khẳng định quan trọng có symbol/file và phân biệt đọc code với kết quả chạy. <strong>Rủi ro:</strong> vô tình suy pipeline khác là đang hoạt động; xử lý bằng truy import/caller thay vì chỉ tìm tên file.</p>
+<h3>SAFE-01 — Đặc tả sửa an toàn xóa để phê duyệt</h3>
+<p><strong>Đề xuất thay đổi khi được giao:</strong> ranh giới xóa nhận ID đã xác nhận, áp bảo vệ thủ công/favorite và trả thông tin phân biệt requested/eligible/deleted/kept/failed thay vì chỉ số hoặc boolean không đủ nghĩa. Tên kiểu trả về cuối cùng do task implementation chốt; đây chưa phải API đã tồn tại.</p>
+<p><strong>Subtask theo dependency:</strong></p>
+<ol>
+<li>Chốt chính sách bảo vệ và ý nghĩa keeper theo tác vụ (PROD-01).</li>
+<li>Viết test mục tiêu bằng fake delete API cho cancel, favorite, protection, partial và exception.</li>
+<li>Enforce policy tại service hoặc ranh giới được thống nhất; không phụ thuộc từng UI tự nhớ lọc.</li>
+<li>Đồng bộ hai helper <code>xacNhanDon</code> đang trùng và các caller để dùng kết quả thực.</li>
+<li>Sửa cập nhật <code>_anh</code> riêng của màn chi tiết: chỉ loại ID hệ thống xác nhận.</li>
+<li>Thử mở lại snapshot rồi dọn; nếu cần tách phần DATA-02 trước thì cập nhật dependency.</li>
+<li>Thử release trên thiết bị bằng ảnh tổng hợp sau khi test logic đạt.</li>
+</ol>
+<p><strong>File dự kiến:</strong> scan_service, nhom_chung, nhom_page, chi_tiet_page, thu_vien_page, test tương ứng; chỉ sửa file cần thiết sau khi truy caller. <strong>Acceptance:</strong> TC-DELETE-01/02 và TC-RESTORE-01 đạt; không mất ảnh được giữ; kết quả rỗng không làm ảnh biến mất khỏi UI. <strong>Fallback:</strong> nếu chưa thể bảo đảm một đường dọn thì ghi issue và đề xuất vô hiệu hóa đường đó để review, không tự phát hành.</p>
+<h3>DATA-01 — Thêm ảnh album không làm mất dữ liệu</h3>
+<p><strong>Điều kiện:</strong> xác nhận “thêm” là tích lũy. <strong>Kế hoạch:</strong> sao chép input nếu cần → tạo tập hợp từ IDs cũ trước mọi mutation → cập nhật kho → ghi file → kiểm load lại. Thử <code>[A,B]+[B,C]</code>, input rỗng, input alias với ids cũ và lỗi ghi. Cần chốt phản hồi UI khi RAM cập nhật nhưng file không ghi được; không nhận pass chỉ dựa state trong cùng phiên.</p>
+<p><strong>Deliverable:</strong> thay đổi nhỏ ở album_store, test hành vi và cập nhật data docs. <strong>DoD:</strong> ảnh cũ còn sau reload, duplicate ID không tăng thêm, lỗi ghi có chính sách rõ. Chưa tự mở rộng thành đồng bộ album hệ thống.</p>
+<h3>DATA-02 — Phục hồi và cache có tính toàn vẹn</h3>
+<p>Tách thành hai phần review độc lập: (A) snapshot/feature index và (B) cache freshness. Phần A ưu tiên trước thử dọn sau mở lại vì có nguy cơ lỗi sau khi OS xóa. Không buộc thêm database để giải quyết lỗi index.</p>
+<ul>
+<li>A1: fixture snapshot có nhóm nhưng feature list rỗng; mock xóa một ID.</li>
+<li>A2: quyết định khôi phục feature từ cache, lazy rebuild hay cập nhật asset không dựa index feature; ghi ADR trade-off.</li>
+<li>A3: kiểm mất quyền/ảnh mất, schema cũ và file dang dở.</li>
+<li>B1: xác định metadata thay đổi ảnh đáng tin trên hai nền tảng.</li>
+<li>B2: chọn fingerprint freshness và version policy, đo chi phí warm scan.</li>
+<li>B3: test sửa giữ ID, thay model/tiền xử lý, cache version cũ và thiếu đĩa.</li>
+</ul>
+<p><strong>Acceptance:</strong> không sai mapping ID-feature; không dùng feature cũ sau thay nội dung theo chính sách; dữ liệu cũ đọc/fallback có bằng chứng; cache và dữ liệu album không bị xử lý cùng một chính sách xóa.</p>
+<h3>QA-01 — Baseline trước tối ưu</h3>
+<p><strong>Đầu ra phải review được:</strong> manifest ảnh thử, nhãn độc lập, môi trường, config service, số đo cold/warm, kết quả từng AC và danh sách case chưa chạy. Không chỉ chụp màn hình số nhóm.</p>
+<p>Thứ tự: unit/fake cho rủi ro dữ liệu → thiết bị với tập 24 ảnh → tập thực được phép → các mức 100/500/2.000 → phân tích lỗi theo nhóm và nền tảng. Có thể phát hiện test cũ mâu thuẫn default config; chốt nghiệp vụ trước cập nhật expectation.</p>
+<p><strong>Gate:</strong> chưa có baseline thì PERF-01 chưa được chứng minh tối ưu. Nếu chưa chọn thiết bị mục tiêu, ghi số đo khám phá và không tuyên bố đạt SLA.</p>
+<h2>Điều kiện không vượt phạm vi</h2>
+<p>Tất cả work package trên là nội dung kế hoạch để review. Việc viết chi tiết không tự cho phép sửa ứng dụng, xóa ảnh thật, thêm dịch vụ hoặc phát hành. Task tài liệu có thể tiếp tục; implementation cần chỉ dẫn người dùng theo phạm vi cụ thể.</p>
+</article><article id="panel-changelog" role="tabpanel" aria-labelledby="tab-changelog" hidden><h1>Lịch sử thay đổi</h1>
+<p>Ghi thay đổi có thể đối chiếu trong repository. Phiên bản ứng dụng hiện tại trong <code>pubspec.yaml</code> là <code>0.1.0+1</code>; chưa xác nhận đây là bản đã phát hành.</p>
+<h2>Unreleased — 09/12/2026</h2>
+<h3>Tài liệu</h3>
+<ul>
+<li>
+<p>Thay README mẫu Flutter bằng tổng quan Cleanify, hướng dẫn chạy và bảng đối chiếu master prompt.</p>
+</li>
+<li>
+<p>Bổ sung hướng dẫn agent, đóng góp và bộ tài liệu sản phẩm, kiến trúc, dữ liệu, thuật toán, UX, an toàn dữ liệu, chất lượng và phát hành.</p>
+</li>
+<li>
+<p>Bổ sung kế hoạch có dependency, trạng thái task, decision log và danh sách vấn đề cần xác minh.</p>
+</li>
+<li>
+<p>Viết sâu 10 tài liệu với đặc tả luồng, ví dụ dữ liệu, thuật toán từng nhánh, test cases và work package; ghi thêm phát hiện ISS-14–19 từ đọc code.</p>
+</li>
+<li>
+<p>Thiết kế lại đầu README thành trang giới thiệu sản phẩm: logo sáng/tối, icon CF, poster AI, badge local, bộ UI preview, theme, board tín hiệu AI và brand kit. Giữ phần đối chiếu kỹ thuật trong details.</p>
+</li>
+<li>
+<p>Chỉnh logo README sang CF nét tròn lồng nhau theo poster; thêm nền tương ứng cho wordmark sáng/tối để tránh chữ ngà trên trang trắng.</p>
+</li>
+<li>
+<p>Đồng bộ lại toàn bộ logo README theo mẫu CF góc cạnh người dùng chọn mới nhất, gồm poster và file ảnh có version để tránh cache; thay thế lựa chọn nét tròn trước đó.</p>
+</li>
+<li>
+<p>Bổ sung tab README / Contributing cho preview local, có công cụ render lại từ Markdown nguồn.</p>
+</li>
+<li>
+<p>Mở rộng preview thành 8 tab; thêm CODE_OF_CONDUCT.md, SECURITY.md và liên kết từ README.</p>
+</li>
+</ul>
+<h3>Giới hạn</h3>
+<p>Chỉ cập nhật tài liệu. Chưa có thay đổi code ứng dụng, số đo hiệu năng mới hoặc kết quả test thiết bị trong phiên này. Xem <a href="docs/42-PROJECT-STATUS.md">trạng thái dự án</a>.</p>
+</article><article id="panel-status" role="tabpanel" aria-labelledby="tab-status" hidden><h1>42 — Trạng thái dự án</h1>
+<h2>Mục đích và phạm vi</h2>
+<p>Nguồn tiến độ chính của các task trong <a href="docs/37-IMPLEMENTATION-PLAN.md">kế hoạch</a>. Cập nhật ngày 09/12/2026, múi giờ Asia/Ho_Chi_Minh. Chỉ phản ánh bằng chứng của các phiên tài liệu trong chat này; chưa tái dựng toàn bộ lịch sử phát triển ứng dụng.</p>
+<h2>Hiện trạng tổng thể</h2>
+<p>Có source Flutter Android/iOS và website riêng. Bản khai báo là <code>0.1.0+1</code>; chưa xác nhận phát hành hoặc production-ready. Bộ tài liệu nền tảng đã được soạn, nhưng MVP, ngưỡng chất lượng/hiệu năng và nền tảng ưu tiên chưa được người phụ trách chốt. Chưa triển khai thay đổi code ứng dụng trong các phiên tài liệu này.</p>
+<h2>Bảng task</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Trạng thái</th>
+<th>Bằng chứng / bước tiếp theo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOC-03</td>
+<td>COMPLETED</td>
+<td>Thiết kế README dạng giới thiệu sản phẩm, logo/icon vector, poster, badge và bộ hình UI/model; xem nhật ký visual bên dưới</td>
+</tr>
+<tr>
+<td>DOC-02</td>
+<td>COMPLETED</td>
+<td>Viết sâu 10 tài liệu theo nghiệp vụ, dữ liệu, nhánh thuật toán, test case và work package; kiểm tra theo nhật ký bên dưới</td>
+</tr>
+<tr>
+<td>DOC-01</td>
+<td>COMPLETED</td>
+<td>README, 3 file quản trị và 14 file docs; kiểm tra liên kết, heading và diff theo nhật ký dưới</td>
+</tr>
+<tr>
+<td>RES-01</td>
+<td>TODO</td>
+<td>Chưa đọc/đánh giá Immich; cần nghiên cứu riêng và ghi nguồn</td>
+</tr>
+<tr>
+<td>PROD-01</td>
+<td>TODO</td>
+<td>Chờ chốt câu hỏi trong overview và yêu cầu; chưa có phê duyệt MVP</td>
+</tr>
+<tr>
+<td>ARCH-01</td>
+<td>TODO</td>
+<td>Đã có bản mô tả ban đầu; còn cần caller/implementation/test matrix và xác minh hash/native</td>
+</tr>
+<tr>
+<td>QA-01</td>
+<td>TODO</td>
+<td>Chưa chạy baseline hoặc đánh giá độc lập trên thiết bị</td>
+</tr>
+<tr>
+<td>SAFE-01</td>
+<td>TODO</td>
+<td>Kiểm caller xóa và bảo vệ thủ công; cần yêu cầu triển khai trước sửa code</td>
+</tr>
+<tr>
+<td>DATA-01</td>
+<td>TODO</td>
+<td>Xác nhận hành vi thêm album, tái hiện và sửa khi được giao</td>
+</tr>
+<tr>
+<td>DATA-02</td>
+<td>TODO</td>
+<td>Kiểm snapshot cũ/cache invalidation và dữ liệu hỏng</td>
+</tr>
+<tr>
+<td>UX-01</td>
+<td>TODO</td>
+<td>Chốt phạm vi màn và trạng thái lỗi/partial trước triển khai</td>
+</tr>
+<tr>
+<td>PERF-01</td>
+<td>TODO</td>
+<td>Phụ thuộc baseline và mục tiêu hiệu năng</td>
+</tr>
+<tr>
+<td>REL-01</td>
+<td>TODO</td>
+<td>Cần xử lý signing Android, CI và release gate</td>
+</tr>
+<tr>
+<td>OPS-01</td>
+<td>TODO</td>
+<td>Lập quy trình theo phạm vi phát hành được chốt</td>
+</tr>
+</tbody>
+</table>
+<p>Trạng thái hợp lệ: <code>TODO</code>, <code>IN_PROGRESS</code>, <code>IN_REVIEW</code>, <code>BLOCKED</code>, <code>COMPLETED</code>. Chưa dùng BLOCKED cho các task chỉ đang chờ đến lượt hoặc chưa được giao triển khai.</p>
+<h2>Nhật ký phiên 09/12/2026</h2>
+<h3>Hoàn thành</h3>
+<ul>
+<li>Đối chiếu master prompt với repository; thay README mẫu bằng tài liệu riêng của Cleanify.</li>
+<li>Soạn hướng dẫn agent, đóng góp, changelog và các tài liệu được liệt kê trong <a href="docs/00-DOCUMENTATION-INDEX.md">index</a>.</li>
+<li>Truy vết cấu hình gom mặc định và override iOS, dữ liệu cục bộ, snapshot và một số native method.</li>
+<li>Ghi các vấn đề cần kiểm: hash trong scanner, bảo vệ ở service xóa, thêm album, cache/snapshot, native handler và debug signing.</li>
+<li>Đồng bộ README để không còn mô tả bộ docs vừa tạo là chưa tồn tại.</li>
+</ul>
+<h3>File thay đổi</h3>
+<p><code>README.md</code>, <code>AGENTS.md</code>, <code>CONTRIBUTING.md</code>, <code>CHANGELOG.md</code> và toàn bộ 14 file <code>.md</code> trong <code>docs/</code> được index. Không thay code ứng dụng hoặc cấu hình build.</p>
+<h3>Kiểm tra</h3>
+<ul>
+<li>Script Python kiểm đích liên kết tương đối của bộ Markdown quản trị/docs: không có đích file bị thiếu.</li>
+<li>Kiểm tiêu đề, cặp code fence và anchor nội bộ README bằng script: đạt.</li>
+<li><code>git diff --check</code>: đạt cho thay đổi được Git theo dõi; script kiểm trailing whitespace cho các file tài liệu mới: đạt.</li>
+<li>Chưa chạy <code>flutter analyze</code>, <code>flutter test</code>, build, evaluator hoặc kiểm thiết bị vì phiên này chỉ thay đổi tài liệu. Không có kết quả ứng dụng pass mới.</li>
+</ul>
+<h3>Công việc tiếp theo</h3>
+<p>Ưu tiên PROD-01 và RES-01 để chốt phạm vi, sau đó ARCH-01 và QA-01. Các task sửa code chỉ bắt đầu khi người dùng giao triển khai. Các phát hiện P0/P1 trong <a href="docs/44-KNOWN-ISSUES.md">known issues</a> cần được xác minh trước phát hành; không có issue nào được đóng chỉ nhờ đã viết tài liệu.</p>
+<h3>Quyết định mới</h3>
+<p>ADR-001 và ADR-004 áp dụng cho cách tổ chức/diễn giải tài liệu; ADR-002 ghi nhận code đã tồn tại; ADR-003 vẫn là đề xuất kiến trúc. Xem <a href="docs/43-DECISION-LOG.md">Decision Log</a>.</p>
+<h2>Phiên viết sâu tài liệu 09/12/2026</h2>
+<h3>Phạm vi DOC-02</h3>
+<p>Phản hồi của người dùng: tài liệu trước quá khái quát. Bổ sung chi tiết cho 10 tài liệu nghiệp vụ/kỹ thuật thay vì chỉ mở rộng checklist. Không sửa source ứng dụng.</p>
+<ul>
+<li>Requirements: tiền điều kiện, đầu vào/đầu ra, lỗi, ví dụ, chính sách tập ID và các quyết định sản phẩm.</li>
+<li>Architecture/grouping: state machine, tensor/model lifecycle, cấu hình service thật, thứ tự thuật toán, điều kiện gate/ngoại lệ và metadata UI.</li>
+<li>Data: dictionary, JSON minh họa, bố cục cache theo byte, vòng đời dữ liệu và snapshot thiếu feature.</li>
+<li>Quality: TC-DELETE-01/02, TC-RESTORE-01, TC-EXACT-01, TC-ALBUM-01, TC-GROUP-01; quy trình benchmark và nhãn độc lập.</li>
+<li>UX/security: trạng thái từng màn, partial success, ranh giới xóa, dữ liệu dump và runbook nghi xóa nhầm.</li>
+<li>Plan/release/overview: work package theo dependency, file dự kiến, DoD, cách chẩn đoán và tình huống sản phẩm thực tế.</li>
+<li>Known issues bổ sung ISS-14–19, cập nhật ISS-03 theo caller đã truy vết.</li>
+</ul>
+<h3>Kiểm tra và giới hạn</h3>
+<p>Kiểm toàn bộ 18 file Markdown quản trị/docs: liên kết file, anchor nội bộ, code fence và trailing whitespace bằng script; kết quả không có lỗi. <code>git diff --check</code> đạt. Chưa chạy analyze/test/build hoặc thử thiết bị; các phát hiện mới được gắn nhãn đọc code, chưa đóng issue hay đánh dấu tính năng đạt nghiệm thu.</p>
+<h3>Công việc tiếp theo</h3>
+<p>Nội dung chi tiết đủ để review luồng và chọn task; chưa có bằng chứng chạy baseline. Ưu tiên xác minh ISS-03/15/16 bằng fake API, chốt định nghĩa exact và kỳ vọng screenshot trước sửa code khi được giao. RES-01 và PROD-01 vẫn TODO; viết sâu không thay phê duyệt MVP hay nghiên cứu tham chiếu.</p>
+<h2>Phiên thiết kế README trực quan 09/12/2026</h2>
+<p>Người dùng yêu cầu README có nhiều hình ảnh như trang giới thiệu app, tham khảo bố cục Immich. Đã đưa logo, tagline, badge local và poster lên đầu; thêm feature matrix, UI showcase, light/dark, bảng tín hiệu AI, brand kit, quickstart và liên kết tài liệu. Nội dung đối chiếu cũ được giữ trong phần details mở rộng.</p>
+<h3>Tài nguyên</h3>
+<p><code>docs/assets/readme/</code> chứa poster PNG tạo bằng built-in imagegen, prompt gốc, SVG logo nền sáng/tối, icon CF phát triển từ nhận diện hiện có, 5 badge local, 7 screenshot web và 4 board PNG kèm nguồn HTML. <a href="docs/assets/readme/README.md">Visual assets README</a> ghi nguồn, kích thước và cách xuất lại.</p>
+<h3>Xác minh và giới hạn</h3>
+<p>Đã kiểm trực quan poster và bốn board; render README local để kiểm logo/badge/hình. Kiểm liên kết Markdown, tham chiếu ảnh HTML/SVG và <code>git diff --check</code>. Chỉ thay tài liệu và tài nguyên giới thiệu; không thay launcher icon, UI ứng dụng, model hoặc cấu hình build. Không gắn AGPL/Discord/store badge chưa có căn cứ. Chưa push hoặc xác minh hiển thị trên GitHub thật; chưa chạy test ứng dụng vì code không đổi trong task này.</p>
+<h2>Chỉnh logo theo phản hồi người dùng</h2>
+<p>Thay monogram CF góc cạnh trong bộ README bằng CF nét tròn lồng nhau theo ảnh poster; chỉnh chữ đen than trên nền ngà và chữ ngà trên nền than. Đồng bộ icon, wordmark, brand kit và preview local. Không thay asset branding đang dùng trong ứng dụng hoặc launcher icon. Kiểm SVG XML, xem ảnh render sáng/tối và <code>git diff --check</code>; không chạy test app cho thay đổi tài nguyên README.</p>
+<h2>Đồng bộ logo theo ảnh lựa chọn mới nhất</h2>
+<p>Người dùng yêu cầu áp dụng logo CF góc cạnh trong ảnh mới nhất cho toàn bộ README. Bản chuẩn hiện tại thay thế lựa chọn nét tròn trước đó: đồng bộ wordmark sáng/tối, icon, brand kit, logo preview và poster bằng cùng mẫu góc cạnh. README tham chiếu file hậu tố v3 để tránh cache. Các mục chỉnh nét tròn phía trên là nhật ký lịch sử, không phải bản chuẩn đang dùng. Chưa thay launcher hoặc branding nội bộ app.</p>
+<h2>Tab tài liệu trong preview</h2>
+<p>Bổ sung tab README / Contributing theo ảnh người dùng, render nội dung thật từ hai file Markdown ở gốc. Thêm <code>tool/preview_readme.py</code> để xuất lại preview; có trạng thái active, điều khiển bàn phím và theme theo hệ thống. Không nhúng tab giả vào Markdown GitHub. Bản preview local và README hiện có dùng cùng nội dung nguồn.</p>
+<h2>Mở rộng các tab tài liệu</h2>
+<p>Theo yêu cầu thêm các mục ngoài README/Contributing, preview hiện có 8 tab: README, Contributing, Code of Conduct, Security, Tài liệu, Roadmap, Changelog và Tiến độ. Tạo <code>CODE_OF_CONDUCT.md</code> và <code>SECURITY.md</code> với nội dung phù hợp Cleanify; không tự đặt email hỗ trợ, SLA, bug bounty hoặc giấy phép chưa được chọn. Các tab còn lại render từ tài liệu có sẵn. Đã chuẩn hóa liên kết tương đối theo từng file và prefix heading ID để tránh trùng anchor giữa panel. Giữ điều hướng phím và thanh tab cuộn ngang trên màn nhỏ.</p>
+</article></main><script>const tabs=[...document.querySelectorAll('[role=tab]')];const pages=[["readme", "README", "README.md"], ["contributing", "Contributing", "CONTRIBUTING.md"], ["conduct", "Code of Conduct", "CODE_OF_CONDUCT.md"], ["security", "Security", "SECURITY.md"], ["docs", "Tài liệu", "docs/00-DOCUMENTATION-INDEX.md"], ["roadmap", "Roadmap", "docs/37-IMPLEMENTATION-PLAN.md"], ["changelog", "Changelog", "CHANGELOG.md"], ["status", "Tiến độ", "docs/42-PROJECT-STATUS.md"]];let active='readme';function select(name){if(!tabs.some(t=>t.dataset.panel===name))name='readme';active=name;tabs.forEach(t=>{const on=t.dataset.panel===name;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});const t=tabs.find(t=>t.dataset.panel===name);document.title=t.textContent.trim()+' · Cleanify';t.scrollIntoView({block:'nearest',inline:'nearest'});}tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t.dataset.panel));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();select(tabs[n].dataset.panel);tabs[n].focus();});});document.querySelectorAll('article').forEach(panel=>{const seen={};panel.querySelectorAll('h1,h2,h3,h4').forEach(h=>{let slug=h.textContent.toLowerCase().replace(/[^\p{L}\p{N}_\s-]/gu,'').replace(/ /g,'-');let n=seen[slug]||0;seen[slug]=n+1;h.dataset.anchor=slug+(n?'-'+n:'');h.id=panel.id+'--'+h.dataset.anchor;});});select(new URLSearchParams(location.search).get('tab')||'readme');document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const raw=a.getAttribute('href');if(!raw)return;const url=new URL(raw,document.baseURI);const page=pages.find(p=>new URL(p[2],document.baseURI).pathname===url.pathname);if(!page)return;e.preventDefault();select(page[0]);if(url.hash){const anchor=decodeURIComponent(url.hash.slice(1));const target=[...document.getElementById('panel-'+active).querySelectorAll('[data-anchor]')].find(h=>h.dataset.anchor===anchor);if(target){target.closest('details')?.setAttribute('open','');target.scrollIntoView();}}else window.scrollTo(0,0);});</script></html>

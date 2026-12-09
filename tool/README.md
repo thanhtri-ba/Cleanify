@@ -43,3 +43,11 @@ Số đo tính theo cặp ảnh, giống cách đã dùng cho bộ 153 ảnh:
 
 Dò ngưỡng trên chính bộ ảnh đang đo luôn cho con số lạc quan hơn thực tế. Cần
 một bộ ảnh thứ hai, không dùng để chọn ngưỡng, để biết kết quả thật.
+
+## Xem README và Contributing bằng tab
+
+```bash
+python3 tool/preview_readme.py
+```
+
+Cần `markdown-it-py` trong môi trường Python. Mở `docs/assets/readme/preview.html`; chọn các tab README, Contributing, Code of Conduct, Security, Tài liệu, Roadmap, Changelog và Tiến độ. Có thể truyền `--output /đường/dẫn/preview.html`. Nội dung lấy trực tiếp từ các file Markdown nguồn được liệt kê trong `PAGES` của script, không sao chép thủ công. Bản preview có giao diện local; không thay đổi giao diện GitHub hoặc code ứng dụng.
