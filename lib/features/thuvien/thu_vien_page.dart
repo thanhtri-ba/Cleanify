@@ -144,9 +144,8 @@ class _ThuVienPageState extends State<ThuVienPage> {
             for (final a in ds)
               if (_choDon(a, nc)) a,
           ];
-          final f = s.tongAnh == 0
-              ? 0.0
-              : (s.daQuet / s.tongAnh).clamp(0.0, 1.0).toDouble();
+          // Theo công việc, không theo số ảnh: xem ScanService.tienDo.
+          final f = s.tienDo.clamp(0.0, 1.0).toDouble();
 
           return PaperPage(
             backdrop: Sceneries.fuji,

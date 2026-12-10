@@ -75,7 +75,10 @@ class HomePage extends StatelessWidget {
             ],
           );
         } else {
-          final so = dang ? (tong == 0 ? 0 : (daQuet * 100 ~/ tong)) : trong;
+          // Phần trăm theo công việc (s.tienDo), không theo số ảnh đã đi qua:
+          // ảnh lấy từ đệm chạy vụt qua nên đếm theo ảnh sẽ nhảy vọt rồi đứng.
+          // Dòng "$daQuet / $tong ảnh" bên dưới vẫn là số ảnh thật.
+          final so = dang ? (s.tienDo * 100).round() : trong;
           hero = Row(
             children: [
               Flexible(

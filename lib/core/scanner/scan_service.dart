@@ -58,6 +58,28 @@ class ScanService extends ChangeNotifier {
   int tongAnh = 0;
   int daQuet = 0;
 
+  /// Tiến độ 0..1 theo CÔNG VIỆC, không theo số ảnh đã đi qua.
+  ///
+  /// [daQuet] đếm ảnh đã đi qua vòng lặp, mà hai đường trong vòng lặp lệch nhau
+  /// cả trăm lần: ảnh có sẵn trong đệm chỉ tốn một lần tra map trong RAM, ảnh
+  /// mới phải lấy thumbnail, giải mã rồi chạy DINOv2. Chia theo số ảnh thì một
+  /// thư viện từng quét dở sẽ thấy thanh bay lên đúng chỗ lần trước dừng — phần
+  /// đệm chạy hết trong một giây — rồi đứng bò từ đó.
+  double tienDo = 0;
+
+  /// Chi phí tương đối của một ảnh phải chạy model so với một ảnh lấy từ đệm.
+  ///
+  /// DINOv2 ở 168 px đo được ~84 ms mỗi ảnh, cộng thumbnail và giải mã là
+  /// khoảng 90-120 ms; một lần tra map thì dưới 1 ms. Con số chính xác không
+  /// quan trọng: dù đặt bao nhiêu thì tiến độ vẫn bắt đầu ở 0 và kết thúc ở 1,
+  /// nó chỉ quyết định phần giữa chia ra sao. Để 90 là phía an toàn (nói nhẹ
+  /// hơn thực tế) nên thanh không giật.
+  static const double _giaAnhMoi = 90;
+  static const double _giaAnhDem = 1;
+
+  double _congViecTong = 0;
+  double _congViecXong = 0;
+
   /// 0 đọc thư viện · 1 tính đặc trưng · 2 gom nhóm.
   int buoc = 0;
 
@@ -189,11 +211,16 @@ class ScanService extends ChangeNotifier {
   Duration? get conLai {
     final bd = _batDau;
     if (bd == null || pha != PhaQuet.dangQuet) return null;
-    if (daQuet < 12 || tongAnh <= 0 || daQuet >= tongAnh) return null;
+    // Ước theo CÔNG VIỆC chứ không theo số ảnh. 1.000 ảnh lấy từ đệm và 1.000
+    // ảnh phải chạy model chênh nhau cả trăm lần, nên trung bình trên số ảnh sẽ
+    // hứa "còn 2 giây" ngay sau khi đốt xong phần đệm rồi chạy thêm mười phút.
+    if (daQuet < 12 || _congViecTong <= 0 || _congViecXong <= 0) return null;
+    final conViec = _congViecTong - _congViecXong;
+    if (conViec <= 0) return null;
     final troi = DateTime.now().difference(bd).inMilliseconds;
     if (troi <= 0) return null;
-    final moiAnh = troi / daQuet;
-    return Duration(milliseconds: (moiAnh * (tongAnh - daQuet)).round());
+    final moiViec = troi / _congViecXong;
+    return Duration(milliseconds: (moiViec * conViec).round());
   }
 
   /// Số ảnh nằm trong một nhóm nào đó.
@@ -333,6 +360,7 @@ class ScanService extends ChangeNotifier {
       nhom = gs;
       tongAnh = s['tong'] as int;
       daQuet = tongAnh;
+      tienDo = 1;
       khongDocDuoc = 0;
       loi = null;
       pha = PhaQuet.xong;
@@ -351,6 +379,9 @@ class ScanService extends ChangeNotifier {
     tamDung = false;
     daQuet = 0;
     tongAnh = 0;
+    tienDo = 0;
+    _congViecTong = 0;
+    _congViecXong = 0;
     buoc = 0;
     taiSuDung = 0;
     khongDocDuoc = 0;
@@ -416,6 +447,20 @@ class ScanService extends ChangeNotifier {
       notifyListeners();
 
       final cache = await FeatureCache.open();
+
+      // Biết TRƯỚC ảnh nào đã có trong đệm, để cân tiến độ theo công việc thật.
+      // Chỉ là `assets.length` lần tra map trong RAM — với 30.000 ảnh mất chưa
+      // tới một phần nghìn giây, nên không đáng tiếc so với việc có một con số
+      // phần trăm nói đúng.
+      var viec = 0.0;
+      for (final a in assets) {
+        viec += cache.get(a.id) == null ? _giaAnhMoi : _giaAnhDem;
+      }
+      _congViecTong = viec;
+      _congViecXong = 0;
+      tienDo = 0;
+      notifyListeners();
+
       const coLo = 4;
       for (var dau = 0; dau < assets.length; dau += coLo) {
         if (_huy) break;
@@ -524,6 +569,23 @@ class ScanService extends ChangeNotifier {
         }
 
         daQuet = dau + lo.length;
+        // Ảnh phải chạy model nặng hơn ảnh lấy từ đệm, nên cộng theo giá của
+        // từng loại. `chuaCoTrongDem` là phần của lô này KHÔNG có trong đệm,
+        // tức phần đã phải chạy model — cùng một phép thử với lúc đếm tổng ở
+        // trên, nên cộng hết các lô lại đúng bằng `_congViecTong`, tiến độ chạm
+        // 1,0 không lệch.
+        //
+        // Lô ném lỗi (dòng catch bên dưới) cũng cộng đủ giá dù nó hỏng sớm và
+        // chưa chạy model. Cố tình: có vậy tiến độ mới về đúng 100% khi quét
+        // xong, thay vì dừng ở 85% vì mấy trăm ảnh iCloud chưa tải. Cái giá là
+        // một thư viện nhiều ảnh đọc không được vẫn thấy tiến độ nhảy — số ảnh
+        // hỏng nằm ở `khongDocDuoc`, nhưng chưa màn nào hiện nó ra.
+        _congViecXong +=
+            chuaCoTrongDem.length * _giaAnhMoi +
+            (lo.length - chuaCoTrongDem.length) * _giaAnhDem;
+        tienDo = _congViecTong <= 0
+            ? 0
+            : (_congViecXong / _congViecTong).clamp(0.0, 1.0).toDouble();
         khongDocDuoc = daQuet - _anh.length;
         if (daQuet > assets.length * 0.86) buoc = 2;
         notifyListeners();

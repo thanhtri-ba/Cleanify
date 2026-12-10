@@ -108,7 +108,9 @@ class _ScanViewState extends State<ScanView> with SingleTickerProviderStateMixin
     final p = Pal.of(context);
     final s = widget.service;
     final tong = s.tongAnh;
-    final f = tong == 0 ? 0.0 : (s.daQuet / tong).clamp(0.0, 1.0).toDouble();
+    // Theo công việc, không theo số ảnh: xem ScanService.tienDo. Dòng
+    // "${s.daQuet} / $tong ảnh" bên dưới vẫn là số ảnh thật.
+    final f = s.tienDo.clamp(0.0, 1.0).toDouble();
     final giay = s.conLai?.inSeconds;
     final nhom = s.nhom;
     final anh = s.anhVuaQuet;
