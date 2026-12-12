@@ -1,0 +1,13 @@
+Future<void> datNguong(double v) async {
+  if ((v - nguong).abs() < 0.001) return;
+  nguong = v;
+  notifyListeners();
+  if (_dacTrung.length < 2 || _dangGom) return;
+  _dangGom = true;
+  try {
+    _daApDung = 0;
+    await _gomLai();
+  } finally {
+    _dangGom = false;
+  }
+}

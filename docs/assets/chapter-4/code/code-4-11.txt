@@ -1,0 +1,5 @@
+final daXoa = await PhotoManager.editor.deleteWithIds(
+  ds.map((a) => a.id).toList(),
+);
+if (daXoa.isEmpty) return 0;
+final bo = daXoa.toSet();

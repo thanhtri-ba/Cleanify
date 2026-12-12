@@ -17,8 +17,7 @@ Future<void> chuyenNgayDem(BuildContext context, ThemeMode mode) async {
       opaque: false,
       transitionDuration: const Duration(milliseconds: 220),
       reverseTransitionDuration: const Duration(milliseconds: 320),
-      pageBuilder: (_, _, _) =>
-          _HieuUngNgayDem(sang: mode == ThemeMode.light),
+      pageBuilder: (_, _, _) => _HieuUngNgayDem(sang: mode == ThemeMode.light),
       transitionsBuilder: (_, a, _, child) =>
           FadeTransition(opacity: a, child: child),
     ),

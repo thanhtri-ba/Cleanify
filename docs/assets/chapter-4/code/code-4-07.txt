@@ -1,0 +1,19 @@
+final canh = rgb.width < rgb.height ? rgb.width : rgb.height;
+final vuong = rgb.width == rgb.height
+    ? rgb
+    : img.copyCrop(
+        rgb,
+        x: (rgb.width - canh) ~/ 2,
+        y: (rgb.height - canh) ~/ 2,
+        width: canh,
+        height: canh,
+      );
+
+final small = (vuong.width == dinoSize && vuong.height == dinoSize)
+    ? vuong
+    : img.copyResize(
+        vuong,
+        width: dinoSize,
+        height: dinoSize,
+        interpolation: img.Interpolation.average,
+      );

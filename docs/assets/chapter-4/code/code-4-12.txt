@@ -1,0 +1,9 @@
+  } finally {
+    await tensor.dispose();
+    if (outs != null) {
+      for (final o in outs.values) {
+        await o.dispose();
+      }
+    }
+  }
+}

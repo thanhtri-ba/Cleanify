@@ -185,11 +185,7 @@ class _OKhungCanh extends StatelessWidget {
                           color: pal.accent,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
-                          Icons.check,
-                          size: 15,
-                          color: pal.onAccent,
-                        ),
+                        child: Icon(Icons.check, size: 15, color: pal.onAccent),
                       ),
                     ),
                 ],

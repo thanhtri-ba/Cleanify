@@ -9,6 +9,7 @@ import '../nhom/nhom_chung.dart';
 import '../nhom/chi_tiet_page.dart';
 import '../shell/anh_nho.dart';
 import '../shell/page_kit.dart';
+import '../shell/the_quyen.dart';
 
 /// Thư viện kiểu bản HTML: nền núi tuyết, tổng quan, lưới ảnh có Bảo vệ /
 /// Chọn dọn / Bản giữ lại, và ngăn tùy chọn trượt từ phải.
@@ -46,7 +47,9 @@ class _ThuVienPageState extends State<ThuVienPage> {
 
   bool _choDon(AssetEntity a, Map<String, DuplicateGroup> nc) {
     final g = nc[a.id];
-    return g != null && !_laGiu(g, a) && !s.duocBaoVe(a.id);
+    // biChanXoa thay cho duocBaoVe: còn tính cả ảnh yêu thích khi đang bật
+    // "không xóa ảnh yêu thích", nên nhãn nút không hứa nhiều hơn phần gửi đi.
+    return g != null && !_laGiu(g, a) && !s.biChanXoa(a);
   }
 
   List<AssetEntity> _ds(Map<String, DuplicateGroup> nc) {
@@ -104,12 +107,17 @@ class _ThuVienPageState extends State<ThuVienPage> {
   }
 
   Future<void> _xoaChon(Map<String, DuplicateGroup> nc) async {
+    if (s.dangXoa) return;
     final ds = [
       for (final a in s.tatCaAnh)
         if (_chon.contains(a.id) && _choDon(a, nc)) a,
     ];
-    final ok = await xacNhanDon(context, s, ds);
-    if (ok && mounted) setState(() => _chon.clear());
+    if (ds.isEmpty) return;
+    final kq = await xacNhanDon(context, s, ds);
+    if (!mounted || kq == null) return;
+    // Chỉ bỏ chọn những ảnh hệ điều hành xác nhận đã xóa: ảnh chưa xóa phải
+    // còn trong lựa chọn để người dùng thử lại.
+    setState(() => _chon.removeAll(kq.daXoa));
   }
 
   @override
@@ -130,11 +138,12 @@ class _ThuVienPageState extends State<ThuVienPage> {
               : dsGoc;
           final dang = s.pha == PhaQuet.dangQuet;
           final chuaQuet = s.pha == PhaQuet.chuaQuet && s.tongAnh == 0;
-          // Dọn an toàn: ảnh trùng từng byte, trừ ảnh đại diện và ảnh đang được bảo vệ.
+          // Dọn an toàn: ảnh trùng từng byte, trừ ảnh đại diện và ảnh bị chặn
+          // xóa (được bảo vệ, hoặc ảnh yêu thích khi đang bật bảo vệ).
           final anToan = [
             for (final g in s.nhomTrungTuyetDoi)
               for (final e in g.items.skip(1))
-                if (!s.duocBaoVe(e.asset.id)) e.asset,
+                if (!s.biChanXoa(e.asset)) e.asset,
           ];
           final chonList = [
             for (final a in s.tatCaAnh)
@@ -149,6 +158,9 @@ class _ThuVienPageState extends State<ThuVienPage> {
 
           return PaperPage(
             backdrop: Sceneries.fuji,
+            // children phải đứng trước slivers để đọc theo thứ tự dựng trang:
+            // PaperPage vẽ children rồi mới tới slivers.
+            // ignore: sort_child_properties_last
             children: [
               Padding(
                 padding: const EdgeInsets.only(top: 12, bottom: 18),
@@ -195,6 +207,23 @@ class _ThuVienPageState extends State<ThuVienPage> {
                   ],
                 ),
               ),
+              // Thiếu quyền thì hiện thẳng thẻ xin quyền: danh sách rỗng ở
+              // đây KHÔNG phải kết quả đọc dữ liệu, nên không được để người
+              // dùng hiểu là thư viện không có ảnh.
+              if (s.thieuQuyen) ...[
+                TheQuyen(
+                  // Chỉ nêu LÝ DO cần quyền; câu hướng dẫn bấm vào đâu do
+                  // TheQuyen tự thêm theo trạng thái, vì "chưa hỏi" và "đã từ
+                  // chối" phải chỉ sang hai chỗ khác nhau.
+                  noi: 'Cleanify cần quyền đọc ảnh để tìm các ảnh gần giống.',
+                  service: s,
+                  sauKhiCap: () => s.quet(),
+                ),
+                const SizedBox(height: 16),
+              ] else if (s.trangThaiQuyen == TrangThaiQuyen.hanChe) ...[
+                GhiChuHanChe(service: s),
+                const SizedBox(height: 16),
+              ],
               PalCard(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
                 radius: 22,
@@ -302,11 +331,15 @@ class _ThuVienPageState extends State<ThuVienPage> {
                     Expanded(
                       flex: 2,
                       child: PrimaryBtn(
-                        label: 'Dọn an toàn (${anToan.length})',
+                        label: s.dangXoa
+                            ? 'Đang dọn…'
+                            : 'Dọn an toàn (${anToan.length})',
                         icon: 'thung',
                         height: 52,
                         radius: 16,
-                        onTap: () => xacNhanDon(context, s, anToan),
+                        onTap: s.dangXoa
+                            ? null
+                            : () => xacNhanDon(context, s, anToan),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -337,11 +370,13 @@ class _ThuVienPageState extends State<ThuVienPage> {
                     Expanded(
                       flex: 2,
                       child: PrimaryBtn(
-                        label: 'Xóa ${chonList.length} ảnh',
+                        label: s.dangXoa
+                            ? 'Đang dọn…'
+                            : 'Xóa ${chonList.length} ảnh',
                         icon: 'thung',
                         height: 52,
                         radius: 16,
-                        onTap: () => _xoaChon(nc),
+                        onTap: s.dangXoa ? null : () => _xoaChon(nc),
                       ),
                     ),
                   ],

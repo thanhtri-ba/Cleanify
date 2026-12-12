@@ -4,166 +4,10 @@ import 'package:photo_manager/photo_manager.dart';
 import '../../core/scanner/scan_service.dart';
 import '../../core/scanner/scan_session.dart';
 import '../../theme/pal.dart';
-import '../shell/anh_nho.dart';
 import '../shell/page_kit.dart';
-import 'chi_tiet_page.dart';
+import 'nhom_chung.dart';
 
 String _sp(double x, [int d = 1]) => x.toStringAsFixed(d).replaceAll('.', ',');
-
-/// Dung lượng kiểu bản HTML: 1,2 GB / 340 MB / 12 KB.
-String dungLuong(int bytes) {
-  const gb = 1024 * 1024 * 1024;
-  const mb = 1024 * 1024;
-  if (bytes >= gb) return '${_sp(bytes / gb)} GB';
-  if (bytes >= mb) return '${_sp(bytes / mb, 0)} MB';
-  return '${_sp(bytes / 1024, 0)} KB';
-}
-
-/// Hộp xác nhận dọn, giữ bản đầu của mỗi nhóm.
-Future<bool> xacNhanDon(
-  BuildContext context,
-  ScanService service,
-  List<AssetEntity> ds,
-) async {
-  if (ds.isEmpty) return false;
-  final p = Pal.of(context);
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      backgroundColor: p.card,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      title: Text(
-        'Dọn ${ds.length} ảnh?',
-        style: TextStyle(color: p.ink, fontWeight: FontWeight.w700),
-      ),
-      content: Text(
-        'Mỗi nhóm vẫn giữ một bản. Ảnh sẽ được chuyển vào mục đã xóa của máy.',
-        style: TextStyle(color: p.mute, height: 1.55),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(ctx, false),
-          child: Text('Xem lại', style: TextStyle(color: p.mute)),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(ctx, true),
-          child: Text(
-            'Xác nhận dọn',
-            style: TextStyle(color: p.ink, fontWeight: FontWeight.w700),
-          ),
-        ),
-      ],
-    ),
-  );
-  if (ok != true) return false;
-  final xoa = await service.xoa(ds);
-  if (context.mounted) {
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        content: Text('Đã dọn $xoa ảnh.'),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-  }
-  return true;
-}
-
-/// Ảnh nhỏ của một nhóm, kèm số đếm khi còn ảnh ẩn sau.
-class GroupTile extends StatelessWidget {
-  const GroupTile({
-    super.key,
-    required this.group,
-    required this.index,
-    required this.service,
-  });
-
-  final DuplicateGroup group;
-  final int index;
-  final ScanService service;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = Pal.of(context);
-    final items = group.items;
-    final hien = items.length > 4 ? 4 : items.length;
-    return GestureDetector(
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) =>
-              GroupDetailPage(service: service, group: group, index: index),
-        ),
-      ),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: p.card,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: p.line),
-        ),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Text(
-                  'Nhóm $index · ${items.length} ảnh',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: p.ink,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  group.allExact ? 'trùng từng byte' : 'gần giống',
-                  style: TextStyle(fontSize: 12, color: p.mute),
-                ),
-                const SizedBox(width: 6),
-                Ico('toi', size: 18, color: p.mute, weight: 2),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                for (var j = 0; j < hien; j++) ...[
-                  if (j > 0) const SizedBox(width: 6),
-                  Expanded(
-                    child: AspectRatio(
-                      aspectRatio: 1,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          AnhNho(items[j].asset, canh: 90, banKinh: 12),
-                          if (j == hien - 1 && items.length > hien)
-                            Container(
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: const Color(0x80111111),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                '+${items.length - hien + 1}',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 /// Danh sách nhóm: thống kê, lọc, độ giống, và nút dọn các nhóm đang hiện.
 class NhomPage extends StatefulWidget {
@@ -189,9 +33,15 @@ class _NhomPageState extends State<NhomPage> {
     ];
   }
 
+  /// Nhãn mức lấy thẳng từ [SimilarLevel]: chép số tay ở đây từng làm mức
+  /// "Vừa" lệch (0,73 so với 0,80 của lõi) nên bảng lọc nói khác kết quả.
   String _moTa(double v) {
-    if (v >= .90) return 'Mức Chặt: chỉ gom những ảnh rất giống nhau.';
-    if (v >= .73) return 'Mức Vừa: cân bằng số nhóm và độ giống.';
+    if (v >= SimilarLevel.strict.cosine) {
+      return 'Mức Chặt: chỉ gom những ảnh rất giống nhau.';
+    }
+    if (v >= SimilarLevel.normal.cosine) {
+      return 'Mức Vừa: cân bằng số nhóm và độ giống.';
+    }
     return 'Mức Rộng: tìm thêm ảnh gần giống để bạn xem lại.';
   }
 
@@ -203,10 +53,25 @@ class _NhomPageState extends State<NhomPage> {
       listenable: s,
       builder: (context, _) {
         final ds = _hienThi(s);
+        // Chỉ bản thừa ĐỦ ĐIỀU KIỆN dọn: ảnh được bảo vệ (và ảnh yêu thích khi
+        // đang bật bảo vệ) bị loại ngay từ đây, nên nhãn nút không hứa nhiều
+        // hơn phần thực sự gửi đi.
         final xoaDs = <AssetEntity>[
           for (final g in ds)
-            for (final it in g.items.skip(1)) it.asset,
+            for (final it in g.items.skip(1))
+              if (!s.biChanXoa(it.asset)) it.asset,
         ];
+        final chanDs = <AssetEntity>[
+          for (final g in ds)
+            for (final it in g.items.skip(1))
+              if (s.biChanXoa(it.asset)) it.asset,
+        ];
+        // Dung lượng của ĐÚNG danh sách đang xem (bộ lọc đang áp), không phải
+        // của cả lần quét: hai số đó khác nhau ngay khi lọc bớt nhóm.
+        final byteXoaDs = xoaDs.fold<int>(
+          0,
+          (n, a) => n + (s.kichThuoc(a.id) ?? 0),
+        );
         final bytes = s.byteXoaDuoc;
         final nguong = _nguongTam ?? s.nguong;
         return PaperPage(
@@ -343,7 +208,14 @@ class _NhomPageState extends State<NhomPage> {
                 child: Text(
                   s.nhom.isEmpty
                       ? 'Chưa có kết quả. Quét ảnh ở trang chủ để xem nhóm.'
-                      : 'Không có nhóm phù hợp. Hãy thử mức khác.',
+                      : _loc == 1
+                      // Lõi hiện tại không băm nội dung file, nên không nhóm
+                      // nào được XÁC NHẬN trùng từng byte. Nói rõ lý do, đừng
+                      // để người dùng hiểu là thư viện không có ảnh trùng.
+                      ? 'Bản quét này chưa đối chiếu từng byte, nên chưa có '
+                            'nhóm nào được xác nhận trùng tuyệt đối. Xem tab '
+                            '"Gần giống".'
+                      : 'Không có nhóm phù hợp với mức đang chọn.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 13, color: p.mute, height: 1.6),
                 ),
@@ -357,9 +229,20 @@ class _NhomPageState extends State<NhomPage> {
             if (xoaDs.isNotEmpty) ...[
               const SizedBox(height: 14),
               PrimaryBtn(
-                label: 'Xóa ${xoaDs.length} ảnh · ${dungLuong(bytes)}',
+                label: s.dangXoa
+                    ? 'Đang dọn…'
+                    : 'Xóa ${xoaDs.length} ảnh · ${dungLuong(byteXoaDs)}',
                 icon: 'thung',
-                onTap: () => xacNhanDon(context, s, xoaDs),
+                // Vô hiệu trong lúc xử lý: nhấn nhiều lần không gửi lặp.
+                onTap: s.dangXoa ? null : () => xacNhanDon(context, s, xoaDs),
+              ),
+            ],
+            if (chanDs.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(
+                '${chanDs.length} ảnh trong các nhóm đang hiện được bảo vệ nên '
+                'không nằm trong yêu cầu xóa.',
+                style: TextStyle(fontSize: 12, height: 1.5, color: p.mute),
               ),
             ],
           ],

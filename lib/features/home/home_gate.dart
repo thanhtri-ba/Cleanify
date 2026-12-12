@@ -69,7 +69,8 @@ class ScanView extends StatefulWidget {
   State<ScanView> createState() => _ScanViewState();
 }
 
-class _ScanViewState extends State<ScanView> with SingleTickerProviderStateMixin {
+class _ScanViewState extends State<ScanView>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _quet = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2400),

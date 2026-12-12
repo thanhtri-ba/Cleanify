@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/paper.dart';
 import '../../theme/pal.dart';
+import 'app_dock.dart';
 
 /// Khung trang chung: nền giấy (hoặc núi tuyết), nội dung, và ảnh tràn viền dưới cùng.
 class PaperPage extends StatelessWidget {
@@ -79,9 +80,7 @@ class PaperPage extends StatelessWidget {
             ),
           Positioned.fill(
             child: CustomScrollView(
-              physics: cuonDuoc
-                  ? null
-                  : const NeverScrollableScrollPhysics(),
+              physics: cuonDuoc ? null : const NeverScrollableScrollPhysics(),
               slivers: [
                 SliverPadding(
                   padding: EdgeInsets.fromLTRB(padH, top + padTop, padH, 0),
@@ -91,7 +90,14 @@ class PaperPage extends StatelessWidget {
                 ),
                 ...slivers,
                 if (bleed != null) SliverToBoxAdapter(child: bleed),
-                SliverToBoxAdapter(child: SizedBox(height: bottomPad)),
+                // Luôn chừa đủ cho thanh dock: dock nổi trên MỌI trang, nên
+                // trang nào đặt bottomPad nhỏ hơn thì nút ở cuối trang bị che
+                // (trang Kết quả đặt 40 trong khi dock chiếm khoảng 100).
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: math.max(bottomPad, AppDock.chiemDay(context)),
+                  ),
+                ),
               ],
             ),
           ),
@@ -499,7 +505,12 @@ class TickRing extends StatelessWidget {
         children: [
           CustomPaint(
             size: Size.square(size),
-            painter: _TickPainter(progress.clamp(0, 1), p.ink, p.track, segments),
+            painter: _TickPainter(
+              progress.clamp(0, 1),
+              p.ink,
+              p.track,
+              segments,
+            ),
           ),
           ?center,
         ],
@@ -550,8 +561,5 @@ class _TickPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TickPainter old) =>
-      old.f != f ||
-      old.ink != ink ||
-      old.track != track ||
-      old.segs != segs;
+      old.f != f || old.ink != ink || old.track != track || old.segs != segs;
 }

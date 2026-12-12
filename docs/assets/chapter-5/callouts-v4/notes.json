@@ -1,0 +1,412 @@
+{
+  "1": [
+    [
+      "Khung chuyển cảnh",
+      "Giúp nhận biết ứng dụng đang khởi động.",
+      "Hình minh họa xuất hiện trước phần giới thiệu; màn này không có nút để thao tác."
+    ]
+  ],
+  "2": [
+    [
+      "Màn khởi động",
+      "Tạo chuyển tiếp vào trải nghiệm Cleanify.",
+      "Đây là nội dung hiển thị, không phải vùng chạm hay kết quả quét thư viện."
+    ]
+  ],
+  "3": [
+    [
+      "Tiếp tục",
+      "Xem trang giới thiệu kế tiếp.",
+      "Ứng dụng đổi trang trong chuỗi giới thiệu; chưa đọc hoặc xóa ảnh vì thao tác này."
+    ]
+  ],
+  "4": [
+    [
+      "Tiếp tục",
+      "Đi tới nội dung hướng dẫn tiếp theo.",
+      "Chỉ số trang được cập nhật trong luồng giới thiệu; nút Quay lại cho phép xem trang trước."
+    ]
+  ],
+  "5": [
+    [
+      "Bắt đầu",
+      "Kết thúc giới thiệu để vào ứng dụng.",
+      "Ứng dụng chuyển tới trang chủ; việc quét vẫn cần quyền đọc ảnh và thao tác bắt đầu riêng."
+    ]
+  ],
+  "6": [
+    [
+      "Quét ảnh",
+      "Bắt đầu tìm các nhóm ảnh cần xem lại.",
+      "Ứng dụng kiểm tra quyền, lấy ảnh được phép, tạo đặc trưng và gom nhóm; chưa thực hiện xóa."
+    ]
+  ],
+  "7": [
+    [
+      "Chọn ảnh",
+      "Chỉ cho phép ứng dụng đọc một phần thư viện.",
+      "Hệ điều hành mở bộ chọn để xác định tập ảnh được cấp quyền; ứng dụng chỉ đọc trong phạm vi đó."
+    ],
+    [
+      "Cho phép truy cập đầy đủ",
+      "Cho ứng dụng đọc thư viện theo quyền đầy đủ.",
+      "Hệ điều hành trả trạng thái quyền; ứng dụng dựa vào quyền thực tế để lấy đầu vào quét."
+    ],
+    [
+      "Từ chối",
+      "Không đồng ý với yêu cầu truy cập ảnh.",
+      "Hệ điều hành trả trạng thái từ chối; ứng dụng cần dừng luồng không đủ quyền và hướng dẫn cấp lại."
+    ]
+  ],
+  "8": [
+    [
+      "Bộ đếm ảnh",
+      "Theo dõi số ảnh đã xử lý so với đầu vào của phiên.",
+      "Bộ đếm được cập nhật trong quá trình quét; số 0/494 là trạng thái đang chuẩn bị."
+    ],
+    [
+      "Tạm dừng",
+      "Tạm ngừng việc phân tích để có thể tiếp tục sau.",
+      "Ứng dụng bật cờ tạm dừng; vòng xử lý đợi ở ranh giới lô, không nhất thiết ngắt ảnh đang tính ngay lập tức."
+    ]
+  ],
+  "9": [
+    [
+      "Tiến trình quét",
+      "Cho biết công việc đang thực hiện tới đâu.",
+      "Tỷ lệ và số đếm thay đổi theo phiên; 2% chưa có nghĩa phiên đã hoàn tất."
+    ],
+    [
+      "Nhóm đang tìm thấy",
+      "Xem các gợi ý nhóm xuất hiện trong lúc quét.",
+      "Danh sách được bổ sung khi có kết quả trung gian; còn có thể thay đổi trước khi phiên kết thúc."
+    ]
+  ],
+  "10": [
+    [
+      "Tiếp tục",
+      "Cho phiên đang tạm dừng chạy tiếp.",
+      "Ứng dụng bỏ cờ tạm dừng để vòng xử lý tiếp tục phần còn lại của cùng phiên."
+    ]
+  ],
+  "11": [
+    [
+      "Danh sách nhóm",
+      "Xem các ảnh được gợi ý có nội dung gần nhau.",
+      "Mỗi thẻ dẫn tới nhóm để so sánh; các nhóm xuất hiện khi quét vẫn là kết quả đang hình thành."
+    ]
+  ],
+  "12": [
+    [
+      "Nhắc cấp quyền",
+      "Giải thích vì sao ứng dụng chưa đọc được ảnh.",
+      "Khi quyền chưa đáp ứng, giao diện hướng dẫn tới Cài đặt để người dùng tự thay đổi phạm vi cho phép."
+    ]
+  ],
+  "13": [
+    [
+      "Chọn bản thừa",
+      "Tạo lựa chọn các ảnh được gợi ý xem xét dọn.",
+      "Giao diện tập hợp mục đủ điều kiện từ các nhóm; người dùng vẫn phải kiểm lại trước khi yêu cầu xóa."
+    ]
+  ],
+  "14": [
+    [
+      "Xóa ảnh đã chọn",
+      "Khởi phát yêu cầu dọn danh sách đang chọn.",
+      "Ứng dụng kiểm điều kiện giữ/bảo vệ và đi qua xác nhận; chỉ phản hồi xóa của hệ điều hành mới là kết quả."
+    ],
+    [
+      "Xem ảnh trùng",
+      "Mở chi tiết nhóm trước khi quyết định dọn.",
+      "Ứng dụng điều hướng tới các thành viên và thông tin ảnh của đúng nhóm được chọn."
+    ]
+  ],
+  "15": [
+    [
+      "Ảnh thu nhỏ trong nhóm",
+      "Chọn ảnh cần xem lớn để so sánh.",
+      "Vị trí đang xem được đổi theo ảnh thu nhỏ; ảnh lớn và thông tin phải cùng ID."
+    ],
+    [
+      "Thanh điều hướng",
+      "Chuyển giữa các trang chính của ứng dụng.",
+      "Thao tác đổi màn hiển thị; cần bảo đảm thanh này không che nút dọn hoặc nút xác nhận."
+    ]
+  ],
+  "16": [
+    [
+      "So sánh ảnh thu nhỏ",
+      "Xem khác biệt giữa các phiên bản trong nhóm.",
+      "Điểm tương đồng dùng để so nội dung; 0,69 không phải bằng chứng hai tệp trùng từng byte."
+    ],
+    [
+      "Thanh điều hướng",
+      "Quay lại các chức năng chính.",
+      "Ứng dụng đổi trang; phần nút phía dưới vẫn cần nhìn thấy và thao tác được."
+    ]
+  ],
+  "17": [
+    [
+      "Mức gom Vừa",
+      "Chọn mức gom nhóm cân bằng theo cấu hình.",
+      "Ứng dụng cập nhật mức ngưỡng và yêu cầu gom lại; ảnh đang hiển thị giá trị 0,80."
+    ]
+  ],
+  "18": [
+    [
+      "Mức gom Chặt",
+      "Xem gợi ý nhóm với mức tương đồng chặt hơn.",
+      "Ứng dụng gom lại theo cấu hình được chọn; cần đợi kết quả ổn định. Ảnh đang hiển thị 0,90."
+    ]
+  ],
+  "19": [
+    [
+      "Nhãn Được bảo vệ",
+      "Nhận biết ảnh được đánh dấu cần giữ.",
+      "Nhãn phản ánh trạng thái bảo vệ gắn với ID ảnh, khác trạng thái ảnh đang được chọn dọn."
+    ],
+    [
+      "Nút Đã bảo vệ",
+      "Quản lý trạng thái bảo vệ của ảnh.",
+      "Thao tác thay đổi cờ bảo vệ của đúng ID; ranh giới dọn cần loại ảnh được bảo vệ khỏi yêu cầu xóa."
+    ]
+  ],
+  "20": [
+    [
+      "Ảnh thành viên",
+      "Chọn từng ảnh để xem và đối chiếu nội dung.",
+      "Ảnh lớn, dung lượng và độ phân giải được đổi theo thành viên đang xem; chỉ số giống không là xác suất."
+    ]
+  ],
+  "21": [
+    [
+      "Trạng thái Đã chọn",
+      "Nhận biết nhóm có ảnh đang trong lựa chọn dọn.",
+      "Giao diện phản ánh danh sách chọn hiện tại; nhãn này chưa chứng minh ảnh đã bị xóa."
+    ]
+  ],
+  "22": [
+    [
+      "Thông tin mô hình",
+      "Cho biết thành phần phân tích ảnh của ứng dụng.",
+      "DINOv2 Small tạo đặc trưng trên thiết bị qua ONNX; kết quả được dùng để gom nhóm, không tự quyết định xóa ảnh."
+    ]
+  ],
+  "23": [
+    [
+      "Tìm theo tên ảnh",
+      "Thu hẹp danh sách theo từ khóa tên.",
+      "Ứng dụng so từ khóa với tên trong danh sách đang đọc và hiển thị các mục phù hợp."
+    ],
+    [
+      "Bộ lọc hiển thị",
+      "Chọn Tất cả, Ảnh trùng hoặc Đã bảo vệ.",
+      "Ứng dụng lọc theo trạng thái ảnh; thao tác đổi cách xem không phải thao tác xóa."
+    ],
+    [
+      "Cách sắp xếp",
+      "Đổi thứ tự ảnh để dễ tìm mục cần xem.",
+      "Danh sách được xếp theo tên, dung lượng hoặc thứ tự nhập trong phạm vi lọc hiện tại."
+    ]
+  ],
+  "24": [
+    [
+      "Tổng quan bản trùng",
+      "Tóm tắt các mục được gợi ý xem xét dọn.",
+      "Các chỉ số được tổng hợp từ kết quả phiên hiện tại; dung lượng có thể dọn là ước tính, chưa phải đã giải phóng."
+    ]
+  ],
+  "25": [
+    [
+      "Menu công cụ",
+      "Mở Video lớn, Ảnh màn hình hoặc Chẩn đoán.",
+      "Chọn một mục sẽ điều hướng tới công cụ tương ứng; mở menu không tự quét hay xóa dữ liệu."
+    ]
+  ],
+  "26": [
+    [
+      "Trạng thái trống cũ",
+      "Thông báo trang Video lớn chưa có nội dung trong ảnh này.",
+      "Đây là màn giao diện trước đó; cần đối chiếu màn mới A38 để hiểu phạm vi quyền và danh sách hiện tại."
+    ]
+  ],
+  "27": [
+    [
+      "Trạng thái trống cũ",
+      "Thông báo chưa có nội dung ảnh màn hình trong ảnh này.",
+      "Màn mới A39 đã có danh sách và điều khiển; không dùng ảnh cũ để kết luận chức năng hiện tại chỉ là trang trống."
+    ]
+  ],
+  "28": [
+    [
+      "Quét thư viện ảnh",
+      "Đi vào luồng tìm ảnh gần giống.",
+      "Ứng dụng kiểm quyền và tạo phiên quét; lời mời quét này chưa phải kết quả một phiên không có nhóm."
+    ]
+  ],
+  "29": [
+    [
+      "Dọn ảnh trùng",
+      "Đi tới các ảnh được gợi ý để xem xét dọn.",
+      "Số 0,33 GB là ước tính theo dữ liệu nhóm; việc xóa còn cần lựa chọn, xác nhận và phản hồi hệ điều hành."
+    ],
+    [
+      "Xuất báo cáo CSV",
+      "Tạo tệp để đối chiếu thông tin các nhóm.",
+      "Ứng dụng tạo CSV từ phiên hiện tại và mở chia sẻ; chỉ mở nút chia sẻ chưa có nghĩa tệp đã lưu thành công."
+    ]
+  ],
+  "32": [
+    [
+      "Cấp quyền",
+      "Yêu cầu quyền đọc ảnh để có đầu vào quét.",
+      "Ứng dụng gọi yêu cầu quyền của hệ điều hành; hộp hỏi có hiện lại hay không phụ thuộc trạng thái đã cấp/từ chối."
+    ],
+    [
+      "Mở Cài đặt",
+      "Đưa người dùng tới nơi quản lý quyền của ứng dụng.",
+      "Hệ điều hành mở trang Cài đặt; sau khi quay về cần đọc lại trạng thái quyền thực tế."
+    ]
+  ],
+  "33": [
+    [
+      "Cho phép truy cập đầy đủ",
+      "Đồng ý mở rộng phạm vi đọc thư viện.",
+      "Hệ điều hành cập nhật quyền nếu người dùng xác nhận; app cần đọc lại quyền trước khi lấy dữ liệu."
+    ],
+    [
+      "Hủy",
+      "Bỏ yêu cầu chuyển sang quyền đầy đủ.",
+      "Hộp thoại đóng mà không chấp nhận thay đổi này; không đồng nghĩa quyền đang có bị thu hồi."
+    ]
+  ],
+  "34": [
+    [
+      "Dấu xác nhận",
+      "Hoàn tất lựa chọn các ảnh được phép truy cập.",
+      "Hệ điều hành nhận danh sách ảnh đã chọn; ứng dụng đọc lại phạm vi được phép sau khi người dùng hoàn tất."
+    ],
+    [
+      "Đóng bộ chọn",
+      "Rời màn hình chọn ảnh của hệ điều hành.",
+      "Ứng dụng trở lại luồng trước; cần đọc quyền thực tế để biết phạm vi được giữ hay thay đổi."
+    ]
+  ],
+  "35": [
+    [
+      "Truy cập giới hạn",
+      "Chỉ cho ứng dụng đọc các ảnh được chọn.",
+      "Dấu tích thể hiện trạng thái quyền hiện tại; các ảnh ngoài phạm vi không được coi là đầu vào đã quét."
+    ],
+    [
+      "Sửa các ảnh được chọn",
+      "Thêm hoặc bỏ ảnh trong phạm vi cho phép.",
+      "Hệ điều hành mở bộ chọn quản lý quyền; app cần nạp lại dữ liệu phù hợp sau khi người dùng hoàn tất."
+    ],
+    [
+      "Truy cập đầy đủ",
+      "Chọn phạm vi quyền rộng hơn.",
+      "Hệ điều hành quản lý việc chuyển quyền; số ảnh trên màn Cài đặt không phải số ảnh ứng dụng đã phân tích."
+    ]
+  ],
+  "36": [
+    [
+      "Chọn thêm ảnh…",
+      "Bổ sung ảnh vào phạm vi Cleanify được phép đọc.",
+      "iOS mở bộ chọn ảnh. Phạm vi truy cập được cập nhật theo lựa chọn đã xác nhận của người dùng."
+    ],
+    [
+      "Giữ lựa chọn hiện tại",
+      "Tiếp tục với tập ảnh đã cho phép trước đó.",
+      "iOS đóng lời nhắc và giữ phạm vi quyền hiện tại; thao tác này không cấp thêm ảnh hoặc quyền đầy đủ."
+    ]
+  ],
+  "37": [
+    [
+      "Thông báo quyền giới hạn",
+      "Giải thích phạm vi của kết quả đang hiển thị.",
+      "Ứng dụng chỉ đọc tập ảnh được cấp quyền; số nhóm không đại diện phần thư viện còn lại."
+    ],
+    [
+      "Quản lý ảnh được chọn",
+      "Điều chỉnh các ảnh ứng dụng được phép phân tích.",
+      "Ứng dụng mở bộ chọn của hệ thống, đọc lại quyền và có thể quét lại tập mới theo luồng được hỗ trợ."
+    ],
+    [
+      "Tiến trình phân tích",
+      "Theo dõi trạng thái của phiên hiện tại.",
+      "Tỷ lệ, số ảnh và số nhóm được cập nhật khi xử lý; 67% là tiến trình giữa phiên, chưa phải kết quả cuối."
+    ]
+  ],
+  "38": [
+    [
+      "Số mục video",
+      "Cho biết số video đọc được trong phạm vi quyền.",
+      "Kho dữ liệu đọc loại video; số 0 chỉ áp dụng các mục được phép, không kết luận toàn thiết bị không có video."
+    ],
+    [
+      "Quản lý mục được chọn",
+      "Thay đổi phạm vi ảnh/video được phép đọc.",
+      "Công cụ mở bộ chọn hệ thống rồi tải lại danh sách; đường này không tự kéo theo một lần quét ảnh."
+    ],
+    [
+      "Thông báo không có mục",
+      "Giải thích kết quả rỗng trong phạm vi hiện tại.",
+      "Thông báo xuất hiện khi đọc xong mà không có video phù hợp; người dùng có thể kiểm lại quyền."
+    ]
+  ],
+  "39": [
+    [
+      "Chưa chọn mục nào",
+      "Ngăn gửi yêu cầu dọn khi chưa có lựa chọn.",
+      "Nút bị vô hiệu hóa nếu không có mục đủ điều kiện; không gọi xóa với danh sách rỗng."
+    ],
+    [
+      "Chọn",
+      "Đưa một ảnh vào hoặc ra khỏi lựa chọn dọn.",
+      "Ứng dụng đổi tập ID đang chọn và cập nhật tổng; ảnh đang bị chặn xóa không được chọn để dọn."
+    ],
+    [
+      "Bảo vệ",
+      "Đánh dấu ảnh cần giữ trước khi dọn.",
+      "Cờ bảo vệ gắn với ID ảnh; khi bật bảo vệ, ảnh được loại khỏi lựa chọn dọn và kiểm lại ở ranh giới xóa."
+    ]
+  ],
+  "40": [
+    [
+      "Thống kê phiên",
+      "Đọc tổng ảnh đã quét và các mục được gợi ý.",
+      "Số liệu được tổng hợp từ phiên đang xem trong phạm vi quyền; cần dữ liệu tham chiếu để đánh giá chất lượng."
+    ],
+    [
+      "Ảnh được bảo vệ",
+      "Phân biệt ảnh người dùng muốn giữ khỏi lựa chọn dọn.",
+      "Nhãn phản ánh cờ bảo vệ theo ID, khác vai trò ảnh đại diện của nhóm."
+    ],
+    [
+      "Bản giữ lại",
+      "Nhận biết ảnh được giữ làm tham chiếu trong nhóm.",
+      "Các ảnh khác được so với bản giữ; vai trò này không tự chứng minh những ảnh còn lại đều nên xóa."
+    ]
+  ],
+  "30": [
+    [
+      "Quét thư viện ảnh",
+      "Đi vào luồng tìm ảnh gần giống.",
+      "Ứng dụng kiểm quyền và tạo phiên quét; lời mời quét này chưa phải kết quả một phiên không có nhóm."
+    ]
+  ],
+  "31": [
+    [
+      "Dọn ảnh trùng",
+      "Đi tới các ảnh được gợi ý để xem xét dọn.",
+      "Số 0,33 GB là ước tính theo dữ liệu nhóm; việc xóa còn cần lựa chọn, xác nhận và phản hồi hệ điều hành."
+    ],
+    [
+      "Xuất báo cáo CSV",
+      "Tạo tệp để đối chiếu thông tin các nhóm.",
+      "Ứng dụng tạo CSV từ phiên hiện tại và mở chia sẻ; chỉ mở nút chia sẻ chưa có nghĩa tệp đã lưu thành công."
+    ]
+  ]
+}

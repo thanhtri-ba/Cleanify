@@ -5,10 +5,10 @@ import '../../theme/paper.dart';
 import '../../theme/pal.dart';
 import '../nhom/nhom_chung.dart';
 import '../shell/app_dock.dart';
+import '../shell/app_toast.dart';
 import '../shell/page_kit.dart';
 import 'lan_quet.dart';
 import '../album/album_page.dart';
-import '../album/album_store.dart';
 import '../caidat/ca_nhan_hoa_page.dart';
 
 /// Trang chủ Android theo bản HTML: đầu trang hai nút tròn, lời chào đè lên
@@ -103,10 +103,8 @@ class HomeAndroid extends StatelessWidget {
                             _NutTron(
                               icon: 'o',
                               pal: p,
-                              onTap: () => _mo(
-                                context,
-                                AlbumPage(service: service),
-                              ),
+                              onTap: () =>
+                                  _mo(context, AlbumPage(service: service)),
                             ),
                             Expanded(
                               child: Center(
@@ -120,13 +118,20 @@ class HomeAndroid extends StatelessWidget {
                                 ),
                               ),
                             ),
+                            // Android không có nút FAB ở dock (xem _DockLayer),
+                            // nên lớp công cụ — Video lớn, Ảnh màn hình, Chẩn
+                            // đoán — chỉ mở được từ đây. Thiếu nút này thì trên
+                            // Android không có đường nào tới ba màn đó.
+                            _NutTron(
+                              icon: 'cong',
+                              pal: p,
+                              onTap: () => AppDock.toolsOpen.value = true,
+                            ),
+                            const SizedBox(width: 10),
                             _NutTron(
                               icon: 'anh',
                               pal: p,
-                              onTap: () => _mo(
-                                context,
-                                const CaNhanHoaPage(),
-                              ),
+                              onTap: () => _mo(context, const CaNhanHoaPage()),
                             ),
                           ],
                         ),
@@ -258,19 +263,19 @@ class HomeAndroid extends StatelessWidget {
                             label: 'Lịch sử',
                             pal: p,
                             noiBat: true,
-                            onTap: () => _chuaCo(context),
+                            onTap: () => _chuaCo(),
                           ),
                           _ChucNang(
                             icon: 'o',
                             label: 'Thùng tạm',
                             pal: p,
-                            onTap: () => _chuaCo(context),
+                            onTap: () => _chuaCo(),
                           ),
                           _ChucNang(
                             icon: 'lop',
                             label: 'Báo cáo',
                             pal: p,
-                            onTap: () => _chuaCo(context),
+                            onTap: () => _chuaCo(),
                           ),
                         ],
                       ),
@@ -289,10 +294,8 @@ class HomeAndroid extends StatelessWidget {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => trang));
   }
 
-  void _chuaCo(BuildContext context) {
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      const SnackBar(content: Text('Tính năng này chưa có trong bản hiện tại.')),
-    );
+  void _chuaCo() {
+    AppToast.show('Tính năng này chưa có trong bản hiện tại.', warn: true);
   }
 }
 

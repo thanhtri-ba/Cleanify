@@ -1,0 +1,254 @@
+[
+  {
+    "id": "TC-MC-01",
+    "title": "Khởi động và điều hướng giới thiệu",
+    "pre": "Ứng dụng ở lần mở có giới thiệu; không thay dữ liệu thư viện.",
+    "steps": [
+      "Mở ứng dụng và đợi màn chào.",
+      "Chọn Tiếp tục qua ba trang; thử Quay lại.",
+      "Trong lần kiểm riêng, chọn Bỏ qua.",
+      "Chọn Bắt đầu và ghi màn sau điều hướng."
+    ],
+    "expected": "Các nút chuyển đúng trang; không mở chồng nhiều màn; kết thúc giới thiệu vào màn chính.",
+    "observed": "A01–A05 có màn chào và ba trang giới thiệu; A06 có trang chủ. Chưa chứng minh trọn nhánh Bỏ qua hoặc Quay lại.",
+    "images": "A01–A06"
+  },
+  {
+    "id": "TC-MC-02",
+    "title": "Từ chối quyền truy cập",
+    "pre": "Chuẩn bị lần yêu cầu quyền phù hợp và bộ ảnh thử có thể đối chiếu.",
+    "steps": [
+      "Chọn Quét ảnh tại trang chủ.",
+      "Khi hộp thoại hiện, chọn Từ chối.",
+      "Quan sát thông báo và trạng thái quét.",
+      "Thử lại và kiểm cách mở Cài đặt/cấp quyền."
+    ],
+    "expected": "Không đọc ảnh ngoài quyền; dừng quét phù hợp; thông báo rõ cách cấp quyền lại.",
+    "observed": "A07 có lựa chọn Từ chối; A12 và A32 có trạng thái thiếu quyền. Chưa xác nhận duy nhất lựa chọn gây ra trạng thái đó.",
+    "images": "A06–A07, A12, A32"
+  },
+  {
+    "id": "TC-MC-03",
+    "title": "Quản lý quyền truy cập giới hạn",
+    "pre": "Có các ảnh thử xác định và quyền giới hạn của hệ điều hành.",
+    "steps": [
+      "Mở Cài đặt quyền ảnh.",
+      "Chọn Truy cập giới hạn và Sửa các ảnh được chọn.",
+      "Chọn ảnh trong bộ chọn rồi xác nhận.",
+      "Quay lại app, kiểm thông báo giới hạn và số mục xử lý."
+    ],
+    "expected": "Chỉ xử lý phạm vi được cấp; giữ lựa chọn khi không thay đổi; cho quản lý lại phạm vi.",
+    "observed": "A34 có bộ chọn; A35 có dấu tích tại quyền giới hạn; A37 hiển thị thông báo phạm vi. Chưa có manifest ảnh được phép để kiểm việc lọc hoàn toàn.",
+    "images": "A34–A37"
+  },
+  {
+    "id": "TC-MC-04",
+    "title": "Yêu cầu quyền đầy đủ và hủy thay đổi",
+    "pre": "Ứng dụng đang được quản lý quyền trong Cài đặt; thư viện thử đã biết.",
+    "steps": [
+      "Yêu cầu chuyển sang quyền đầy đủ.",
+      "Kiểm hộp thoại xác nhận của hệ điều hành.",
+      "Lần thứ nhất chọn Hủy và kiểm lại quyền.",
+      "Lần riêng chọn Cho phép truy cập đầy đủ rồi kiểm phạm vi đọc."
+    ],
+    "expected": "Hủy không tự đổi sang quyền đầy đủ; chấp nhận làm mới phạm vi đúng theo hệ điều hành.",
+    "observed": "A33 hiển thị hai lựa chọn và số 517 ảnh, 1 video. Chưa có ảnh sau chấp nhận hoặc sau hủy của cùng nhánh.",
+    "images": "A33, A35"
+  },
+  {
+    "id": "TC-MC-05",
+    "title": "Thêm ảnh hoặc giữ lựa chọn hiện tại",
+    "pre": "Ứng dụng đang ở quyền giới hạn và đã có phạm vi chọn.",
+    "steps": [
+      "Mở lại yêu cầu truy cập từ app.",
+      "Ở lần riêng chọn Giữ lựa chọn hiện tại.",
+      "Ở lần khác chọn Chọn thêm ảnh và thêm ảnh thử.",
+      "Kiểm phạm vi và danh sách sau mỗi nhánh."
+    ],
+    "expected": "Giữ lựa chọn không mở rộng phạm vi; thêm ảnh cập nhật đúng; không tự cấp quyền đầy đủ.",
+    "observed": "A36 có hai nút; A34 là bộ chọn liên quan. Chưa ghi thao tác được thực hiện và chênh lệch ID trước/sau.",
+    "images": "A34, A36"
+  },
+  {
+    "id": "TC-MC-06",
+    "title": "Theo dõi tiến trình và nhóm đang tìm",
+    "pre": "Có một bộ ảnh thử và cấu hình cố định cho từng phiên.",
+    "steps": [
+      "Bắt đầu quét với quyền hợp lệ.",
+      "Ghi số ảnh, tiến trình và nhóm ở các thời điểm.",
+      "Cuộn danh sách nhóm trong lúc quét.",
+      "Đợi kết thúc và ghi kết quả cuối riêng."
+    ],
+    "expected": "Tiến trình và số đếm hợp lý trong cùng phiên; trạng thái chưa kết thúc không báo hoàn tất.",
+    "observed": "A08 ghi 0/494; A09 ghi 8/494, 2%, 1 nhóm; A11 có 9 nhóm. A37 là phiên phạm vi giới hạn đang 67%. Không trộn các phiên để đo hiệu năng.",
+    "images": "A08–A11, A37"
+  },
+  {
+    "id": "TC-MC-07",
+    "title": "Tạm dừng, tiếp tục và hủy quét",
+    "pre": "Phiên thử đang chạy, có dữ liệu quan sát tiến trình.",
+    "steps": [
+      "Chọn Tạm dừng và ghi vị trí xử lý.",
+      "Đợi một khoảng phù hợp, kiểm không tiếp tục tiến trình ngoài hợp đồng.",
+      "Chọn Tiếp tục và kiểm tiến trình tăng.",
+      "Trong lần riêng chọn Hủy rồi bắt đầu phiên mới."
+    ],
+    "expected": "Nút và trạng thái nhất quán; tiếp tục không nhân đôi kết quả; phiên hủy không cập nhật muộn.",
+    "observed": "A10 có nút Tiếp tục tại 9%; các ảnh khác có Tạm dừng/Hủy. Chưa đủ ảnh chứng minh tính dừng, tiếp tục và hủy.",
+    "images": "A08–A11"
+  },
+  {
+    "id": "TC-MC-08",
+    "title": "Xem nhóm và so sánh ảnh",
+    "pre": "Có nhóm ảnh để xem; không xóa dữ liệu.",
+    "steps": [
+      "Mở Xem ảnh trùng trong thư viện.",
+      "Chạm lần lượt từng ảnh thu nhỏ.",
+      "Đối chiếu ảnh lớn và thông tin ảnh.",
+      "Quay lại danh sách, kiểm nhóm còn nguyên."
+    ],
+    "expected": "Ảnh xem và thông tin cùng một mục; điều hướng không thay lựa chọn ngoài ý muốn.",
+    "observed": "A15/A16/A20 hiển thị ba nhóm với ảnh thu nhỏ, ảnh lớn và thông tin. Chưa có đủ cặp ảnh trước/sau chạm để xác nhận mọi chuyển đổi.",
+    "images": "A14–A16, A20"
+  },
+  {
+    "id": "TC-MC-09",
+    "title": "Chọn bản thừa và bỏ chọn",
+    "pre": "Thư viện thử có các nhóm và các ảnh giữ lại đã xác định.",
+    "steps": [
+      "Chọn Chọn bản thừa.",
+      "Đối chiếu ảnh được chọn với ảnh cần giữ.",
+      "Bỏ chọn từng mục hoặc Bỏ chọn toàn bộ.",
+      "Kiểm lại số lượng và điều kiện bật nút xóa."
+    ],
+    "expected": "Số chọn đúng; không chọn ảnh giữ hoặc bảo vệ; bỏ chọn cập nhật danh sách và tổng.",
+    "observed": "A13 có nút chọn; A14/A21 có trạng thái Đã chọn và Xóa 235 ảnh. Chưa có ảnh sau Bỏ chọn. Dòng 68 ảnh cần kiểm ý nghĩa đơn vị.",
+    "images": "A13–A14, A21"
+  },
+  {
+    "id": "TC-MC-10",
+    "title": "Bảo vệ ảnh và ảnh giữ lại",
+    "pre": "Có ảnh thử xác định, gồm ít nhất một ảnh trong nhóm.",
+    "steps": [
+      "Chọn Bảo vệ trên ảnh thử.",
+      "Kiểm nhãn và nút trạng thái.",
+      "Đóng mở lại hoặc đổi nhóm để kiểm lưu trạng thái.",
+      "Dùng giả lập kiểm danh sách xóa không chứa ảnh bảo vệ."
+    ],
+    "expected": "Mọi đường dọn giữ ảnh bảo vệ và ảnh giữ theo hợp đồng; giao diện phản ánh đúng dữ liệu.",
+    "observed": "A19 và A40 có nhãn Được bảo vệ/Đã bảo vệ; A40 có Bản giữ lại. Chưa có danh sách ID yêu cầu xóa để kiểm an toàn xuyên lớp.",
+    "images": "A19, A40"
+  },
+  {
+    "id": "TC-MC-11",
+    "title": "Đổi ngưỡng và chế độ màu",
+    "pre": "Dùng cùng dữ liệu thử khi so sánh kết quả gom nhóm.",
+    "steps": [
+      "Mở Cài đặt ở mức Vừa.",
+      "Chọn Chặt và ghi giá trị.",
+      "Đổi chế độ sáng/tối rồi quay về thư viện.",
+      "Kiểm kết quả và trạng thái bảo vệ với dữ liệu không đổi."
+    ],
+    "expected": "Cấu hình hiển thị đúng; kết quả cập nhật theo hợp đồng; trạng thái giữ không mất ngoài ý muốn.",
+    "observed": "A17 là Vừa 0,80, A18 là Chặt 0,90; A24 có giao diện tối. Chưa đủ căn cứ quy chênh lệch 235/188 cho riêng thay ngưỡng.",
+    "images": "A17–A19, A24"
+  },
+  {
+    "id": "TC-MC-12",
+    "title": "Tìm kiếm, lọc và sắp xếp",
+    "pre": "Có tên ảnh và dung lượng đã biết để đối chiếu kết quả.",
+    "steps": [
+      "Mở Tùy chọn và nhập tên ảnh thử.",
+      "Thử tên không tồn tại rồi xóa từ khóa.",
+      "Lần lượt chọn từng bộ lọc.",
+      "Đổi ba kiểu sắp xếp và kiểm thứ tự."
+    ],
+    "expected": "Kết quả đúng với từ khóa, phạm vi lọc và thứ tự; có trạng thái không tìm thấy.",
+    "observed": "A23 chứng minh các điều khiển và A–Z đang chọn; chưa có danh sách kết quả sau thao tác.",
+    "images": "A23"
+  },
+  {
+    "id": "TC-MC-13",
+    "title": "Video lớn với phạm vi quyền không có video",
+    "pre": "Quyền giới hạn chỉ cấp ảnh; không suy ra toàn thư viện rỗng.",
+    "steps": [
+      "Mở menu cộng rồi chọn Video lớn.",
+      "Đọc số mục và thông báo phạm vi.",
+      "Chọn Quản lý mục được chọn.",
+      "Sau khi được phép bổ sung video thử, làm mới và kiểm trong lần riêng."
+    ],
+    "expected": "Không có video trong phạm vi thì hiển thị rỗng rõ ràng; không khẳng định toàn thiết bị không có video.",
+    "observed": "A38 hiển thị 0 mục và đúng phạm vi được phép đọc. A26 là giao diện cũ. Chưa có minh chứng danh sách video có dữ liệu, xem trước hoặc xóa.",
+    "images": "A25–A26, A38"
+  },
+  {
+    "id": "TC-MC-14",
+    "title": "Ảnh màn hình khi chưa chọn mục",
+    "pre": "Có ảnh màn hình trong phạm vi được phép đọc.",
+    "steps": [
+      "Mở công cụ Ảnh màn hình.",
+      "Kiểm số mục và các ảnh trong danh sách.",
+      "Kiểm nút xóa khi chưa có lựa chọn.",
+      "Chọn Xem và Làm mới trong các lần kiểm tương ứng."
+    ],
+    "expected": "Danh sách đọc được; chưa chọn thì không gửi xóa; xem và làm mới hoạt động phù hợp.",
+    "observed": "A39 hiển thị 9 mục, các nút Xem/Chọn/Bảo vệ/Làm mới và nút xóa vô hiệu hóa. Chưa có ảnh sau xem hoặc làm mới.",
+    "images": "A27, A39"
+  },
+  {
+    "id": "TC-MC-15",
+    "title": "Chọn và bảo vệ trong công cụ Ảnh màn hình",
+    "pre": "Có ít nhất hai ảnh màn hình thử, được phép dùng để kiểm.",
+    "steps": [
+      "Chọn một ảnh bằng nút Chọn.",
+      "Bảo vệ một ảnh khác.",
+      "Kiểm số chọn và cách app loại ảnh bảo vệ khỏi yêu cầu dọn.",
+      "Bỏ chọn, kiểm nút xóa trở lại vô hiệu hóa."
+    ],
+    "expected": "Chọn/bỏ chọn cập nhật đúng; bảo vệ áp dụng trên cùng dữ liệu với thư viện; không xóa khi danh sách rỗng.",
+    "observed": "A39 có các nút cần thiết nhưng chưa có ảnh sau lựa chọn hoặc bảo vệ trên màn công cụ.",
+    "images": "A39"
+  },
+  {
+    "id": "TC-MC-16",
+    "title": "Kết quả của phiên quét giới hạn",
+    "pre": "Chuẩn bị manifest phạm vi được cấp và ảnh tham chiếu nếu đánh giá chất lượng.",
+    "steps": [
+      "Quét với quyền giới hạn.",
+      "Đợi hết trạng thái đang phân tích.",
+      "Đọc tổng ảnh và bản trùng trên thư viện.",
+      "Đối chiếu số lượng và quan hệ nhóm với dữ liệu tham chiếu."
+    ],
+    "expected": "Kết quả chỉ áp dụng phạm vi được phép; số lượng nhất quán theo hợp đồng; không suy thành chất lượng toàn thư viện.",
+    "observed": "A37 đang phân tích 67% với 4 bản trùng; A40 hiển thị 9 ảnh đã quét và 5 bản trùng. Chưa xác minh cùng cấu hình/manifest và độ chính xác nhóm.",
+    "images": "A35, A37, A40"
+  },
+  {
+    "id": "TC-MC-17",
+    "title": "Xóa ảnh có xác nhận, hủy hoặc xóa một phần",
+    "pre": "Ưu tiên giả lập; chỉ dùng ảnh thật khi đã được phép trên bộ ảnh thử cụ thể.",
+    "steps": [
+      "Chọn các bản thừa đủ điều kiện.",
+      "Mở xác nhận và thử nhánh hủy.",
+      "Trong lần riêng nhận phản hồi xóa rỗng hoặc một phần.",
+      "Đối chiếu ID đã xóa với dữ liệu ứng dụng và hệ điều hành."
+    ],
+    "expected": "Hủy giữ ảnh; chỉ loại ID đã được xác nhận xóa; không làm mất ảnh giữ/bảo vệ; không nhận yêu cầu lặp.",
+    "observed": "A14/A29 có nút khởi phát dọn; không có ảnh hộp xác nhận, kết quả hoặc phản hồi hệ điều hành. Ca này chưa có bằng chứng thực thi.",
+    "images": "A14, A29, A31"
+  },
+  {
+    "id": "TC-MC-18",
+    "title": "Dung lượng và xuất CSV",
+    "pre": "Phiên thử và các trường dữ liệu báo cáo đã được xác định.",
+    "steps": [
+      "Mở Bộ nhớ và ghi các chỉ số đang hiển thị.",
+      "Chọn Xuất báo cáo CSV.",
+      "Thử lưu/chia sẻ và hủy thao tác trong các lần riêng.",
+      "Mở tệp thật, kiểm mã hóa, cột, số dòng và đơn vị."
+    ],
+    "expected": "Không coi ước tính là dung lượng đã giải phóng; tệp mở được và khớp dữ liệu của phiên tương ứng.",
+    "observed": "A29/A31 có các chỉ số và nút CSV; chưa có tệp xuất, hộp thoại lưu hoặc số liệu sau dọn.",
+    "images": "A29, A31"
+  }
+]

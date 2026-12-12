@@ -1,6 +1,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'dart:io' show Platform;
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -22,6 +23,12 @@ class AppDock {
 
   /// main.dart gán: trả trang tương ứng với id tab hoặc công cụ.
   static Widget Function(String id)? pageFor;
+
+  /// Khoảng dock chiếm ở đáy màn hình, tính cả lề dưới và vùng điều hướng của
+  /// hệ thống. Trang nội dung phải chừa ít nhất khoảng này, nếu không nút ở
+  /// cuối trang — nhất là nút xóa ở màn chi tiết nhóm — bị dock che.
+  static double chiemDay(BuildContext context) =>
+      _TabPill._h + _leDay(context) + 12;
 
   static void goTab(String id) {
     final nav = navigatorKey.currentState;
@@ -119,6 +126,11 @@ class DockShell extends StatelessWidget {
   }
 }
 
+/// Lề dưới của dock. Không đặt cứng 26: trên Android có thanh ba nút và trên
+/// iOS có vạch home, đặt cứng thì dock nằm đè lên vùng điều hướng hệ thống.
+double _leDay(BuildContext context) =>
+    math.max(26.0, MediaQuery.viewPaddingOf(context).bottom + 8);
+
 class _DockLayer extends StatelessWidget {
   const _DockLayer();
 
@@ -133,7 +145,7 @@ class _DockLayer extends StatelessWidget {
           Positioned(
             left: 20,
             right: 20,
-            bottom: 26,
+            bottom: _leDay(context),
             child: Row(
               children: [
                 // Android: thanh tab chiếm cả hàng, công cụ mở từ nút ở đầu trang.
@@ -348,6 +360,7 @@ class _FabButton extends StatelessWidget {
   }
 }
 
+/// Lưới công cụ, đặt ngay trên thanh dock.
 class _ToolsOverlay extends StatelessWidget {
   const _ToolsOverlay();
 
@@ -373,7 +386,10 @@ class _ToolsOverlay extends StatelessWidget {
         Positioned(
           left: 20,
           right: 84,
-          bottom: 100,
+          // Ngay trên thanh dock, theo đúng chiều cao dock đang chiếm: đặt
+          // cứng 100 thì trên máy có thanh điều hướng hệ thống lưới công cụ đè
+          // lên thanh tab.
+          bottom: _leDay(context) + _TabPill._h + 8,
           child: Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(

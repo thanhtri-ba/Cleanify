@@ -1,0 +1,9 @@
+const coLo = 4;
+for (var dau = 0; dau < assets.length; dau += coLo) {
+  if (_huy) break;
+  while (tamDung && !_huy) {
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+  }
+  if (_huy) break;
+
+  final lo = assets.skip(dau).take(coLo).toList();

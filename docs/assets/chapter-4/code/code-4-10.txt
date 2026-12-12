@@ -1,0 +1,15 @@
+Future<void> _gomLai() async {
+  final anhChup = List.of(_dacTrung);
+  final nguon = List.of(_anh);
+  final cauHinhNay = cauHinh;
+  // Isolate chỉ nhận dữ liệu thuần: PhotoFeatures gửi được, AssetEntity thì
+  // không, nên isolate trả về phân hoạch theo chỉ số rồi ghép lại ở đây.
+  final kq = await Isolate.run(
+    () => groupPhotosWithReport(anhChup, config: cauHinhNay),
+  );
+  if (anhChup.length < _daApDung) return;
+  _daApDung = anhChup.length;
+  nhom = dungNhom(nguon, anhChup, kq.groups);
+  baoCao = kq.report;
+  notifyListeners();
+}

@@ -15,6 +15,67 @@ import 'scan_session.dart';
 
 enum PhaQuet { chuaQuet, dangQuet, xong, loi }
 
+/// Quyền đọc thư viện, theo lần kiểm gần nhất của app.
+///
+/// `chuaBiet` là chưa kiểm lần nào — KHÁC với `chuaCap`. Giao diện không được
+/// coi hai cái là một: lúc chưa biết thì chưa có gì để nói với người dùng.
+///
+/// `chuaHoi` (notDetermined) cũng KHÁC `chuaCap` (đã từ chối), và khác ở chỗ
+/// quan trọng: khi app chưa từng hỏi quyền ảnh, iOS CHƯA tạo mục "Ảnh" trong
+/// trang cài đặt của app, nên đẩy người dùng sang Cài đặt lúc đó là đẩy họ tới
+/// một trang không có gì để bật. Lúc chưa hỏi thì đường duy nhất đúng là hỏi.
+enum TrangThaiQuyen { chuaBiet, chuaHoi, daCap, hanChe, chuaCap }
+
+/// Kết quả một lần gửi yêu cầu xóa tới hệ điều hành.
+///
+/// Giao diện PHẢI cập nhật theo [daXoa] chứ không theo danh sách đã gửi: người
+/// dùng có thể hủy ở hộp thoại của hệ điều hành, hoặc hệ điều hành chỉ xóa được
+/// một phần. Xem `docs/44-KNOWN-ISSUES.md` ISS-15.
+class KetQuaDon {
+  const KetQuaDon({
+    required this.yeuCau,
+    required this.daXoa,
+    this.giuBaoVe = 0,
+    this.giuYeuThich = 0,
+    this.loi,
+    this.trungLap = false,
+  });
+
+  /// Số mục thực sự được gửi đi, sau khi đã lọc ảnh được bảo vệ.
+  final int yeuCau;
+
+  /// Id hệ điều hành XÁC NHẬN đã xóa. Chỉ gồm id có trong danh sách đã gửi.
+  final Set<String> daXoa;
+
+  /// Số mục bị loại khỏi yêu cầu vì người dùng đánh dấu bảo vệ.
+  final int giuBaoVe;
+
+  /// Số mục bị loại khỏi yêu cầu vì là ảnh yêu thích và đang bật bảo vệ.
+  final int giuYeuThich;
+
+  /// Lỗi khi gọi hệ điều hành; null nghĩa là gọi được (kể cả khi bị hủy).
+  final Object? loi;
+
+  /// Yêu cầu bị bỏ qua vì đang có một lần xóa khác chạy.
+  final bool trungLap;
+
+  int get soDaXoa => daXoa.length;
+  int get soGiuLai => giuBaoVe + giuYeuThich;
+  bool get loiGoi => loi != null;
+
+  /// Không gửi gì tới hệ điều hành (danh sách rỗng, hoặc bị chặn hết).
+  bool get khongGui => yeuCau == 0;
+
+  /// Đã gửi nhưng không mục nào bị xóa: người dùng hủy ở hộp thoại hệ thống.
+  bool get biHuy => !loiGoi && yeuCau > 0 && daXoa.isEmpty;
+
+  /// Xóa được một phần danh sách đã gửi.
+  bool get motPhan => daXoa.isNotEmpty && daXoa.length < yeuCau;
+
+  /// Số mục đã gửi mà hệ điều hành không xóa.
+  int get conLai => yeuCau - daXoa.length;
+}
+
 /// Điều phối một lần quét và giữ kết quả.
 ///
 /// Đây là phần từng nằm trong `_ScanPageState.scan()` của màn hình cũ: cùng
@@ -100,6 +161,64 @@ class ScanService extends ChangeNotifier {
   /// quyền và ở đây không thấy gì bất thường.
   bool quyenHanChe = false;
 
+  /// Quyền đọc thư viện theo lần kiểm gần nhất, để giao diện biết nên hiện thẻ
+  /// xin quyền, ghi chú phạm vi giới hạn, hay không hiện gì.
+  TrangThaiQuyen trangThaiQuyen = TrangThaiQuyen.chuaBiet;
+
+  bool get coQuyen =>
+      trangThaiQuyen == TrangThaiQuyen.daCap ||
+      trangThaiQuyen == TrangThaiQuyen.hanChe;
+
+  /// Đọc trạng thái quyền hiện tại, KHÔNG bật hộp thoại hệ thống.
+  ///
+  /// Gọi khi mở app và mỗi lần quay lại app: người dùng có thể vừa đổi quyền
+  /// trong Cài đặt, nên không được tin trạng thái đã ghi từ lần trước.
+  Future<TrangThaiQuyen> kiemQuyen() async {
+    try {
+      _datQuyen(
+        await PhotoManager.getPermissionState(
+          requestOption: const PermissionRequestOption(),
+        ),
+      );
+    } catch (e) {
+      // Không đọc được thì giữ nguyên trạng thái đã biết, không kết luận là
+      // mất quyền: kết luận sai sẽ ẩn hết ảnh của người dùng.
+      debugPrint('[quyen] không đọc được trạng thái: $e');
+    }
+    return trangThaiQuyen;
+  }
+
+  /// Xin quyền, CÓ bật hộp thoại hệ thống. Chỉ gọi khi người dùng vừa yêu cầu.
+  Future<TrangThaiQuyen> xinQuyen() async {
+    try {
+      _datQuyen(await PhotoManager.requestPermissionExtend());
+    } catch (e) {
+      debugPrint('[quyen] xin quyền lỗi: $e');
+    }
+    return trangThaiQuyen;
+  }
+
+  /// Một chỗ duy nhất quy đổi [PermissionState] sang trạng thái của app, để
+  /// `quyenHanChe` và [trangThaiQuyen] không bao giờ lệch nhau.
+  void _datQuyen(PermissionState q) {
+    quyenHanChe = q == PermissionState.limited;
+    trangThaiQuyen = switch (q) {
+      PermissionState.authorized => TrangThaiQuyen.daCap,
+      PermissionState.limited => TrangThaiQuyen.hanChe,
+      PermissionState.notDetermined => TrangThaiQuyen.chuaHoi,
+      // denied và restricted: hệ thống sẽ không hỏi lại trên iOS.
+      _ => TrangThaiQuyen.chuaCap,
+    };
+    notifyListeners();
+  }
+
+  /// Chưa đọc được thư viện, vì chưa hỏi hoặc đã bị từ chối. Giao diện dùng
+  /// getter này để quyết định có hiện thẻ xin quyền hay không; còn hiện NÚT nào
+  /// trong thẻ thì phải phân biệt tiếp hai trạng thái đó.
+  bool get thieuQuyen =>
+      trangThaiQuyen == TrangThaiQuyen.chuaHoi ||
+      trangThaiQuyen == TrangThaiQuyen.chuaCap;
+
   List<DuplicateGroup> nhom = const [];
   ScanReport? baoCao;
   DateTime? lanQuetGanNhat;
@@ -113,6 +232,12 @@ class ScanService extends ChangeNotifier {
 
   bool tamDung = false;
   bool _huy = false;
+
+  /// Phiên quét gần nhất dừng do người dùng hủy, không phải chạy hết.
+  bool daHuyLanQuet = false;
+
+  /// Số ảnh vượt [gioiHanAnh] nên lần quét gần nhất chưa đụng tới.
+  int anhChuaQuet = 0;
 
   /// Ảnh đánh dấu yêu thích không bao giờ bị xóa, kể cả khi nằm trong nhóm.
   /// Lọc ngay trong [xoa] nên mọi đường xóa đều đi qua đây.
@@ -191,6 +316,24 @@ class ScanService extends ChangeNotifier {
 
   bool duocBaoVe(String id) => anhBaoVe.contains(id);
 
+  /// Ảnh KHÔNG được phép đưa vào yêu cầu xóa: người dùng đã đánh dấu bảo vệ,
+  /// hoặc đang bật [baoVeYeuThich] và ảnh là ảnh yêu thích.
+  ///
+  /// Mọi nhãn nút, số liệu dung lượng và danh sách gửi đi phải dùng chung hàm
+  /// này để ba chỗ không nói ba số khác nhau. [xoa] lọc lại lần nữa ngay trước
+  /// khi gọi hệ điều hành, nên một đường dọn quên lọc cũng không xóa mất ảnh.
+  bool biChanXoa(AssetEntity a) =>
+      duocBaoVe(a.id) || (baoVeYeuThich && a.isFavorite);
+
+  /// Số ảnh bị giữ lại ở lần xóa gần nhất vì người dùng đánh dấu bảo vệ.
+  int baoVeDaGiu = 0;
+
+  bool _dangXoa = false;
+
+  /// Đang gửi một yêu cầu xóa: giao diện vô hiệu hóa nút để không gửi lặp khi
+  /// người dùng nhấn nhiều lần.
+  bool get dangXoa => _dangXoa;
+
   void doiBaoVe(String id) {
     if (!anhBaoVe.remove(id)) anhBaoVe.add(id);
     notifyListeners();
@@ -226,16 +369,28 @@ class ScanService extends ChangeNotifier {
   /// Số ảnh nằm trong một nhóm nào đó.
   int get anhTrongNhom => nhom.fold(0, (n, g) => n + g.items.length);
 
-  /// Số ảnh xóa được nếu mỗi nhóm giữ lại một ảnh.
-  int get anhXoaDuoc => nhom.fold(0, (n, g) => n + g.items.length - 1);
+  /// Bản thừa của mọi nhóm (mỗi nhóm giữ ảnh đầu), ĐÃ loại ảnh được bảo vệ.
+  ///
+  /// Đây là tập "đủ điều kiện dọn": số nhóm, số ảnh, dung lượng ước tính và
+  /// nhãn nút xóa phải lấy từ cùng một chỗ, nếu không màn Trang chủ, Thư viện
+  /// và Bộ nhớ sẽ hiện ba số khác nhau trên cùng một dữ liệu.
+  List<DuplicateItem> get banThuaDuocDon => [
+    for (final g in nhom)
+      for (final e in g.items.skip(1))
+        if (!biChanXoa(e.asset)) e,
+  ];
+
+  /// Số ảnh xóa được nếu mỗi nhóm giữ lại một ảnh, trừ ảnh được bảo vệ.
+  int get anhXoaDuoc => banThuaDuocDon.length;
 
   /// Byte thu hồi được. 0 khi chưa đọc được kích thước (máy ảo, Android).
+  ///
+  /// Là dung lượng ƯỚC TÍNH của phần đủ điều kiện dọn, không phải dung lượng
+  /// đã giải phóng: chỉ sau khi hệ điều hành xác nhận xóa mới có số thật.
   int get byteXoaDuoc {
     var tong = 0;
-    for (final g in nhom) {
-      for (var i = 1; i < g.items.length; i++) {
-        tong += _kichThuoc[g.items[i].asset.id] ?? 0;
-      }
+    for (final e in banThuaDuocDon) {
+      tong += _kichThuoc[e.asset.id] ?? 0;
     }
     return tong;
   }
@@ -243,12 +398,13 @@ class ScanService extends ChangeNotifier {
   /// Dung lượng một ảnh (byte), null khi chưa đọc được.
   int? kichThuoc(String id) => _kichThuoc[id];
 
-  /// Byte thu hồi được riêng từ nhóm trùng từng byte.
+  /// Byte thu hồi được riêng từ nhóm trùng từng byte, trừ ảnh được bảo vệ.
   int get byteTrungTuyetDoi {
     var tong = 0;
     for (final g in nhomTrungTuyetDoi) {
-      for (var i = 1; i < g.items.length; i++) {
-        tong += _kichThuoc[g.items[i].asset.id] ?? 0;
+      for (final e in g.items.skip(1)) {
+        if (biChanXoa(e.asset)) continue;
+        tong += _kichThuoc[e.asset.id] ?? 0;
       }
     }
     return tong;
@@ -276,7 +432,8 @@ class ScanService extends ChangeNotifier {
   Map<String, dynamic> anhChup() => {
     'tong': tongAnh,
     'anh': [
-      for (final a in _anh) {'id': a.id, 'w': a.width, 'h': a.height, 't': a.typeInt},
+      for (final a in _anh)
+        {'id': a.id, 'w': a.width, 'h': a.height, 't': a.typeInt},
     ],
     'nhom': [
       for (final g in nhom)
@@ -371,6 +528,131 @@ class ScanService extends ChangeNotifier {
     }
   }
 
+  /// Đối chiếu phiên vừa [khoiPhuc] với quyền và thư viện thật của máy.
+  ///
+  /// [khoiPhuc] dựng `AssetEntity` từ dữ liệu đã lưu, nên chúng chỉ có id và
+  /// khổ ảnh: không có ngày chụp và KHÔNG có cờ yêu thích, vì vậy "không xóa
+  /// ảnh yêu thích" sẽ không chặn được gì nếu cứ dùng bản dựng đó để xóa. Ảnh
+  /// cũng có thể đã bị xóa hoặc không còn được phép đọc từ lần mở trước.
+  ///
+  /// Hàm này đọc thư viện MỘT lần, thay bản dựng bằng asset thật và bỏ những
+  /// ảnh không còn thấy. Không xin quyền: chỉ đọc trạng thái hiện tại, để mở
+  /// app không bật hộp thoại hệ thống. Mất quyền thì bỏ phiên đã lưu thay vì
+  /// hiện tiếp dữ liệu cũ.
+  Future<void> doiChieuPhien() async {
+    if (pha != PhaQuet.xong || _anh.isEmpty) return;
+    final PermissionState quyen;
+    try {
+      quyen = await PhotoManager.getPermissionState(
+        requestOption: const PermissionRequestOption(),
+      );
+    } catch (e) {
+      // Không đọc được trạng thái quyền thì không kết luận gì: giữ nguyên
+      // phiên, lần quét sau sẽ xin quyền và báo lỗi đúng chỗ.
+      debugPrint('[khoiPhuc] không đọc được quyền: $e');
+      return;
+    }
+    _datQuyen(quyen);
+    if (!quyen.hasAccess) {
+      _boPhien();
+      return;
+    }
+    List<AssetEntity> hienCo;
+    try {
+      final album = await PhotoManager.getAssetPathList(
+        type: RequestType.image,
+        onlyAll: true,
+        // Phải khai orders, xem ghi chú ở [quet].
+        filterOption: FilterOptionGroup(
+          orders: [
+            const OrderOption(type: OrderOptionType.createDate, asc: false),
+          ],
+        ),
+      );
+      if (album.isEmpty) {
+        _boPhien();
+        return;
+      }
+      final so = await album.first.assetCountAsync;
+      hienCo = await album.first.getAssetListRange(
+        start: 0,
+        end: so > gioiHanAnh ? gioiHanAnh : so,
+      );
+    } catch (e) {
+      // Đọc không được thì GIỮ NGUYÊN phiên đã lưu: chưa có bằng chứng nào
+      // cho thấy ảnh đã mất, và xóa kết quả ở đây là tự làm mất trạng thái.
+      debugPrint('[khoiPhuc] không đọc được thư viện: $e');
+      return;
+    }
+    // Người dùng đã bấm quét lại trong lúc đọc: để lần quét đó quyết định.
+    if (pha != PhaQuet.xong) return;
+    final that = {for (final a in hienCo) a.id: a};
+    final giuLai = <AssetEntity>[];
+    for (final a in _anh) {
+      final m = that[a.id];
+      if (m != null) giuLai.add(m);
+    }
+    anhMatSauKhoiPhuc = _anh.length - giuLai.length;
+    if (giuLai.isEmpty) {
+      _boPhien();
+      return;
+    }
+    _anh
+      ..clear()
+      ..addAll(giuLai);
+    final con = {for (final a in giuLai) a.id};
+    // Giữ _dacTrung khớp _anh theo chỉ số: _gomLai ghép hai danh sách theo
+    // cùng chỉ số, bỏ ảnh ở một bên mà không bỏ ở bên kia là lệch nhóm. Phiên
+    // khôi phục từ đĩa thì _dacTrung rỗng nên dòng này không làm gì.
+    _dacTrung.removeWhere((f) => !con.contains(f.id));
+    _kichThuoc.removeWhere((id, _) => !con.contains(id));
+    anhBaoVe.removeWhere((id) => !con.contains(id));
+    nhom = [for (final g in nhom) ?_thayAsset(g, that)];
+    tongAnh = _anh.length;
+    daQuet = tongAnh;
+    notifyListeners();
+  }
+
+  /// Số ảnh của phiên đã lưu không còn đọc được sau khi [doiChieuPhien].
+  int anhMatSauKhoiPhuc = 0;
+
+  /// Thay asset dựng-từ-dữ-liệu-lưu trong một nhóm bằng asset thật; bỏ ảnh
+  /// không còn thấy. Null khi nhóm còn dưới 2 ảnh.
+  DuplicateGroup? _thayAsset(DuplicateGroup g, Map<String, AssetEntity> that) {
+    final items = <DuplicateItem>[];
+    for (final e in g.items) {
+      final a = that[e.asset.id];
+      if (a == null) continue;
+      items.add(
+        DuplicateItem(
+          a,
+          exact: e.exact,
+          similarity: e.similarity,
+          byModel: e.byModel,
+          viaOriginal: e.viaOriginal,
+          modelCosine: e.modelCosine,
+          pdqHamming: e.pdqHamming,
+        ),
+      );
+    }
+    return items.length >= 2 ? DuplicateGroup(items, kind: g.kind) : null;
+  }
+
+  /// Bỏ phiên đã khôi phục: dữ liệu lưu không còn khớp quyền hoặc thư viện
+  /// hiện tại, nên app trở về trạng thái chưa quét thay vì hiện ảnh cũ.
+  void _boPhien() {
+    _anh.clear();
+    _dacTrung.clear();
+    _kichThuoc.clear();
+    anhBaoVe.clear();
+    nhom = const [];
+    tongAnh = 0;
+    daQuet = 0;
+    tienDo = 0;
+    pha = PhaQuet.chuaQuet;
+    notifyListeners();
+  }
+
   Future<void> quet() async {
     if (pha == PhaQuet.dangQuet) return;
     pha = PhaQuet.dangQuet;
@@ -387,6 +669,8 @@ class ScanService extends ChangeNotifier {
     khongDocDuoc = 0;
     thieuVision = 0;
     quyenHanChe = false;
+    daHuyLanQuet = false;
+    anhChuaQuet = 0;
     nhom = const [];
     baoCao = null;
     _daApDung = 0;
@@ -399,12 +683,16 @@ class ScanService extends ChangeNotifier {
     DinoEmbedder? model;
     try {
       final quyen = await PhotoManager.requestPermissionExtend();
-      if (!quyen.hasAccess) {
-        throw StateError('Cần cấp quyền đọc ảnh trong phần Cài đặt.');
-      }
+      // Ghi trạng thái TRƯỚC khi ném lỗi: giao diện cần biết là thiếu quyền để
+      // hiện thẻ xin quyền, chứ một dòng chữ lỗi thì người dùng không làm gì
+      // được với nó.
+      //
       // `hasAccess` đúng cho cả `limited`, nên quét vẫn chạy — chỉ là chạy trên
-      // tập ảnh đã chọn. Gắn cờ ngay tại đây, trước khi đọc số lượng.
-      quyenHanChe = quyen == PermissionState.limited;
+      // tập ảnh đã chọn.
+      _datQuyen(quyen);
+      if (!quyen.hasAccess) {
+        throw StateError('Cần cấp quyền đọc ảnh. Mở tab Cài đặt để cấp quyền.');
+      }
       final album = await PhotoManager.getAssetPathList(
         type: RequestType.image,
         onlyAll: true,
@@ -426,15 +714,13 @@ class ScanService extends ChangeNotifier {
       if (album.isEmpty) throw StateError('Không tìm thấy ảnh nào.');
 
       final soLuong = await album.first.assetCountAsync;
-      if (soLuong > gioiHanAnh) {
-        throw StateError(
-          'Thư viện có $soLuong ảnh. Bản thử nghiệm hiện xử lý tối đa '
-          '$gioiHanAnh ảnh.',
-        );
-      }
+      // Vượt giới hạn thì quét PHẦN ĐƯỢC HỖ TRỢ rồi nói rõ còn bao nhiêu chưa
+      // quét, thay vì từ chối quét và trả về một dòng lỗi. Người dùng có thư
+      // viện lớn vẫn dùng được app, và con số còn lại không bị giấu đi.
+      anhChuaQuet = soLuong > gioiHanAnh ? soLuong - gioiHanAnh : 0;
       final assets = await album.first.getAssetListRange(
         start: 0,
-        end: soLuong,
+        end: soLuong > gioiHanAnh ? gioiHanAnh : soLuong,
       );
       tongAnh = assets.length;
       buoc = 1;
@@ -612,6 +898,9 @@ class ScanService extends ChangeNotifier {
       khongDocDuoc = assets.length - _anh.length;
       _inChanDoanGom(assets);
       lanQuetGanNhat = DateTime.now();
+      // Ghi lại việc phiên này dừng giữa chừng: kết quả hiển thị chỉ gồm phần
+      // đã xử lý xong, và giao diện phải nói ra điều đó.
+      daHuyLanQuet = _huy;
       pha = PhaQuet.xong;
     } catch (e) {
       // Đã có đủ đặc trưng để gom thì CỨU lấy kết quả thay vì báo lỗi trắng:
@@ -969,10 +1258,7 @@ class ScanService extends ChangeNotifier {
     // Xin cạnh dài 224 px (4:3 vẫn còn cạnh ngắn ≥ 168 để cắt giữa). Bản cũ
     // 336 px chất lượng 100 nặng vài trăm KB mỗi ảnh, và thumbnail đó bị lưu
     // lại trên máy; mô hình chỉ dùng 168 px nên không cần lớn hơn.
-    return ThumbnailOption(
-      size: const ThumbnailSize(224, 224),
-      quality: 85,
-    );
+    return ThumbnailOption(size: const ThumbnailSize(224, 224), quality: 85);
   }
 
   Future<Map<String, Uint8List>> _vision(List<AssetEntity> ds) async {
@@ -1075,15 +1361,26 @@ class ScanService extends ChangeNotifier {
       requestOption: const PermissionRequestOption(),
     );
     final truoc = quyenHanChe;
-    quyenHanChe = quyen == PermissionState.limited;
-    notifyListeners();
+    _datQuyen(quyen);
     if (quyen.hasAccess && (!quyenHanChe || truoc)) await quet();
     return moDuoc;
   }
 
-  /// Mở thẳng trang quyền của app trong Cài đặt hệ thống. Đường thoát khi
-  /// bảng chọn ảnh của hệ thống không mở được.
-  Future<void> moCaiDatQuyen() => PhotoManager.openSetting();
+  /// Mở thẳng trang của app trong Cài đặt hệ thống. Đường thoát khi hệ thống
+  /// không hỏi quyền lại nữa, hoặc khi bảng chọn ảnh không mở được.
+  ///
+  /// Trả về false khi không mở được, để giao diện nói ra đường đi thủ công —
+  /// trước đây lỗi ở đây ném thẳng ra ngoài và bấm nút trông như không có gì
+  /// xảy ra.
+  Future<bool> moCaiDatQuyen() async {
+    try {
+      await PhotoManager.openSetting();
+      return true;
+    } catch (e) {
+      debugPrint('[quyen] không mở được Cài đặt: $e');
+      return false;
+    }
+  }
 
   /// Ghi đặc trưng của lần quét vừa rồi ra `dump.json` để đo ngoài thiết bị.
   ///
@@ -1154,41 +1451,118 @@ class ScanService extends ChangeNotifier {
   }
 
   /// Xóa thật khỏi thư viện. Chỉ gọi sau khi người dùng đã xác nhận.
-  Future<int> xoa(List<AssetEntity> ds) async {
-    yeuThichDaGiu = 0;
-    if (baoVeYeuThich) {
-      final truoc = ds.length;
-      ds = [
-        for (final a in ds)
-          if (!a.isFavorite) a,
-      ];
-      yeuThichDaGiu = truoc - ds.length;
+  ///
+  /// Mọi đường dọn (Thư viện, Nhóm ảnh, chi tiết nhóm, Dọn an toàn) đi qua đây,
+  /// nên đây là chốt bảo vệ cuối: [biChanXoa] được áp LẠI ngay trước khi gọi hệ
+  /// điều hành, vì lựa chọn trên giao diện có thể cũ hơn trạng thái bảo vệ hiện
+  /// tại. Danh sách rỗng sau khi lọc thì KHÔNG gửi yêu cầu nào.
+  ///
+  /// Trả về [KetQuaDon] thay vì số đếm: chỗ gọi phải biết hệ điều hành xác nhận
+  /// xóa những id NÀO. Dùng số đã gửi làm số đã xóa sẽ làm giao diện mất ảnh
+  /// khi người dùng hủy hoặc khi chỉ xóa được một phần.
+  Future<KetQuaDon> xoa(List<AssetEntity> ds) async {
+    if (_dangXoa) {
+      // Nhấn nhiều lần: bỏ qua yêu cầu sau, không gửi lặp xuống hệ điều hành.
+      return const KetQuaDon(yeuCau: 0, daXoa: <String>{}, trungLap: true);
     }
-    if (ds.isEmpty) {
-      notifyListeners();
-      return 0;
-    }
-    final daXoa = await PhotoManager.editor.deleteWithIds(
-      ds.map((a) => a.id).toList(),
-    );
-    if (daXoa.isEmpty) return 0;
-    final bo = daXoa.toSet();
-    for (var i = _anh.length - 1; i >= 0; i--) {
-      if (bo.contains(_anh[i].id)) {
-        _anh.removeAt(i);
-        _dacTrung.removeAt(i);
+    final gui = <String, AssetEntity>{};
+    var giuBaoVe = 0;
+    var giuYeuThich = 0;
+    for (final a in ds) {
+      if (duocBaoVe(a.id)) {
+        giuBaoVe++;
+        continue;
       }
+      if (baoVeYeuThich && a.isFavorite) {
+        giuYeuThich++;
+        continue;
+      }
+      // Map theo id: cùng một ảnh lọt vào danh sách hai lần chỉ gửi một lần.
+      gui[a.id] = a;
     }
+    baoVeDaGiu = giuBaoVe;
+    yeuThichDaGiu = giuYeuThich;
+    if (gui.isEmpty) {
+      notifyListeners();
+      return KetQuaDon(
+        yeuCau: 0,
+        daXoa: const <String>{},
+        giuBaoVe: giuBaoVe,
+        giuYeuThich: giuYeuThich,
+      );
+    }
+    _dangXoa = true;
+    notifyListeners();
+    List<String> traVe;
+    try {
+      traVe = await PhotoManager.editor.deleteWithIds(gui.keys.toList());
+    } catch (e) {
+      _dangXoa = false;
+      notifyListeners();
+      return KetQuaDon(
+        yeuCau: gui.length,
+        daXoa: const <String>{},
+        giuBaoVe: giuBaoVe,
+        giuYeuThich: giuYeuThich,
+        loi: e,
+      );
+    }
+    _dangXoa = false;
+    // Chỉ nhận id vừa gửi: hệ điều hành trả về gì ngoài danh sách cũng không
+    // được dùng để loại ảnh khỏi giao diện.
+    final bo = <String>{
+      for (final id in traVe)
+        if (gui.containsKey(id)) id,
+    };
+    final kq = KetQuaDon(
+      yeuCau: gui.length,
+      daXoa: bo,
+      giuBaoVe: giuBaoVe,
+      giuYeuThich: giuYeuThich,
+    );
+    if (bo.isEmpty) {
+      // Hủy hoặc không xóa được: giữ nguyên ảnh, nhóm và số liệu.
+      notifyListeners();
+      return kq;
+    }
+    // Xóa theo id, KHÔNG theo chỉ số: phiên khôi phục từ đĩa có `_anh` nhưng
+    // `_dacTrung` rỗng, nên removeAt song song hai danh sách sẽ ném RangeError
+    // ngay sau khi hệ điều hành đã xóa thật (ISS-16).
+    final truocAnh = _anh.length;
+    _anh.removeWhere((a) => bo.contains(a.id));
+    _dacTrung.removeWhere((f) => bo.contains(f.id));
     for (final id in bo) {
       _kichThuoc.remove(id);
+      anhBaoVe.remove(id);
+    }
+    if (_anh.length == truocAnh) {
+      // Mục vừa xóa không thuộc phiên quét — ví dụ video dọn từ màn Video lớn.
+      // Không có gì để gom lại, mà gom lại là chạy không một bước O(n²).
+      notifyListeners();
+      return kq;
     }
     _daApDung = 0;
     if (_dacTrung.length >= 2) {
       await _gomLai();
     } else {
-      nhom = const [];
+      // Không còn đặc trưng để gom lại (phiên khôi phục từ đĩa): bỏ đúng những
+      // ảnh đã xóa khỏi nhóm đang hiện, thay vì xóa sạch kết quả.
+      nhom = _nhomBoAnh(bo);
       notifyListeners();
     }
-    return daXoa.length;
+    return kq;
+  }
+
+  /// Bỏ các id đã xóa khỏi nhóm hiện có; nhóm còn dưới 2 ảnh thì bỏ nhóm.
+  List<DuplicateGroup> _nhomBoAnh(Set<String> bo) {
+    final ra = <DuplicateGroup>[];
+    for (final g in nhom) {
+      final items = [
+        for (final e in g.items)
+          if (!bo.contains(e.asset.id)) e,
+      ];
+      if (items.length >= 2) ra.add(DuplicateGroup(items, kind: g.kind));
+    }
+    return ra;
   }
 }

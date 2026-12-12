@@ -169,6 +169,7 @@ Mở **http://localhost:4173**. Đây là bản web riêng để xem giao diện
 
 | Bạn muốn… | Bắt đầu tại |
 | --- | --- |
+| Tra quy tắc phát triển và vận hành dự án | [Rulebook](docs/45-PROJECT-RULEBOOK.md) · [Bản Word](docs/rulebook/Cleanify-Project-Rulebook-v1.1.docx) |
 | Hiểu mục tiêu và phạm vi sản phẩm | [Tổng quan](docs/01-PROJECT-OVERVIEW.md) · [Yêu cầu nghiệp vụ](docs/04-REQUIREMENTS.md) |
 | Hiểu cách ứng dụng hoạt động | [Kiến trúc](docs/10-SYSTEM-ARCHITECTURE.md) · [Dữ liệu](docs/13-DATA-DESIGN.md) |
 | Tìm hiểu AI và cách gom ảnh | [Quy tắc gom nhóm](docs/18-GROUPING-RULES.md) |

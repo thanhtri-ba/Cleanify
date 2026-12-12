@@ -1,0 +1,1139 @@
+[
+  {
+    "case": "TC-INTRO-01",
+    "file": "TC-INTRO-01-01.png",
+    "title": "Đối chiếu A01, A02 cho TC-INTRO-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1340,
+    "sources": [
+      {
+        "source": "A01",
+        "source_sha256": "049486febe23e192fc32d5b86f8bb2b34b84ab4e358c609c78cb8f7a2515d40f",
+        "crop": [
+          0,
+          0,
+          828,
+          1792
+        ],
+        "boxes": 0
+      },
+      {
+        "source": "A02",
+        "source_sha256": "bfab62400720b388ffe7a304eb0c5919cecf94c5a3da739a82b1b429c0333dcb",
+        "crop": [
+          0,
+          0,
+          828,
+          1792
+        ],
+        "boxes": 0
+      }
+    ],
+    "number": 1,
+    "caption": "Hình 5.1. Đối chiếu A01, A02 cho TC-INTRO-01."
+  },
+  {
+    "case": "TC-INTRO-01",
+    "file": "TC-INTRO-01-02.png",
+    "title": "Đối chiếu A03, A04 cho TC-INTRO-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1245,
+    "sources": [
+      {
+        "source": "A03",
+        "source_sha256": "ba20c1004eefeea991160a55dd3f71a287f4f36c6e404640be1c1bf3ecb4031b",
+        "crop": [
+          0,
+          930,
+          828,
+          1720
+        ],
+        "boxes": 1
+      },
+      {
+        "source": "A04",
+        "source_sha256": "8c021ff561d8c89f6ff7e5837ba116587ab990b76c8271a8cc19a93a4e52c1c8",
+        "crop": [
+          0,
+          930,
+          828,
+          1720
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 2,
+    "caption": "Hình 5.2. Đối chiếu A03, A04 cho TC-INTRO-01."
+  },
+  {
+    "case": "TC-INTRO-01",
+    "file": "TC-INTRO-01-03.png",
+    "title": "Đối chiếu A05, A06 cho TC-INTRO-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1245,
+    "sources": [
+      {
+        "source": "A05",
+        "source_sha256": "e403fed8852e926a2d09d1f5213886cd03e4ff4f880a9cb597305ccd2e951e10",
+        "crop": [
+          0,
+          930,
+          828,
+          1720
+        ],
+        "boxes": 1
+      },
+      {
+        "source": "A06",
+        "source_sha256": "d18d8fdbc94a831fc36f931d0002ed7c9903e6740bee033d0aa65644cb16c045",
+        "crop": [
+          25,
+          150,
+          805,
+          815
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 3,
+    "caption": "Hình 5.3. Đối chiếu A05, A06 cho TC-INTRO-01."
+  },
+  {
+    "case": "TC-PERM-01",
+    "file": "TC-PERM-01-01.png",
+    "title": "Đối chiếu A07, A12 cho TC-PERM-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 867,
+    "sources": [
+      {
+        "source": "A07",
+        "source_sha256": "eaf25d8d4627d4d16630e3b181c4b008175cf0850f6c43ec9dc6924f333c14f0",
+        "crop": [
+          90,
+          1220,
+          740,
+          1590
+        ],
+        "boxes": 3
+      },
+      {
+        "source": "A12",
+        "source_sha256": "51d7b5a380255125c4b8c5def9b912f6180e2fa0fe486d402fcc1252a1c20136",
+        "crop": [
+          30,
+          680,
+          800,
+          890
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 4,
+    "caption": "Hình 5.4. Đối chiếu A07, A12 cho TC-PERM-01."
+  },
+  {
+    "case": "TC-PERM-02",
+    "file": "TC-PERM-02-01.png",
+    "title": "Đối chiếu A35, A37 cho TC-PERM-02",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1340,
+    "sources": [
+      {
+        "source": "A35",
+        "source_sha256": "23a1e417d5ef7d2b1e89051925c7ea847a98321f918bbd41b4f2e61b8e879cac",
+        "crop": [
+          40,
+          250,
+          790,
+          1030
+        ],
+        "boxes": 3
+      },
+      {
+        "source": "A37",
+        "source_sha256": "d0546f218b61a0492661771f37a42a4f7d104617014cbe478ceadaad83016b87",
+        "crop": [
+          40,
+          250,
+          790,
+          1140
+        ],
+        "boxes": 3
+      }
+    ],
+    "number": 5,
+    "caption": "Hình 5.5. Đối chiếu A35, A37 cho TC-PERM-02."
+  },
+  {
+    "case": "TC-PERM-02",
+    "file": "TC-PERM-02-02.png",
+    "title": "Đối chiếu A40 cho TC-PERM-02",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1146,
+    "sources": [
+      {
+        "source": "A40",
+        "source_sha256": "bd07076890d1f2e28481388abd18497d5080f30b6756a81165540d71df4a9329",
+        "crop": [
+          40,
+          160,
+          790,
+          800
+        ],
+        "boxes": 2
+      }
+    ],
+    "number": 6,
+    "caption": "Hình 5.6. Đối chiếu A40 cho TC-PERM-02."
+  },
+  {
+    "case": "TC-PERM-03",
+    "file": "TC-PERM-03-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-PERM-03",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 7,
+    "caption": "Hình 5.7. Sơ đồ điều kiện kiểm tra của TC-PERM-03."
+  },
+  {
+    "case": "TC-PERM-04",
+    "file": "TC-PERM-04-01.png",
+    "title": "Đối chiếu A32 cho TC-PERM-04",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 950,
+    "sources": [
+      {
+        "source": "A32",
+        "source_sha256": "bced7e6f163959be240a29d71033f7d7f9e866fa39221ebc9945ba6900fb4399",
+        "crop": [
+          40,
+          680,
+          790,
+          1170
+        ],
+        "boxes": 2
+      }
+    ],
+    "number": 8,
+    "caption": "Hình 5.8. Đối chiếu A32 cho TC-PERM-04."
+  },
+  {
+    "case": "TC-PERM-05",
+    "file": "TC-PERM-05-01.png",
+    "title": "Đối chiếu A33, A34 cho TC-PERM-05",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1340,
+    "sources": [
+      {
+        "source": "A33",
+        "source_sha256": "9e99baeda5624ebe5b310780a6ffc402c6b793ba3a241d680a70abe540382eb7",
+        "crop": [
+          90,
+          520,
+          740,
+          1510
+        ],
+        "boxes": 2
+      },
+      {
+        "source": "A34",
+        "source_sha256": "7a5ac6469652ebd56607502b7c3ec9b1f5cde2dd0bf78fbc7b2d158426b7d99c",
+        "crop": [
+          0,
+          80,
+          828,
+          610
+        ],
+        "boxes": 2
+      }
+    ],
+    "number": 9,
+    "caption": "Hình 5.9. Đối chiếu A33, A34 cho TC-PERM-05."
+  },
+  {
+    "case": "TC-PERM-05",
+    "file": "TC-PERM-05-02.png",
+    "title": "Đối chiếu A36 cho TC-PERM-05",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1094,
+    "sources": [
+      {
+        "source": "A36",
+        "source_sha256": "720f5b22db3b60fcf3a6ede0bfd6be9ff37a15898fbf704f6f0de6ddeb269a8e",
+        "crop": [
+          90,
+          650,
+          740,
+          1170
+        ],
+        "boxes": 2
+      }
+    ],
+    "number": 10,
+    "caption": "Hình 5.10. Đối chiếu A36 cho TC-PERM-05."
+  },
+  {
+    "case": "TC-SCAN-01",
+    "file": "TC-SCAN-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 11,
+    "caption": "Hình 5.11. Sơ đồ điều kiện kiểm tra của TC-SCAN-01."
+  },
+  {
+    "case": "TC-SCAN-02",
+    "file": "TC-SCAN-02-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-02",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 12,
+    "caption": "Hình 5.12. Sơ đồ điều kiện kiểm tra của TC-SCAN-02."
+  },
+  {
+    "case": "TC-SCAN-03",
+    "file": "TC-SCAN-03-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-03",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 13,
+    "caption": "Hình 5.13. Sơ đồ điều kiện kiểm tra của TC-SCAN-03."
+  },
+  {
+    "case": "TC-SCAN-04",
+    "file": "TC-SCAN-04-01.png",
+    "title": "Đối chiếu A08, A09 cho TC-SCAN-04",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1232,
+    "sources": [
+      {
+        "source": "A08",
+        "source_sha256": "06d852233101bd4fb17ec534a5d177fdf8df469e8347e12c44278c14c1361d04",
+        "crop": [
+          30,
+          725,
+          800,
+          1450
+        ],
+        "boxes": 2
+      },
+      {
+        "source": "A09",
+        "source_sha256": "f59fb565b61bc9eb6cc7c2b93c6b56116d9b3cae2a6c85ea8ae2b159e6095cda",
+        "crop": [
+          30,
+          725,
+          800,
+          1450
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 14,
+    "caption": "Hình 5.14. Đối chiếu A08, A09 cho TC-SCAN-04."
+  },
+  {
+    "case": "TC-SCAN-04",
+    "file": "TC-SCAN-04-02.png",
+    "title": "Đối chiếu A10, A11 cho TC-SCAN-04",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1250,
+    "sources": [
+      {
+        "source": "A10",
+        "source_sha256": "90bb5cb95aa6fdb783ccd89e8c7cd025763b4b82c712bac5d6d3230030b62de3",
+        "crop": [
+          30,
+          725,
+          800,
+          1450
+        ],
+        "boxes": 1
+      },
+      {
+        "source": "A11",
+        "source_sha256": "cd22bcdc4e0ac3dd39b4d985feef220134bd5504fd3a98a62c25925d3ab1c3da",
+        "crop": [
+          40,
+          70,
+          790,
+          790
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 15,
+    "caption": "Hình 5.15. Đối chiếu A10, A11 cho TC-SCAN-04."
+  },
+  {
+    "case": "TC-SCAN-05",
+    "file": "TC-SCAN-05-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-05",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 16,
+    "caption": "Hình 5.16. Sơ đồ điều kiện kiểm tra của TC-SCAN-05."
+  },
+  {
+    "case": "TC-SCAN-06",
+    "file": "TC-SCAN-06-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-06",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 17,
+    "caption": "Hình 5.17. Sơ đồ điều kiện kiểm tra của TC-SCAN-06."
+  },
+  {
+    "case": "TC-SCAN-07",
+    "file": "TC-SCAN-07-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-07",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 18,
+    "caption": "Hình 5.18. Sơ đồ điều kiện kiểm tra của TC-SCAN-07."
+  },
+  {
+    "case": "TC-LIB-01",
+    "file": "TC-LIB-01-01.png",
+    "title": "Đối chiếu A13, A14 cho TC-LIB-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1340,
+    "sources": [
+      {
+        "source": "A13",
+        "source_sha256": "0be4723d34b699d92eb759e113f06d69ab69f485d79ef17f62ab3bf6166e1e48",
+        "crop": [
+          30,
+          145,
+          800,
+          800
+        ],
+        "boxes": 1
+      },
+      {
+        "source": "A14",
+        "source_sha256": "60e320e2b0fc29fad32a839007121f2e1d9463f3301fca57b6ffeb6dac290231",
+        "crop": [
+          30,
+          145,
+          800,
+          1040
+        ],
+        "boxes": 2
+      }
+    ],
+    "number": 19,
+    "caption": "Hình 5.19. Đối chiếu A13, A14 cho TC-LIB-01."
+  },
+  {
+    "case": "TC-LIB-01",
+    "file": "TC-LIB-01-02.png",
+    "title": "Đối chiếu A21 cho TC-LIB-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 963,
+    "sources": [
+      {
+        "source": "A21",
+        "source_sha256": "6fae33ad6122e0a0020293a377bbb4ce5bd64c61116a3c5505472caf2acf2906",
+        "crop": [
+          40,
+          650,
+          790,
+          1150
+        ],
+        "boxes": 0
+      }
+    ],
+    "number": 20,
+    "caption": "Hình 5.20. Đối chiếu A21 cho TC-LIB-01."
+  },
+  {
+    "case": "TC-LIB-02",
+    "file": "TC-LIB-02-01.png",
+    "title": "Đối chiếu A15, A16 cho TC-LIB-02",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1045,
+    "sources": [
+      {
+        "source": "A15",
+        "source_sha256": "6044211fcc71553fcb9e88e55662c6351efc73cb35509b29073a327b2708dfb0",
+        "crop": [
+          35,
+          1030,
+          795,
+          1600
+        ],
+        "boxes": 1
+      },
+      {
+        "source": "A16",
+        "source_sha256": "858d9e15ceed40b4593e9544e71dd5958a51d0feb98fd8901c48a7183b503d12",
+        "crop": [
+          35,
+          1030,
+          795,
+          1600
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 21,
+    "caption": "Hình 5.21. Đối chiếu A15, A16 cho TC-LIB-02."
+  },
+  {
+    "case": "TC-LIB-02",
+    "file": "TC-LIB-02-02.png",
+    "title": "Đối chiếu A20 cho TC-LIB-02",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1340,
+    "sources": [
+      {
+        "source": "A20",
+        "source_sha256": "8f8b3f2a7c82a19f2e15e5448ce6ba4656cfedba1e169a814571ad9ca28c0f98",
+        "crop": [
+          35,
+          270,
+          795,
+          1185
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 22,
+    "caption": "Hình 5.22. Đối chiếu A20 cho TC-LIB-02."
+  },
+  {
+    "case": "TC-LIB-03",
+    "file": "TC-LIB-03-01.png",
+    "title": "Đối chiếu A23 cho TC-LIB-03",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1340,
+    "sources": [
+      {
+        "source": "A23",
+        "source_sha256": "b859b8ddb5d78c21ec69d01c83d0f1f3d6d81f2faa74f7d7d6e7309f92a389eb",
+        "crop": [
+          210,
+          235,
+          820,
+          1000
+        ],
+        "boxes": 3
+      }
+    ],
+    "number": 23,
+    "caption": "Hình 5.23. Đối chiếu A23 cho TC-LIB-03."
+  },
+  {
+    "case": "TC-FEAT-01",
+    "file": "TC-FEAT-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-FEAT-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 24,
+    "caption": "Hình 5.24. Sơ đồ điều kiện kiểm tra của TC-FEAT-01."
+  },
+  {
+    "case": "TC-FEAT-02",
+    "file": "TC-FEAT-02-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-FEAT-02",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 25,
+    "caption": "Hình 5.25. Sơ đồ điều kiện kiểm tra của TC-FEAT-02."
+  },
+  {
+    "case": "TC-FEAT-03",
+    "file": "TC-FEAT-03-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-FEAT-03",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 26,
+    "caption": "Hình 5.26. Sơ đồ điều kiện kiểm tra của TC-FEAT-03."
+  },
+  {
+    "case": "TC-GROUP-01",
+    "file": "TC-GROUP-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 27,
+    "caption": "Hình 5.27. Sơ đồ điều kiện kiểm tra của TC-GROUP-01."
+  },
+  {
+    "case": "TC-GROUP-02",
+    "file": "TC-GROUP-02-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-02",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 28,
+    "caption": "Hình 5.28. Sơ đồ điều kiện kiểm tra của TC-GROUP-02."
+  },
+  {
+    "case": "TC-GROUP-03",
+    "file": "TC-GROUP-03-01.png",
+    "title": "Đối chiếu A17, A18 cho TC-GROUP-03",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 852,
+    "sources": [
+      {
+        "source": "A17",
+        "source_sha256": "38c15bcefc5e6b3d0e2678ad2c0f28d93b9e037dff93bedbbb2480430c856756",
+        "crop": [
+          40,
+          940,
+          790,
+          1355
+        ],
+        "boxes": 1
+      },
+      {
+        "source": "A18",
+        "source_sha256": "09f28ca2038731243a10745bd24776f17e4bd0ae7e389e75032a0d1574cb74ac",
+        "crop": [
+          40,
+          940,
+          790,
+          1355
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 29,
+    "caption": "Hình 5.29. Đối chiếu A17, A18 cho TC-GROUP-03."
+  },
+  {
+    "case": "TC-GROUP-04",
+    "file": "TC-GROUP-04-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-04",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 30,
+    "caption": "Hình 5.30. Sơ đồ điều kiện kiểm tra của TC-GROUP-04."
+  },
+  {
+    "case": "TC-GROUP-05",
+    "file": "TC-GROUP-05-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-05",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 31,
+    "caption": "Hình 5.31. Sơ đồ điều kiện kiểm tra của TC-GROUP-05."
+  },
+  {
+    "case": "TC-GROUP-06",
+    "file": "TC-GROUP-06-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-06",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 32,
+    "caption": "Hình 5.32. Sơ đồ điều kiện kiểm tra của TC-GROUP-06."
+  },
+  {
+    "case": "TC-EXACT-01",
+    "file": "TC-EXACT-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-EXACT-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 33,
+    "caption": "Hình 5.33. Sơ đồ điều kiện kiểm tra của TC-EXACT-01."
+  },
+  {
+    "case": "TC-DELETE-01",
+    "file": "TC-DELETE-01-01.png",
+    "title": "Đối chiếu A19 cho TC-DELETE-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1340,
+    "sources": [
+      {
+        "source": "A19",
+        "source_sha256": "7821ad1ec862d189849dbac2b0bc86bc0fef3ff0332a38b6b0194e876eb30e23",
+        "crop": [
+          40,
+          810,
+          405,
+          1395
+        ],
+        "boxes": 2
+      }
+    ],
+    "number": 34,
+    "caption": "Hình 5.34. Đối chiếu A19 cho TC-DELETE-01."
+  },
+  {
+    "case": "TC-DELETE-02",
+    "file": "TC-DELETE-02-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-02",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 35,
+    "caption": "Hình 5.35. Sơ đồ điều kiện kiểm tra của TC-DELETE-02."
+  },
+  {
+    "case": "TC-DELETE-03",
+    "file": "TC-DELETE-03-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-03",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 36,
+    "caption": "Hình 5.36. Sơ đồ điều kiện kiểm tra của TC-DELETE-03."
+  },
+  {
+    "case": "TC-DELETE-04",
+    "file": "TC-DELETE-04-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-04",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 37,
+    "caption": "Hình 5.37. Sơ đồ điều kiện kiểm tra của TC-DELETE-04."
+  },
+  {
+    "case": "TC-DELETE-05",
+    "file": "TC-DELETE-05-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-05",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 38,
+    "caption": "Hình 5.38. Sơ đồ điều kiện kiểm tra của TC-DELETE-05."
+  },
+  {
+    "case": "TC-DELETE-06",
+    "file": "TC-DELETE-06-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-06",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 39,
+    "caption": "Hình 5.39. Sơ đồ điều kiện kiểm tra của TC-DELETE-06."
+  },
+  {
+    "case": "TC-TOOL-01",
+    "file": "TC-TOOL-01-01.png",
+    "title": "Đối chiếu A25, A26 cho TC-TOOL-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 780,
+    "sources": [
+      {
+        "source": "A25",
+        "source_sha256": "3707f6124952950f8602c04cc850dd76cc7db1bf31ce3c679945d98dafeadfff",
+        "crop": [
+          35,
+          1380,
+          670,
+          1600
+        ],
+        "boxes": 1
+      },
+      {
+        "source": "A26",
+        "source_sha256": "0487f1833d9043c1b7673ca9e326a0945e4effc93be67e2a9786f5354b8e6ae1",
+        "crop": [
+          30,
+          140,
+          800,
+          510
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 40,
+    "caption": "Hình 5.40. Đối chiếu A25, A26 cho TC-TOOL-01."
+  },
+  {
+    "case": "TC-TOOL-01",
+    "file": "TC-TOOL-01-02.png",
+    "title": "Đối chiếu A38 cho TC-TOOL-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1161,
+    "sources": [
+      {
+        "source": "A38",
+        "source_sha256": "26a60d6ce94649c4479e3fb4ae1e970c70342b491ad5e904f9a533a4a6de4999",
+        "crop": [
+          35,
+          260,
+          795,
+          920
+        ],
+        "boxes": 3
+      }
+    ],
+    "number": 41,
+    "caption": "Hình 5.41. Đối chiếu A38 cho TC-TOOL-01."
+  },
+  {
+    "case": "TC-TOOL-02",
+    "file": "TC-TOOL-02-01.png",
+    "title": "Đối chiếu A27, A39 cho TC-TOOL-02",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1257,
+    "sources": [
+      {
+        "source": "A27",
+        "source_sha256": "f55e47cf33641bf9500500b34229a564cc03e1da3b26463f710f180436f9c0d0",
+        "crop": [
+          30,
+          140,
+          800,
+          510
+        ],
+        "boxes": 1
+      },
+      {
+        "source": "A39",
+        "source_sha256": "fe76eb04341341b873676319eb1f325f99bf4f6511191fb5fe2b6c6a7584bf1e",
+        "crop": [
+          35,
+          195,
+          795,
+          930
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 42,
+    "caption": "Hình 5.42. Đối chiếu A27, A39 cho TC-TOOL-02."
+  },
+  {
+    "case": "TC-TOOL-02",
+    "file": "TC-TOOL-02-02.png",
+    "title": "Đối chiếu A39 cho TC-TOOL-02",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 819,
+    "sources": [
+      {
+        "source": "A39",
+        "source_sha256": "fe76eb04341341b873676319eb1f325f99bf4f6511191fb5fe2b6c6a7584bf1e",
+        "crop": [
+          35,
+          940,
+          795,
+          1335
+        ],
+        "boxes": 2
+      }
+    ],
+    "number": 43,
+    "caption": "Hình 5.43. Đối chiếu A39 cho TC-TOOL-02."
+  },
+  {
+    "case": "TC-REPORT-01",
+    "file": "TC-REPORT-01-01.png",
+    "title": "Đối chiếu A29, A31 cho TC-REPORT-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 922,
+    "sources": [
+      {
+        "source": "A29",
+        "source_sha256": "ccf1485928695a6d16f942e9dd3688408979e9b4692382b869c830ad5d1a6269",
+        "crop": [
+          35,
+          690,
+          795,
+          1165
+        ],
+        "boxes": 0
+      },
+      {
+        "source": "A31",
+        "source_sha256": "ccf1485928695a6d16f942e9dd3688408979e9b4692382b869c830ad5d1a6269",
+        "crop": [
+          35,
+          1290,
+          795,
+          1535
+        ],
+        "boxes": 2
+      }
+    ],
+    "number": 44,
+    "caption": "Hình 5.44. Đối chiếu A29, A31 cho TC-REPORT-01."
+  },
+  {
+    "case": "TC-SET-01",
+    "file": "TC-SET-01-01.png",
+    "title": "Đối chiếu A22, A22 cho TC-SET-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1048,
+    "sources": [
+      {
+        "source": "A22",
+        "source_sha256": "e6e0dc1f8ee19d0874e7006a8de66f929c7bae4dda83136307f45659c7a20174",
+        "crop": [
+          40,
+          0,
+          790,
+          565
+        ],
+        "boxes": 0
+      },
+      {
+        "source": "A22",
+        "source_sha256": "e6e0dc1f8ee19d0874e7006a8de66f929c7bae4dda83136307f45659c7a20174",
+        "crop": [
+          40,
+          620,
+          790,
+          1140
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 45,
+    "caption": "Hình 5.45. Đối chiếu A22, A22 cho TC-SET-01."
+  },
+  {
+    "case": "TC-RESTORE-01",
+    "file": "TC-RESTORE-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-RESTORE-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 46,
+    "caption": "Hình 5.46. Sơ đồ điều kiện kiểm tra của TC-RESTORE-01."
+  },
+  {
+    "case": "TC-RESTORE-02",
+    "file": "TC-RESTORE-02-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-RESTORE-02",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 47,
+    "caption": "Hình 5.47. Sơ đồ điều kiện kiểm tra của TC-RESTORE-02."
+  },
+  {
+    "case": "TC-CACHE-01",
+    "file": "TC-CACHE-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-CACHE-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 48,
+    "caption": "Hình 5.48. Sơ đồ điều kiện kiểm tra của TC-CACHE-01."
+  },
+  {
+    "case": "TC-CACHE-02",
+    "file": "TC-CACHE-02-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-CACHE-02",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 49,
+    "caption": "Hình 5.49. Sơ đồ điều kiện kiểm tra của TC-CACHE-02."
+  },
+  {
+    "case": "TC-CACHE-03",
+    "file": "TC-CACHE-03-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-CACHE-03",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 50,
+    "caption": "Hình 5.50. Sơ đồ điều kiện kiểm tra của TC-CACHE-03."
+  },
+  {
+    "case": "TC-ALBUM-01",
+    "file": "TC-ALBUM-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-ALBUM-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 51,
+    "caption": "Hình 5.51. Sơ đồ điều kiện kiểm tra của TC-ALBUM-01."
+  },
+  {
+    "case": "TC-ALBUM-02",
+    "file": "TC-ALBUM-02-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-ALBUM-02",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 52,
+    "caption": "Hình 5.52. Sơ đồ điều kiện kiểm tra của TC-ALBUM-02."
+  },
+  {
+    "case": "TC-ALBUM-03",
+    "file": "TC-ALBUM-03-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-ALBUM-03",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 53,
+    "caption": "Hình 5.53. Sơ đồ điều kiện kiểm tra của TC-ALBUM-03."
+  },
+  {
+    "case": "TC-UI-01",
+    "file": "TC-UI-01-01.png",
+    "title": "Đối chiếu A24 cho TC-UI-01",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 1200,
+    "sources": [
+      {
+        "source": "A24",
+        "source_sha256": "7d65889e4fd7d6d20504b563b15a7863878063af5fce6c4c0c89995dc561ed5a",
+        "crop": [
+          30,
+          140,
+          800,
+          840
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 54,
+    "caption": "Hình 5.54. Đối chiếu A24 cho TC-UI-01."
+  },
+  {
+    "case": "TC-UI-02",
+    "file": "TC-UI-02-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-UI-02",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 55,
+    "caption": "Hình 5.55. Sơ đồ điều kiện kiểm tra của TC-UI-02."
+  },
+  {
+    "case": "TC-UI-03",
+    "file": "TC-UI-03-01.png",
+    "title": "Đối chiếu A28, A30 cho TC-UI-03",
+    "kind": "ảnh chụp thực tế, trích vùng",
+    "width": 2200,
+    "height": 925,
+    "sources": [
+      {
+        "source": "A28",
+        "source_sha256": "79d5fdf0514f7a70e2ff22f675b6ccfdd88a9b9fe6304d61982967c8528b4a2a",
+        "crop": [
+          20,
+          130,
+          800,
+          620
+        ],
+        "boxes": 1
+      },
+      {
+        "source": "A30",
+        "source_sha256": "79d5fdf0514f7a70e2ff22f675b6ccfdd88a9b9fe6304d61982967c8528b4a2a",
+        "crop": [
+          20,
+          130,
+          800,
+          620
+        ],
+        "boxes": 1
+      }
+    ],
+    "number": 56,
+    "caption": "Hình 5.56. Đối chiếu A28, A30 cho TC-UI-03."
+  },
+  {
+    "case": "TC-LIFE-01",
+    "file": "TC-LIFE-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-LIFE-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 57,
+    "caption": "Hình 5.57. Sơ đồ điều kiện kiểm tra của TC-LIFE-01."
+  },
+  {
+    "case": "TC-DATA-01",
+    "file": "TC-DATA-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-DATA-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 58,
+    "caption": "Hình 5.58. Sơ đồ điều kiện kiểm tra của TC-DATA-01."
+  },
+  {
+    "case": "TC-PERF-01",
+    "file": "TC-PERF-01-01.png",
+    "title": "Sơ đồ điều kiện kiểm tra của TC-PERF-01",
+    "kind": "sơ đồ đặc tả, chưa thực thi",
+    "width": 2200,
+    "height": 900,
+    "sources": [],
+    "number": 59,
+    "caption": "Hình 5.59. Sơ đồ điều kiện kiểm tra của TC-PERF-01."
+  }
+]

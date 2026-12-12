@@ -1,0 +1,3256 @@
+[
+  {
+    "id": "TC-INTRO-01",
+    "title": "Khởi động và giới thiệu",
+    "context": "Người dùng lần đầu chưa biết Cleanify có thể làm gì và cần đi từ màn chào vào trang chủ.",
+    "pre": "Bản thử có thể đưa về trạng thái chưa hoàn tất giới thiệu; không cần thay đổi thư viện ảnh.",
+    "steps": [
+      "Mở Cleanify, chờ các khung hình chuyển cảnh kết thúc.",
+      "Ở trang giới thiệu thứ nhất chọn Tiếp tục; ở trang thứ hai thử Quay lại rồi Tiếp tục.",
+      "Trong lần chạy riêng, chọn Bỏ qua; ở lần khác đi hết ba trang và chọn Bắt đầu.",
+      "Đóng mở lại rồi dùng Xem lại giới thiệu trong Cài đặt nếu cần kiểm nhánh xem lại."
+    ],
+    "expected": "Chuyển trang đúng thứ tự, không mở chồng nhiều màn. Cả Bỏ qua và Bắt đầu đều dẫn đến trang chủ hợp lệ; xem lại giới thiệu không xóa kết quả quét hoặc ảnh nguồn.",
+    "evidence": "Ảnh trước/sau, tập ID hoặc tệp kết quả của từng nhánh; ghi riêng điều kiện và kết quả quan sát.",
+    "mode": "Thiết bị thử; dùng dữ liệu giả ở ranh giới dọn",
+    "priority": "Vừa",
+    "checks": [
+      "Không coi hình chuyển cảnh là nút bấm.",
+      "Đọc đúng nội dung từng trang và thứ tự chấm chỉ trang.",
+      "Mỗi nhánh kết thúc ở trang chủ; không làm mất dữ liệu.",
+      "Ghi riêng hành vi lần mở sau và nhánh xem lại."
+    ],
+    "shots": [
+      [
+        1,
+        null
+      ],
+      [
+        2,
+        null
+      ],
+      [
+        3,
+        [
+          0,
+          930,
+          828,
+          1720
+        ]
+      ],
+      [
+        4,
+        [
+          0,
+          930,
+          828,
+          1720
+        ]
+      ],
+      [
+        5,
+        [
+          0,
+          930,
+          828,
+          1720
+        ]
+      ],
+      [
+        6,
+        [
+          25,
+          150,
+          805,
+          815
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A01–A02 là khung chuyển cảnh, không có điều khiển để chạm. A03–A05 có ba trang giới thiệu với Tiếp tục, Quay lại, Bỏ qua và Bắt đầu theo từng trang; A06 là trang chủ. Các ảnh rời chưa xác nhận đường Bỏ qua hoặc hành vi ở lần mở sau.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-INTRO-01",
+        "file": "TC-INTRO-01-01.png",
+        "title": "Đối chiếu A01, A02 cho TC-INTRO-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1340,
+        "sources": [
+          {
+            "source": "A01",
+            "source_sha256": "049486febe23e192fc32d5b86f8bb2b34b84ab4e358c609c78cb8f7a2515d40f",
+            "crop": [
+              0,
+              0,
+              828,
+              1792
+            ],
+            "boxes": 0
+          },
+          {
+            "source": "A02",
+            "source_sha256": "bfab62400720b388ffe7a304eb0c5919cecf94c5a3da739a82b1b429c0333dcb",
+            "crop": [
+              0,
+              0,
+              828,
+              1792
+            ],
+            "boxes": 0
+          }
+        ],
+        "number": 1,
+        "caption": "Hình 5.1. Đối chiếu A01, A02 cho TC-INTRO-01."
+      },
+      {
+        "case": "TC-INTRO-01",
+        "file": "TC-INTRO-01-02.png",
+        "title": "Đối chiếu A03, A04 cho TC-INTRO-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1245,
+        "sources": [
+          {
+            "source": "A03",
+            "source_sha256": "ba20c1004eefeea991160a55dd3f71a287f4f36c6e404640be1c1bf3ecb4031b",
+            "crop": [
+              0,
+              930,
+              828,
+              1720
+            ],
+            "boxes": 1
+          },
+          {
+            "source": "A04",
+            "source_sha256": "8c021ff561d8c89f6ff7e5837ba116587ab990b76c8271a8cc19a93a4e52c1c8",
+            "crop": [
+              0,
+              930,
+              828,
+              1720
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 2,
+        "caption": "Hình 5.2. Đối chiếu A03, A04 cho TC-INTRO-01."
+      },
+      {
+        "case": "TC-INTRO-01",
+        "file": "TC-INTRO-01-03.png",
+        "title": "Đối chiếu A05, A06 cho TC-INTRO-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1245,
+        "sources": [
+          {
+            "source": "A05",
+            "source_sha256": "e403fed8852e926a2d09d1f5213886cd03e4ff4f880a9cb597305ccd2e951e10",
+            "crop": [
+              0,
+              930,
+              828,
+              1720
+            ],
+            "boxes": 1
+          },
+          {
+            "source": "A06",
+            "source_sha256": "d18d8fdbc94a831fc36f931d0002ed7c9903e6740bee033d0aa65644cb16c045",
+            "crop": [
+              25,
+              150,
+              805,
+              815
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 3,
+        "caption": "Hình 5.3. Đối chiếu A05, A06 cho TC-INTRO-01."
+      }
+    ],
+    "figure_numbers": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "group": "Quyền truy cập thư viện",
+    "id": "TC-PERM-01",
+    "title": "Người dùng từ chối quyền trong lần sử dụng đầu",
+    "context": "Người dùng muốn xem thử ứng dụng nhưng chưa đồng ý cho truy cập ảnh. Đây là tình huống bình thường và không được làm ứng dụng rơi vào vòng chờ.",
+    "pre": "Cài mới hoặc đặt lại quyền; thư viện thử có 20 ảnh; chưa có phiên quét cũ.",
+    "steps": [
+      "Mở Cleanify và chọn bắt đầu quét.",
+      "Từ chối trong hộp thoại quyền của hệ điều hành.",
+      "Quan sát màn hình rồi nhấn bắt đầu thêm một lần.",
+      "Mở hướng dẫn cài đặt quyền, quay lại ứng dụng nhưng chưa cấp quyền."
+    ],
+    "expected": "Có thông báo phù hợp; không crash hoặc báo quét thành công; không tạo nhóm giả. Mỗi lần thao tác phải kết thúc trạng thái chờ hợp lý và không phát sinh phiên phân tích ngoài phạm vi được phép.",
+    "evidence": "Ảnh chụp trạng thái quyền và lỗi; trạng thái pha quét; nhật ký xác nhận không đi vào suy luận khi không có quyền.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi trạng thái quyền trước khi xin; chỉ một yêu cầu quyền được mở.",
+      "Hệ điều hành trả từ chối; không có kết quả quét mới giả.",
+      "Trạng thái chờ kết thúc; lần bấm sau có phản hồi phù hợp.",
+      "Quyền vẫn bị từ chối; ứng dụng không dùng dữ liệu cũ như quyền mới."
+    ],
+    "shots": [
+      [
+        7,
+        [
+          90,
+          1220,
+          740,
+          1590
+        ]
+      ],
+      [
+        12,
+        [
+          30,
+          680,
+          800,
+          890
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A07 hiển thị ba lựa chọn quyền, trong đó có Từ chối. A12 cho thấy lời nhắc cấp quyền trong Cài đặt. Chưa có video nối hai trạng thái hoặc log để khẳng định đã chặn suy luận sau từ chối.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-PERM-01",
+        "file": "TC-PERM-01-01.png",
+        "title": "Đối chiếu A07, A12 cho TC-PERM-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 867,
+        "sources": [
+          {
+            "source": "A07",
+            "source_sha256": "eaf25d8d4627d4d16630e3b181c4b008175cf0850f6c43ec9dc6924f333c14f0",
+            "crop": [
+              90,
+              1220,
+              740,
+              1590
+            ],
+            "boxes": 3
+          },
+          {
+            "source": "A12",
+            "source_sha256": "51d7b5a380255125c4b8c5def9b912f6180e2fa0fe486d402fcc1252a1c20136",
+            "crop": [
+              30,
+              680,
+              800,
+              890
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 4,
+        "caption": "Hình 5.4. Đối chiếu A07, A12 cho TC-PERM-01."
+      }
+    ],
+    "figure_numbers": [
+      4
+    ]
+  },
+  {
+    "group": "Quyền truy cập thư viện",
+    "id": "TC-PERM-02",
+    "title": "Quét tập ảnh được cấp quyền giới hạn",
+    "context": "Người dùng chỉ cho phép truy cập một số ảnh riêng lẻ và sau đó thay đổi lựa chọn trong cài đặt hệ thống.",
+    "pre": "Thiết bị có hỗ trợ quyền giới hạn; thư viện thử 50 ảnh; lần đầu chỉ chọn 8 ảnh và ghi rõ ID được phép.",
+    "steps": [
+      "Cấp quyền giới hạn cho 8 ảnh và bắt đầu quét.",
+      "Đối chiếu số lượng và các ảnh xuất hiện trong kết quả.",
+      "Mở cài đặt hệ thống, thêm 3 ảnh vào tập cho phép.",
+      "Quay lại, thực hiện quét mới và đối chiếu với tập 11 ảnh."
+    ],
+    "expected": "Kết quả chỉ có ý nghĩa với tập được cấp quyền; không nói đã quét toàn bộ 50 ảnh. Phiên mới nhận đúng phạm vi mới; không xuất hiện ảnh ngoài quyền. Nếu hệ điều hành trả dữ liệu khác dự kiến, ghi lại tập ID thực thay vì chỉ so số lượng.",
+    "evidence": "Manifest tập quyền trước/sau, số ảnh đầu vào và danh sách ID kết quả.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Tập ID đầu vào đúng 8 mục được phép, không phải 50 mục.",
+      "Mỗi ID kết quả nằm trong tập quyền, không chỉ tổng số bằng 8.",
+      "Lưu danh sách trước/sau để biết chính xác 3 ID được thêm.",
+      "Phiên mới xét đúng 11 ID thực được phép; ghi rõ mọi ảnh lỗi."
+    ],
+    "shots": [
+      [
+        35,
+        [
+          40,
+          250,
+          790,
+          1030
+        ]
+      ],
+      [
+        37,
+        [
+          40,
+          250,
+          790,
+          1140
+        ]
+      ],
+      [
+        40,
+        [
+          40,
+          160,
+          790,
+          800
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A35 có dấu chọn Truy cập giới hạn; A37 nêu rõ phạm vi và ghi 9 ảnh đang phân tích, 67%, 4 bản trùng; A40 ghi 9 ảnh đã quét và 5 bản trùng, có ảnh được bảo vệ. Bộ ảnh không có manifest để xác nhận từng ID hoặc bảo đảm ba màn cùng một phiên thử.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-PERM-02",
+        "file": "TC-PERM-02-01.png",
+        "title": "Đối chiếu A35, A37 cho TC-PERM-02",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1340,
+        "sources": [
+          {
+            "source": "A35",
+            "source_sha256": "23a1e417d5ef7d2b1e89051925c7ea847a98321f918bbd41b4f2e61b8e879cac",
+            "crop": [
+              40,
+              250,
+              790,
+              1030
+            ],
+            "boxes": 3
+          },
+          {
+            "source": "A37",
+            "source_sha256": "d0546f218b61a0492661771f37a42a4f7d104617014cbe478ceadaad83016b87",
+            "crop": [
+              40,
+              250,
+              790,
+              1140
+            ],
+            "boxes": 3
+          }
+        ],
+        "number": 5,
+        "caption": "Hình 5.5. Đối chiếu A35, A37 cho TC-PERM-02."
+      },
+      {
+        "case": "TC-PERM-02",
+        "file": "TC-PERM-02-02.png",
+        "title": "Đối chiếu A40 cho TC-PERM-02",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1146,
+        "sources": [
+          {
+            "source": "A40",
+            "source_sha256": "bd07076890d1f2e28481388abd18497d5080f30b6756a81165540d71df4a9329",
+            "crop": [
+              40,
+              160,
+              790,
+              800
+            ],
+            "boxes": 2
+          }
+        ],
+        "number": 6,
+        "caption": "Hình 5.6. Đối chiếu A40 cho TC-PERM-02."
+      }
+    ],
+    "figure_numbers": [
+      5,
+      6
+    ]
+  },
+  {
+    "group": "Quyền truy cập thư viện",
+    "id": "TC-PERM-03",
+    "title": "Thu hồi quyền sau khi đã có kết quả",
+    "context": "Người dùng quét xong rồi tắt quyền ảnh trong cài đặt, nhưng Cleanify còn giữ kết quả gần nhất.",
+    "pre": "Có snapshot chứa nhóm ảnh thử; quyền truy cập ban đầu đầy đủ.",
+    "steps": [
+      "Quét và lưu kết quả của thư viện thử.",
+      "Chuyển sang cài đặt hệ thống và thu hồi quyền.",
+      "Mở lại Cleanify, thử vào một nhóm cũ và mở ảnh.",
+      "Thử bắt đầu phiên mới rồi cấp quyền lại."
+    ],
+    "expected": "Không crash hoặc mở nhầm ảnh. Ứng dụng phải thể hiện tài nguyên không còn truy cập được và không dùng snapshot để khẳng định quyền hiện tại. Sau cấp lại, người dùng có thể đi vào một phiên quét hợp lệ.",
+    "evidence": "Video thao tác, ảnh màn hình sau thu hồi và log lỗi truy cập đã loại thông tin riêng tư.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Lưu ID phiên và bộ nhóm trước khi đổi quyền.",
+      "Đọc lại quyền từ hệ điều hành, không chỉ trạng thái lưu cũ.",
+      "Không mở nhầm ảnh khác; trạng thái không truy cập được được xử lý.",
+      "Chỉ khởi tạo phiên khi quyền hợp lệ; không giữ lỗi cũ vô thời hạn."
+    ],
+    "shots": [],
+    "diagram": [
+      "Kết quả đã lưu: A, B, C",
+      "Thu hồi quyền trong Cài đặt",
+      "Kiểm lại quyền; không mở nhầm ảnh"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-PERM-03",
+        "file": "TC-PERM-03-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-PERM-03",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 7,
+        "caption": "Hình 5.7. Sơ đồ điều kiện kiểm tra của TC-PERM-03."
+      }
+    ],
+    "figure_numbers": [
+      7
+    ]
+  },
+  {
+    "group": "Quyền truy cập thư viện",
+    "id": "TC-PERM-04",
+    "title": "Cấp quyền lại sau khi từ chối",
+    "context": "Người dùng thay đổi quyết định sau khi đọc hướng dẫn và quay lại ứng dụng để quét.",
+    "pre": "Đang ở trạng thái bị từ chối; thư viện có 20 ảnh hợp lệ.",
+    "steps": [
+      "Gọi chức năng hướng dẫn mở cài đặt từ Cleanify nếu có.",
+      "Cấp quyền ảnh trong cài đặt hệ thống.",
+      "Quay lại ứng dụng và bắt đầu quét.",
+      "Thực hiện thêm một lần quay lại màn chủ rồi mở tiến trình."
+    ],
+    "expected": "Không yêu cầu khởi động lại vô lý nếu luồng hỗ trợ làm mới quyền. Tác vụ đi từ trạng thái lỗi sang phiên hợp lệ; không giữ thông báo lỗi cũ hoặc tạo hai phiên cùng lúc.",
+    "evidence": "Chuỗi trạng thái trước/sau và số lần khởi tạo dịch vụ suy luận.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Nút cài đặt dẫn đúng phạm vi cấu hình ứng dụng.",
+      "Ghi quyền mà hệ điều hành thực sự chấp nhận.",
+      "Có phiên mới với đầu vào được phép, không trùng phiên.",
+      "Quay lại màn tiến trình vẫn cùng dịch vụ và ID phiên."
+    ],
+    "shots": [
+      [
+        32,
+        [
+          40,
+          680,
+          790,
+          1170
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A32 có thông báo cần quyền đọc ảnh cùng hai nút Cấp quyền và Mở Cài đặt. Đây là bằng chứng vị trí thao tác; chưa có chuỗi trạng thái chứng minh cấp lại thành công mà không khởi động lại.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-PERM-04",
+        "file": "TC-PERM-04-01.png",
+        "title": "Đối chiếu A32 cho TC-PERM-04",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 950,
+        "sources": [
+          {
+            "source": "A32",
+            "source_sha256": "bced7e6f163959be240a29d71033f7d7f9e866fa39221ebc9945ba6900fb4399",
+            "crop": [
+              40,
+              680,
+              790,
+              1170
+            ],
+            "boxes": 2
+          }
+        ],
+        "number": 8,
+        "caption": "Hình 5.8. Đối chiếu A32 cho TC-PERM-04."
+      }
+    ],
+    "figure_numbers": [
+      8
+    ]
+  },
+  {
+    "id": "TC-PERM-05",
+    "title": "Chọn thêm ảnh, giữ phạm vi cũ và yêu cầu quyền đầy đủ",
+    "context": "Người dùng đã cấp quyền giới hạn và muốn thay đổi phạm vi mà ứng dụng có thể đọc.",
+    "pre": "Thiết bị hỗ trợ quyền giới hạn; lập danh sách ID đang cho phép trước khi thử; mỗi nhánh được khởi đầu lại riêng.",
+    "steps": [
+      "Mở quản lý quyền; ở hộp thoại chọn Giữ lựa chọn hiện tại rồi kiểm lại danh sách được phép.",
+      "Mở lại và chọn Chọn thêm ảnh; đánh dấu ảnh thử trong bộ chọn, xác nhận bằng dấu tích.",
+      "Lặp lại bằng thao tác đóng bộ chọn hoặc Hủy để kiểm nhánh không chấp nhận thay đổi.",
+      "Trong lần riêng yêu cầu truy cập đầy đủ; ghi lựa chọn đồng ý hoặc hủy và phạm vi hệ điều hành trả về."
+    ],
+    "expected": "Giữ lựa chọn hiện tại không tự thêm ảnh. Thêm ảnh chỉ có hiệu lực theo kết quả hệ điều hành; đóng hoặc hủy không được xem là đồng ý cấp đầy đủ. Sau khi quay về, kết quả mới phải phản ánh đúng phạm vi thực tế.",
+    "evidence": "Ảnh trước/sau, tập ID hoặc tệp kết quả của từng nhánh; ghi riêng điều kiện và kết quả quan sát.",
+    "mode": "Thiết bị thử; dùng dữ liệu giả ở ranh giới dọn",
+    "priority": "Cao",
+    "checks": [
+      "Tập ID trước/sau nhánh giữ nguyên phải bằng nhau.",
+      "Ghi chính xác ảnh nào thêm, không chỉ tổng mục trên hệ thống.",
+      "Hủy/đóng không được tính là cấp mới thành công.",
+      "Đối chiếu quyền thực trả về và tập đầu vào phiên mới."
+    ],
+    "shots": [
+      [
+        33,
+        [
+          90,
+          520,
+          740,
+          1510
+        ]
+      ],
+      [
+        34,
+        [
+          0,
+          80,
+          828,
+          610
+        ]
+      ],
+      [
+        36,
+        [
+          90,
+          650,
+          740,
+          1170
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A33 có lựa chọn Cho phép truy cập đầy đủ và Hủy; A34 là bộ chọn ảnh của hệ điều hành; A36 có Chọn thêm ảnh và Giữ lựa chọn hiện tại. Số 517/518 ảnh trên màn hệ thống không phải số ảnh app đã phân tích.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-PERM-05",
+        "file": "TC-PERM-05-01.png",
+        "title": "Đối chiếu A33, A34 cho TC-PERM-05",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1340,
+        "sources": [
+          {
+            "source": "A33",
+            "source_sha256": "9e99baeda5624ebe5b310780a6ffc402c6b793ba3a241d680a70abe540382eb7",
+            "crop": [
+              90,
+              520,
+              740,
+              1510
+            ],
+            "boxes": 2
+          },
+          {
+            "source": "A34",
+            "source_sha256": "7a5ac6469652ebd56607502b7c3ec9b1f5cde2dd0bf78fbc7b2d158426b7d99c",
+            "crop": [
+              0,
+              80,
+              828,
+              610
+            ],
+            "boxes": 2
+          }
+        ],
+        "number": 9,
+        "caption": "Hình 5.9. Đối chiếu A33, A34 cho TC-PERM-05."
+      },
+      {
+        "case": "TC-PERM-05",
+        "file": "TC-PERM-05-02.png",
+        "title": "Đối chiếu A36 cho TC-PERM-05",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1094,
+        "sources": [
+          {
+            "source": "A36",
+            "source_sha256": "720f5b22db3b60fcf3a6ede0bfd6be9ff37a15898fbf704f6f0de6ddeb269a8e",
+            "crop": [
+              90,
+              650,
+              740,
+              1170
+            ],
+            "boxes": 2
+          }
+        ],
+        "number": 10,
+        "caption": "Hình 5.10. Đối chiếu A36 cho TC-PERM-05."
+      }
+    ],
+    "figure_numbers": [
+      9,
+      10
+    ]
+  },
+  {
+    "group": "Quét và điều khiển phiên",
+    "id": "TC-SCAN-01",
+    "title": "Thư viện rỗng và thư viện chỉ có một ảnh",
+    "context": "Ứng dụng được sử dụng trên máy mới hoặc trong phạm vi quyền rất nhỏ.",
+    "pre": "Hai fixture độc lập: 0 ảnh và 1 ảnh hợp lệ; làm sạch snapshot trước mỗi lần.",
+    "steps": [
+      "Chạy quét trên tập không có ảnh.",
+      "Quan sát trạng thái kết thúc và khả năng quay lại.",
+      "Chuyển sang tập một ảnh rồi quét lại.",
+      "Mở kết quả, kiểm tra số ảnh và số nhóm."
+    ],
+    "expected": "Tập rỗng không gây chờ vô hạn. Tập một ảnh không tạo nhóm có từ hai phần tử; không nhầm trạng thái không có nhóm với lỗi mô hình. Mọi số liệu phải thống nhất với tập tương ứng.",
+    "evidence": "Ảnh màn hình kết thúc hai trường hợp; các bộ đếm và nhóm nhận được.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "0 ảnh không gây chia cho 0 hoặc chờ không kết thúc.",
+      "Có trạng thái kết thúc và đường thao tác tiếp.",
+      "1 ảnh được ghi nhận đúng theo khả năng đọc.",
+      "Không có nhóm từ hai thành viên hoặc bản thừa giả."
+    ],
+    "shots": [],
+    "diagram": [
+      "Lần 1: 0 ảnh; lần 2: 1 ảnh",
+      "Quét từng tập độc lập",
+      "Kết thúc; không tạo nhóm giả"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-SCAN-01",
+        "file": "TC-SCAN-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 11,
+        "caption": "Hình 5.11. Sơ đồ điều kiện kiểm tra của TC-SCAN-01."
+      }
+    ],
+    "figure_numbers": [
+      11
+    ]
+  },
+  {
+    "group": "Quét và điều khiển phiên",
+    "id": "TC-SCAN-02",
+    "title": "Thư viện đúng giới hạn và vượt giới hạn",
+    "context": "Người dùng có nhiều ảnh và cần biết ứng dụng có rà soát đầy đủ hay không.",
+    "pre": "Hai tập 2.000 và 2.001 ảnh trong phạm vi được cấp quyền; manifest độc lập.",
+    "steps": [
+      "Quét tập 2.000 ảnh, theo dõi số ảnh thành công và lỗi.",
+      "Lưu thông tin kết thúc của tập đúng giới hạn.",
+      "Chuyển sang tập 2.001 ảnh và yêu cầu quét.",
+      "Đọc thông báo, kiểm xem mô hình và tiến trình có tiếp tục ngoài thiết kế hay không."
+    ],
+    "expected": "Đầu vào 2.000 ảnh được xử lý theo phạm vi hiện tại; nếu có ảnh lỗi phải được ghi nhận. Với 2.001 ảnh, ứng dụng thông báo vượt giới hạn, không âm thầm lấy 2.000 ảnh rồi trình bày đã quét toàn bộ.",
+    "evidence": "Số lượng hệ điều hành trả về, thông báo giới hạn, số ảnh thực sự phân tích; thời điểm tạo phiên mô hình.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Đối chiếu đủ 2.000 ID và phân biệt ảnh lỗi.",
+      "Ghi thông tin phiên, không chỉ ảnh bộ đếm phần trăm.",
+      "Đầu vào thực sự có 2.001 ID trong phạm vi quyền.",
+      "Có thông báo vượt giới hạn; không âm thầm báo quét toàn bộ."
+    ],
+    "shots": [],
+    "diagram": [
+      "Hai tập: 2.000 và 2.001 ảnh",
+      "Quét và ghi số ảnh thực nhận",
+      "Đúng giới hạn / thông báo vượt giới hạn"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-SCAN-02",
+        "file": "TC-SCAN-02-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-02",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 12,
+        "caption": "Hình 5.12. Sơ đồ điều kiện kiểm tra của TC-SCAN-02."
+      }
+    ],
+    "figure_numbers": [
+      12
+    ]
+  },
+  {
+    "group": "Quét và điều khiển phiên",
+    "id": "TC-SCAN-03",
+    "title": "Một ảnh không đọc được giữa lô ảnh hợp lệ",
+    "context": "Trong thư viện có ảnh hỏng hoặc tài nguyên mất ngay khi ứng dụng đang lấy dữ liệu.",
+    "pre": "Giả lập 9 asset A–I; cho E không trả thumbnail hoặc trả lỗi; các ảnh khác có đặc trưng nhận biết riêng.",
+    "steps": [
+      "Chạy phiên quét với E nằm giữa danh sách.",
+      "Ghi thứ tự asset và đặc trưng thành công.",
+      "Chờ kết thúc rồi mở các nhóm có ảnh sau E.",
+      "Đối chiếu ảnh hiển thị, ID và vector với manifest."
+    ],
+    "expected": "E được ghi nhận là không phân tích thành công; ảnh còn lại không bị ghép lệch đặc trưng. Kết quả đã có không mất vô lý và tiến trình hoàn tất không được diễn giải thành chín ảnh đều thành công.",
+    "evidence": "Mapping ID–feature, số lỗi và số thành công; báo cáo nhóm cuối.",
+    "mode": "Kiểm thử tích hợp bằng dữ liệu giả",
+    "priority": "Cao",
+    "checks": [
+      "Đặt lỗi đúng E, giữ thứ tự đầu vào để truy vết.",
+      "Vector thành công vẫn gắn đúng ID, không chỉ đúng số lượng.",
+      "Ảnh sau E không bị mất hoặc hiển thị thông tin của ảnh trước.",
+      "Tập thành công gồm 8 ID; E được ghi riêng là lỗi."
+    ],
+    "shots": [],
+    "diagram": [
+      "A B C D E F G H I; E lỗi",
+      "Đọc ảnh; E không có đặc trưng",
+      "F vẫn gắn vector F; không dịch vị trí"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-SCAN-03",
+        "file": "TC-SCAN-03-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-03",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 13,
+        "caption": "Hình 5.13. Sơ đồ điều kiện kiểm tra của TC-SCAN-03."
+      }
+    ],
+    "figure_numbers": [
+      13
+    ]
+  },
+  {
+    "group": "Quét và điều khiển phiên",
+    "id": "TC-SCAN-04",
+    "title": "Tạm dừng để xem ứng dụng khác rồi tiếp tục",
+    "context": "Người dùng muốn tạm ngừng tác vụ khi điện thoại đang xử lý nhiều ảnh.",
+    "pre": "Tập 100 ảnh chưa có cache; ghi batch size và trạng thái trước khi nhấn.",
+    "steps": [
+      "Bắt đầu quét, đợi một vài lô hoàn thành.",
+      "Nhấn tạm dừng và ghi thời điểm thao tác.",
+      "Đợi tác vụ đang chạy kết thúc theo ranh giới hỗ trợ; quan sát bộ đếm.",
+      "Nhấn tiếp tục, chờ hoàn tất rồi đối chiếu với lần quét liên tục cùng cấu hình."
+    ],
+    "expected": "Không kỳ vọng ngắt native tức thời; sau khi tạm dừng có hiệu lực, không phát sinh công việc mới. Tiếp tục không nhân đôi ID hoặc bỏ mất phần còn lại. Sai khác nhóm nếu có cần truy nguyên cấu hình và ảnh lỗi.",
+    "evidence": "Mốc thời gian nhấn/phản hồi, bộ đếm khi dừng, tập ID cuối và thông tin cấu hình.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi ID phiên, số đã xử lý và thời điểm trước khi dừng.",
+      "Ghi phản hồi nút, phân biệt nhận yêu cầu với dừng có hiệu lực.",
+      "Sau ranh giới lô hỗ trợ, bộ đếm không tăng tiếp ngoài hợp đồng.",
+      "Kết quả cuối không lặp ID và đối chiếu được với chạy liên tục."
+    ],
+    "shots": [
+      [
+        8,
+        [
+          30,
+          725,
+          800,
+          1450
+        ]
+      ],
+      [
+        9,
+        [
+          30,
+          725,
+          800,
+          1450
+        ]
+      ],
+      [
+        10,
+        [
+          30,
+          725,
+          800,
+          1450
+        ]
+      ],
+      [
+        11,
+        [
+          40,
+          70,
+          790,
+          790
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A08 ghi 0/494, A09 ghi 8/494 và 2%; A10 ghi 44/494, 9% và nút Tiếp tục; A11 có các nhóm đang xuất hiện trong lúc quét. Có trạng thái điều khiển phù hợp để minh họa thao tác, nhưng thiếu chuỗi thời gian xác nhận dừng hẳn và tiếp tục không mất ID.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-SCAN-04",
+        "file": "TC-SCAN-04-01.png",
+        "title": "Đối chiếu A08, A09 cho TC-SCAN-04",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1232,
+        "sources": [
+          {
+            "source": "A08",
+            "source_sha256": "06d852233101bd4fb17ec534a5d177fdf8df469e8347e12c44278c14c1361d04",
+            "crop": [
+              30,
+              725,
+              800,
+              1450
+            ],
+            "boxes": 2
+          },
+          {
+            "source": "A09",
+            "source_sha256": "f59fb565b61bc9eb6cc7c2b93c6b56116d9b3cae2a6c85ea8ae2b159e6095cda",
+            "crop": [
+              30,
+              725,
+              800,
+              1450
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 14,
+        "caption": "Hình 5.14. Đối chiếu A08, A09 cho TC-SCAN-04."
+      },
+      {
+        "case": "TC-SCAN-04",
+        "file": "TC-SCAN-04-02.png",
+        "title": "Đối chiếu A10, A11 cho TC-SCAN-04",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1250,
+        "sources": [
+          {
+            "source": "A10",
+            "source_sha256": "90bb5cb95aa6fdb783ccd89e8c7cd025763b4b82c712bac5d6d3230030b62de3",
+            "crop": [
+              30,
+              725,
+              800,
+              1450
+            ],
+            "boxes": 1
+          },
+          {
+            "source": "A11",
+            "source_sha256": "cd22bcdc4e0ac3dd39b4d985feef220134bd5504fd3a98a62c25925d3ab1c3da",
+            "crop": [
+              40,
+              70,
+              790,
+              790
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 15,
+        "caption": "Hình 5.15. Đối chiếu A10, A11 cho TC-SCAN-04."
+      }
+    ],
+    "figure_numbers": [
+      14,
+      15
+    ]
+  },
+  {
+    "group": "Quét và điều khiển phiên",
+    "id": "TC-SCAN-05",
+    "title": "Hủy khi đang tạm dừng và bắt đầu lại",
+    "context": "Người dùng thay đổi ý định trong lúc phiên đang tạm dừng.",
+    "pre": "Tập 100 ảnh thử; phiên đang dừng giữa chừng; không có thao tác dọn.",
+    "steps": [
+      "Nhấn hủy khi trạng thái tạm dừng đang có hiệu lực.",
+      "Quay lại màn chủ và quan sát trạng thái.",
+      "Bắt đầu phiên mới trên cùng tập ảnh.",
+      "Đợi hoàn tất, kiểm log và ảnh nguồn."
+    ],
+    "expected": "Vòng chờ tạm dừng kết thúc; không duy trì phiên mô hình cũ song song với phiên mới. Cache hợp lệ có thể được sử dụng lại nhưng phải gắn đúng ID. Không ảnh nguồn nào bị xóa vì hủy quét.",
+    "evidence": "Số phiên suy luận mở/đóng, log tác vụ cũ và mới, số ảnh trước/sau.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Tác vụ chờ tạm dừng nhận hủy và thoát được.",
+      "Không còn thông báo đang quét của phiên cũ sai trạng thái.",
+      "Phiên mới có định danh riêng; cache chỉ dùng khi hợp lệ.",
+      "Không có cập nhật muộn từ phiên cũ hoặc xóa ảnh nguồn."
+    ],
+    "shots": [],
+    "diagram": [
+      "Phiên S1 đang tạm dừng",
+      "Hủy S1; bắt đầu S2",
+      "S1 không cập nhật muộn vào S2"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-SCAN-05",
+        "file": "TC-SCAN-05-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-05",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 16,
+        "caption": "Hình 5.16. Sơ đồ điều kiện kiểm tra của TC-SCAN-05."
+      }
+    ],
+    "figure_numbers": [
+      16
+    ]
+  },
+  {
+    "group": "Quét và điều khiển phiên",
+    "id": "TC-SCAN-06",
+    "title": "Nhấn bắt đầu nhiều lần liên tiếp",
+    "context": "Người dùng tưởng nút chưa nhận thao tác nên nhấn hai hoặc ba lần.",
+    "pre": "Tập 100 ảnh; chưa có phiên đang chạy; có khả năng ghi số lần gọi quét.",
+    "steps": [
+      "Nhấn bắt đầu liên tiếp ba lần trong khoảng ngắn.",
+      "Chuyển qua lại giữa màn chủ và tiến trình.",
+      "Quan sát bộ đếm, trạng thái nút và số phiên mô hình.",
+      "Hủy một lần, kiểm còn tác vụ nào tiếp tục hay không."
+    ],
+    "expected": "Không có nhiều phiên ghi đè cùng danh sách ảnh. Hành vi nút khi đang bận phải rõ ràng; một thao tác hủy không để lại phiên khác chạy ẩn. Nếu chưa có cơ chế chặn, ghi ca không đạt và lưu số lần gọi thực.",
+    "evidence": "Đếm lời gọi quét, phiên mô hình, thông báo trạng thái và video thao tác.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi số lần chạm và số lời gọi thật tới dịch vụ.",
+      "Thay màn không tự tạo thêm lần quét.",
+      "Chỉ một nguồn trạng thái hợp lệ điều khiển kết quả.",
+      "Hủy không để lại phiên thứ hai tiếp tục chạy."
+    ],
+    "shots": [],
+    "diagram": [
+      "Chạm bắt đầu ba lần",
+      "Đếm phiên và lời gọi quét",
+      "Không có các phiên ghi đè nhau"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-SCAN-06",
+        "file": "TC-SCAN-06-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-06",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 17,
+        "caption": "Hình 5.17. Sơ đồ điều kiện kiểm tra của TC-SCAN-06."
+      }
+    ],
+    "figure_numbers": [
+      17
+    ]
+  },
+  {
+    "group": "Quét và điều khiển phiên",
+    "id": "TC-SCAN-07",
+    "title": "Có ảnh mới xuất hiện trong lúc đang quét",
+    "context": "Người dùng chụp thêm ảnh hoặc tải ảnh từ ứng dụng khác sau khi phiên đã lấy danh sách đầu vào.",
+    "pre": "Tập ban đầu 100 ảnh; chuẩn bị 5 ảnh mới với ID khác và giờ nhập rõ ràng.",
+    "steps": [
+      "Bắt đầu quét và ghi manifest danh sách của phiên.",
+      "Thêm 5 ảnh mới qua hệ điều hành khi phiên chưa xong.",
+      "Chờ kết thúc, kiểm số ảnh và thông tin tổng.",
+      "Khởi chạy phiên tiếp theo rồi đối chiếu tập ảnh mới."
+    ],
+    "expected": "Phiên phải nhất quán với chính sách chốt danh sách đầu vào; không đếm ảnh mới vào mẫu số nhưng không xử lý chúng. Nếu danh sách chỉ lấy đầu phiên, 5 ảnh được xét ở phiên sau và không xuất hiện như đã phân tích ở phiên trước.",
+    "evidence": "Manifest hai phiên, thời điểm thêm ảnh và các bộ đếm cuối.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Manifest ghi rõ 100 ID của phiên đầu.",
+      "Năm ID mới được ghi cùng thời điểm thêm.",
+      "Mẫu số và tập đã phân tích không tự mâu thuẫn.",
+      "Phiên sau nhận ID mới theo chính sách đầu vào đã chốt."
+    ],
+    "shots": [],
+    "diagram": [
+      "Phiên S1 chốt 100 ID",
+      "Thêm 5 ảnh khi S1 đang chạy",
+      "Ghi rõ ảnh nào thuộc S1 và S2"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-SCAN-07",
+        "file": "TC-SCAN-07-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-SCAN-07",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 18,
+        "caption": "Hình 5.18. Sơ đồ điều kiện kiểm tra của TC-SCAN-07."
+      }
+    ],
+    "figure_numbers": [
+      18
+    ]
+  },
+  {
+    "id": "TC-LIB-01",
+    "title": "Đọc thư viện, chọn bản thừa và bỏ chọn",
+    "context": "Người dùng muốn xem các ảnh mà ứng dụng gợi ý xem lại trước khi gửi yêu cầu dọn.",
+    "pre": "Có thư viện thử đã quét; biết ảnh giữ và ảnh bảo vệ của từng nhóm; chưa thực hiện xóa.",
+    "steps": [
+      "Vào Thư viện, ghi tổng ảnh và chỉ số bản trùng đang hiển thị.",
+      "Chọn Chọn bản thừa; mở một số nhóm trong danh sách để kiểm từng ID được chọn.",
+      "Bỏ chọn từng mục nếu giao diện cho phép, rồi dùng Bỏ chọn để xóa toàn bộ lựa chọn.",
+      "Kiểm tổng chọn, trạng thái nút xóa và danh sách còn lại; thử quay lại thư viện."
+    ],
+    "expected": "Tổng chọn khớp danh sách đủ điều kiện, không chứa ảnh cần giữ/bảo vệ. Bỏ chọn đưa tổng về 0 và không gửi yêu cầu xóa. Nhãn số lượng phải nêu được đơn vị, tránh đọc số nhóm thành số ảnh.",
+    "evidence": "Ảnh trước/sau, tập ID hoặc tệp kết quả của từng nhánh; ghi riêng điều kiện và kết quả quan sát.",
+    "mode": "Thiết bị thử; dùng dữ liệu giả ở ranh giới dọn",
+    "priority": "Vừa",
+    "checks": [
+      "Ghi số ảnh, số nhóm và nhãn giao diện theo đúng đơn vị.",
+      "Đối chiếu từng ID, loại ảnh giữ và bảo vệ khỏi lựa chọn.",
+      "Danh sách chọn thay đổi đúng theo thao tác bỏ chọn.",
+      "Không có yêu cầu xóa khi tổng chọn bằng 0."
+    ],
+    "shots": [
+      [
+        13,
+        [
+          30,
+          145,
+          800,
+          800
+        ]
+      ],
+      [
+        14,
+        [
+          30,
+          145,
+          800,
+          1040
+        ]
+      ],
+      [
+        21,
+        [
+          40,
+          650,
+          790,
+          1150
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A13 ghi 499 ảnh và 235 bản trùng; A14 có Xóa 235 ảnh, Bỏ chọn và các thẻ Đã chọn; A21 là phần cuộn của danh sách nhóm đã chọn. Dòng “68 ảnh · 235 đã chọn” cần đối chiếu đơn vị và cấu trúc dữ liệu trước khi giải thích như tổng ảnh.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-LIB-01",
+        "file": "TC-LIB-01-01.png",
+        "title": "Đối chiếu A13, A14 cho TC-LIB-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1340,
+        "sources": [
+          {
+            "source": "A13",
+            "source_sha256": "0be4723d34b699d92eb759e113f06d69ab69f485d79ef17f62ab3bf6166e1e48",
+            "crop": [
+              30,
+              145,
+              800,
+              800
+            ],
+            "boxes": 1
+          },
+          {
+            "source": "A14",
+            "source_sha256": "60e320e2b0fc29fad32a839007121f2e1d9463f3301fca57b6ffeb6dac290231",
+            "crop": [
+              30,
+              145,
+              800,
+              1040
+            ],
+            "boxes": 2
+          }
+        ],
+        "number": 19,
+        "caption": "Hình 5.19. Đối chiếu A13, A14 cho TC-LIB-01."
+      },
+      {
+        "case": "TC-LIB-01",
+        "file": "TC-LIB-01-02.png",
+        "title": "Đối chiếu A21 cho TC-LIB-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 963,
+        "sources": [
+          {
+            "source": "A21",
+            "source_sha256": "6fae33ad6122e0a0020293a377bbb4ce5bd64c61116a3c5505472caf2acf2906",
+            "crop": [
+              40,
+              650,
+              790,
+              1150
+            ],
+            "boxes": 0
+          }
+        ],
+        "number": 20,
+        "caption": "Hình 5.20. Đối chiếu A21 cho TC-LIB-01."
+      }
+    ],
+    "figure_numbers": [
+      19,
+      20
+    ]
+  },
+  {
+    "id": "TC-LIB-02",
+    "title": "Mở nhóm và đọc thông tin so sánh",
+    "context": "Nhóm ảnh là gợi ý để người dùng so sánh nội dung; một điểm giống cao không thay quyết định giữ ảnh.",
+    "pre": "Có nhóm thử từ hai ảnh trở lên, biết ID, dung lượng và kích thước từng ảnh.",
+    "steps": [
+      "Chọn Xem ảnh trùng từ một thẻ nhóm.",
+      "Chạm từng ảnh thu nhỏ, đối chiếu ảnh lớn và nhãn Giữ lại.",
+      "Đọc dung lượng, độ phân giải, thông tin thời gian và điểm tương đồng của ảnh đang xem.",
+      "Quay lại danh sách rồi mở nhóm khác; kiểm ảnh/thông tin không còn thuộc nhóm trước."
+    ],
+    "expected": "Ảnh lớn, ảnh thu nhỏ và thông tin phải cùng ID. Điểm tương đồng được trình bày như chỉ số so sánh; không quy thành phần trăm xác suất. Điều hướng không tự xóa hoặc thay thế ảnh nguồn.",
+    "evidence": "Ảnh trước/sau, tập ID hoặc tệp kết quả của từng nhánh; ghi riêng điều kiện và kết quả quan sát.",
+    "mode": "Thiết bị thử; dùng dữ liệu giả ở ranh giới dọn",
+    "priority": "Vừa",
+    "checks": [
+      "Tên nhóm và số thành viên đúng với thẻ đã mở.",
+      "Ảnh lớn và thumbnail đang chọn trỏ cùng ID.",
+      "Đơn vị và thông tin thuộc ảnh đang xem; độ giống không là xác suất.",
+      "Không lưu nhầm state của nhóm trước sang nhóm mới."
+    ],
+    "shots": [
+      [
+        15,
+        [
+          35,
+          1030,
+          795,
+          1600
+        ]
+      ],
+      [
+        16,
+        [
+          35,
+          1030,
+          795,
+          1600
+        ]
+      ],
+      [
+        20,
+        [
+          35,
+          270,
+          795,
+          1185
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A15 là nhóm 41, A16 là nhóm 40, A20 là nhóm 26. Ảnh cho thấy ảnh lớn, ảnh thu nhỏ và các trường dung lượng/độ phân giải. Hai hình cửa tại A16 khác nội dung; chỉ số 0,69 không chứng minh trùng byte. Các ảnh là ba nhóm riêng, không là trước/sau của một lần đổi ảnh.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-LIB-02",
+        "file": "TC-LIB-02-01.png",
+        "title": "Đối chiếu A15, A16 cho TC-LIB-02",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1045,
+        "sources": [
+          {
+            "source": "A15",
+            "source_sha256": "6044211fcc71553fcb9e88e55662c6351efc73cb35509b29073a327b2708dfb0",
+            "crop": [
+              35,
+              1030,
+              795,
+              1600
+            ],
+            "boxes": 1
+          },
+          {
+            "source": "A16",
+            "source_sha256": "858d9e15ceed40b4593e9544e71dd5958a51d0feb98fd8901c48a7183b503d12",
+            "crop": [
+              35,
+              1030,
+              795,
+              1600
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 21,
+        "caption": "Hình 5.21. Đối chiếu A15, A16 cho TC-LIB-02."
+      },
+      {
+        "case": "TC-LIB-02",
+        "file": "TC-LIB-02-02.png",
+        "title": "Đối chiếu A20 cho TC-LIB-02",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1340,
+        "sources": [
+          {
+            "source": "A20",
+            "source_sha256": "8f8b3f2a7c82a19f2e15e5448ce6ba4656cfedba1e169a814571ad9ca28c0f98",
+            "crop": [
+              35,
+              270,
+              795,
+              1185
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 22,
+        "caption": "Hình 5.22. Đối chiếu A20 cho TC-LIB-02."
+      }
+    ],
+    "figure_numbers": [
+      21,
+      22
+    ]
+  },
+  {
+    "id": "TC-LIB-03",
+    "title": "Tìm kiếm, lọc và sắp xếp thư viện",
+    "context": "Khi có nhiều ảnh, người dùng cần thu hẹp danh sách để tìm lại một mục cụ thể.",
+    "pre": "Có bộ ảnh thử với tên, dung lượng và thứ tự nhập đã ghi trước; ít nhất một ảnh bảo vệ và một ảnh thuộc nhóm.",
+    "steps": [
+      "Mở Tùy chọn, nhập một phần tên có thật, rồi thử chuỗi không khớp ảnh nào.",
+      "Xóa từ khóa; lần lượt chọn Tất cả, Ảnh trùng và Đã bảo vệ.",
+      "Trong từng phạm vi, đổi Tên ảnh A–Z, Dung lượng lớn nhất và Mới nhập trước.",
+      "Đóng mở bảng tùy chọn, quay lại thư viện và kiểm danh sách cùng trạng thái chọn."
+    ],
+    "expected": "Danh sách đáp ứng đồng thời từ khóa, bộ lọc và cách sắp xếp. Không có kết quả phải khác lỗi đọc thư viện. Đổi cách hiển thị không thay nhãn bảo vệ hoặc tự thêm ảnh vào danh sách dọn.",
+    "evidence": "Ảnh trước/sau, tập ID hoặc tệp kết quả của từng nhánh; ghi riêng điều kiện và kết quả quan sát.",
+    "mode": "Thiết bị thử; dùng dữ liệu giả ở ranh giới dọn",
+    "priority": "Vừa",
+    "checks": [
+      "Kết quả đúng với chuỗi tên; chuỗi không khớp trả danh sách phù hợp.",
+      "Từng ID thỏa phạm vi lọc, không suy từ màu nút.",
+      "Thứ tự được so với tên/dung lượng/thứ tự nhập đã ghi.",
+      "Không thay danh sách dọn hoặc nhãn bảo vệ do đổi cách xem."
+    ],
+    "shots": [
+      [
+        23,
+        [
+          210,
+          235,
+          820,
+          1000
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A23 có ô Tìm theo tên ảnh, ba phạm vi hiển thị và ba kiểu sắp xếp; Tên ảnh A–Z có dấu chọn. Chưa có danh sách kết quả sau từ khóa hoặc thay bộ lọc nên chưa thể kết luận chức năng hoạt động đúng.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-LIB-03",
+        "file": "TC-LIB-03-01.png",
+        "title": "Đối chiếu A23 cho TC-LIB-03",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1340,
+        "sources": [
+          {
+            "source": "A23",
+            "source_sha256": "b859b8ddb5d78c21ec69d01c83d0f1f3d6d81f2faa74f7d7d6e7309f92a389eb",
+            "crop": [
+              210,
+              235,
+              820,
+              1000
+            ],
+            "boxes": 3
+          }
+        ],
+        "number": 23,
+        "caption": "Hình 5.23. Đối chiếu A23 cho TC-LIB-03."
+      }
+    ],
+    "figure_numbers": [
+      23
+    ]
+  },
+  {
+    "group": "Tiền xử lý và mô hình",
+    "id": "TC-FEAT-01",
+    "title": "Ảnh ngang, dọc, rất nhỏ và có hướng xoay",
+    "context": "Ảnh được tạo từ nhiều thiết bị nên tỷ lệ khung và thông tin hướng không giống nhau.",
+    "pre": "Bốn ảnh thử có tỷ lệ và hướng biết trước; có thể quan sát tensor và đặc trưng trong môi trường phát triển.",
+    "steps": [
+      "Cho từng ảnh đi qua hàm tiền xử lý.",
+      "Kiểm kích thước 168 × 168, RGB, thứ tự chiều và hệ số chuẩn hóa.",
+      "Chạy nhánh DINOv2 hiện tại.",
+      "Kiểm vector 384 chiều, giá trị hữu hạn và quan hệ với ID ảnh."
+    ],
+    "expected": "Đầu vào và đầu ra đúng hợp đồng của nhánh sử dụng. Nếu hướng ảnh hoặc phần cắt không phù hợp, ghi rõ trước khi kết luận lỗi gom nhóm; không chấp nhận vector đúng chiều nhưng liên kết nhầm ảnh.",
+    "evidence": "Ảnh thử sau tiền xử lý nếu được phép, kích thước tensor và kiểm tra giá trị vector.",
+    "mode": "Kiểm thử đơn vị và tích hợp",
+    "priority": "Cao",
+    "checks": [
+      "Mỗi mẫu giữ được nguồn ID và hướng ảnh tham chiếu.",
+      "Ghi shape, RGB, thứ tự chiều và chuẩn hóa thực tế.",
+      "Theo dõi lỗi mô hình độc lập với lỗi đọc ảnh.",
+      "384 giá trị hữu hạn; vector không gắn nhầm ID."
+    ],
+    "shots": [],
+    "diagram": [
+      "Ảnh ngang, dọc, nhỏ, xoay",
+      "RGB 168 × 168; chuẩn hóa",
+      "Vector 384 chiều hữu hạn, đúng ID"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-FEAT-01",
+        "file": "TC-FEAT-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-FEAT-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 24,
+        "caption": "Hình 5.24. Sơ đồ điều kiện kiểm tra của TC-FEAT-01."
+      }
+    ],
+    "figure_numbers": [
+      24
+    ]
+  },
+  {
+    "group": "Tiền xử lý và mô hình",
+    "id": "TC-FEAT-02",
+    "title": "Không thể khởi tạo mô hình",
+    "context": "Bản cài thử bị thiếu asset mô hình hoặc runtime không mở được phiên suy luận.",
+    "pre": "Bản thử kiểm soát được lỗi nạp model hoặc lớp giả lập ném lỗi khởi tạo; ảnh đầu vào hợp lệ.",
+    "steps": [
+      "Yêu cầu quét khi thành phần mô hình trả lỗi khởi tạo.",
+      "Quan sát trạng thái lỗi và tài nguyên đã tạo.",
+      "Quay lại và thực hiện một tác vụ điều hướng bình thường.",
+      "Phục hồi điều kiện mô hình hợp lệ rồi thử lại."
+    ],
+    "expected": "Lỗi được ghi là lỗi phiên phân tích, không là kết quả không tìm thấy nhóm. Không giữ trạng thái đang quét vô hạn; tài nguyên từng phần được đóng và có thể thực hiện lại sau khi điều kiện được phục hồi.",
+    "evidence": "Loại lỗi, pha quét, số phiên mở/đóng; không thay tệp mô hình của bản sử dụng chính để thử.",
+    "mode": "Bản thử hoặc mô hình giả",
+    "priority": "Cao",
+    "checks": [
+      "Lỗi được kích hoạt trong bản thử hoặc lớp giả.",
+      "Tài nguyên mở dở được đóng; trạng thái không mắc kẹt.",
+      "Điều hướng vẫn hoạt động; không trình bày lỗi như không có nhóm.",
+      "Điều kiện phục hồi cho phép tạo một phiên hợp lệ mới."
+    ],
+    "shots": [],
+    "diagram": [
+      "Ảnh hợp lệ; model không nạp",
+      "Giả lập lỗi mở phiên suy luận",
+      "Báo lỗi phiên; đóng tài nguyên"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-FEAT-02",
+        "file": "TC-FEAT-02-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-FEAT-02",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 25,
+        "caption": "Hình 5.25. Sơ đồ điều kiện kiểm tra của TC-FEAT-02."
+      }
+    ],
+    "figure_numbers": [
+      25
+    ]
+  },
+  {
+    "group": "Tiền xử lý và mô hình",
+    "id": "TC-FEAT-03",
+    "title": "Ảnh chỉ nằm trên đám mây và mất mạng",
+    "context": "Ảnh hiện trong thư viện nhưng nội dung đầy đủ chưa sẵn có trên điện thoại.",
+    "pre": "Thiết bị thử có thư viện đám mây; chọn ảnh đã xác nhận chưa có dữ liệu cục bộ; ghi trạng thái mạng.",
+    "steps": [
+      "Quét khi mạng hoạt động và ghi ảnh nào lấy được.",
+      "Làm lại trong điều kiện mất mạng với ảnh chưa có cục bộ.",
+      "Quan sát chờ đọc ảnh và khả năng hủy.",
+      "Khôi phục mạng, thử phiên mới và đối chiếu."
+    ],
+    "expected": "Không suy ra khả năng xử lý ngoại tuyến của mô hình đồng nghĩa mọi ảnh đám mây đều đọc được. Ảnh không lấy được phải được ghi nhận; không treo không kiểm soát hoặc tạo nhóm từ dữ liệu thiếu. Khả năng thử lại được mô tả theo hành vi thực tế.",
+    "evidence": "Tình trạng local/cloud, mạng, thời gian chờ, số ảnh lỗi và log hủy.",
+    "mode": "Thiết bị thử có thư viện đám mây",
+    "priority": "Cao",
+    "checks": [
+      "Ghi ảnh nào thật sự có nội dung cục bộ và ảnh nào cần tải.",
+      "Không nhận ảnh cloud lỗi là đã phân tích thành công.",
+      "Ghi thời gian chờ và phản hồi hủy, không suy từ thanh trạng thái.",
+      "Phiên mới dùng dữ liệu thực đọc được sau khôi phục mạng."
+    ],
+    "shots": [],
+    "diagram": [
+      "Ảnh hiện trong thư viện đám mây",
+      "Thử đọc khi có mạng / mất mạng",
+      "Ghi ảnh đọc được, lỗi và khả năng hủy"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-FEAT-03",
+        "file": "TC-FEAT-03-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-FEAT-03",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 26,
+        "caption": "Hình 5.26. Sơ đồ điều kiện kiểm tra của TC-FEAT-03."
+      }
+    ],
+    "figure_numbers": [
+      26
+    ]
+  },
+  {
+    "group": "Chất lượng và quy tắc gom nhóm",
+    "id": "TC-GROUP-01",
+    "title": "Chuỗi ảnh liên quan nhưng hai đầu khác nhau",
+    "context": "Một loạt ảnh di chuyển máy dần từ cảnh A sang cảnh C có thể tạo quan hệ nối lan.",
+    "pre": "Fixture vector A/B/C với A gần B, B gần C, A–C yếu; thời gian và config được lưu cùng fixture.",
+    "steps": [
+      "Chạy quy tắc nhóm với cấu hình cố định.",
+      "Kiểm các quyết định ghép cặp và hợp nhất.",
+      "Thay riêng khoảng cách thời gian, giữ nguyên vector.",
+      "Đối chiếu từng biến thể với nhãn và điều kiện kiểm soát nhóm đã chốt."
+    ],
+    "expected": "Có kết quả tái lập và giải thích được theo cấu hình. Ca không đặt một nhóm mong đợi chung cho mọi vector; kỳ vọng phải nêu cụ thể trong fixture. Những nhóm lan sai ở ảnh thực được ghi riêng về kích thước và nguyên nhân.",
+    "evidence": "Fixture, cấu hình, báo cáo quyết định và nhóm tham chiếu.",
+    "mode": "Kiểm thử lõi, bổ sung ảnh thực",
+    "priority": "Cao",
+    "checks": [
+      "Giữ nguyên fixture và cấu hình để tái lập quyết định.",
+      "Ghi cạnh ghép và bước hợp nhất dẫn tới nhóm cuối.",
+      "Chỉ đổi thời gian để cô lập tác động của biến này.",
+      "So đúng kỳ vọng từng fixture, không áp một đáp án cho mọi cấu hình."
+    ],
+    "shots": [],
+    "diagram": [
+      "A gần B; B gần C; A xa C",
+      "Cố định vector, thay thời gian",
+      "Đối chiếu nhóm cuối với nhãn đã chốt"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-GROUP-01",
+        "file": "TC-GROUP-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 27,
+        "caption": "Hình 5.27. Sơ đồ điều kiện kiểm tra của TC-GROUP-01."
+      }
+    ],
+    "figure_numbers": [
+      27
+    ]
+  },
+  {
+    "group": "Chất lượng và quy tắc gom nhóm",
+    "id": "TC-GROUP-02",
+    "title": "Ảnh giao dịch giống bố cục nhưng khác số tiền",
+    "context": "Người dùng lưu hai ảnh màn hình ngân hàng có cùng giao diện nhưng nội dung giao dịch khác nhau.",
+    "pre": "Hai ảnh tổng hợp không chứa tài khoản thật; khác số tiền, mã và ngày; nhãn tham chiếu là hai thông tin cần giữ riêng.",
+    "steps": [
+      "Quét cặp ảnh cùng một số ảnh màn hình đối chứng.",
+      "Ghi phân loại screenshot, dHash và độ tương đồng khi thu được.",
+      "Thử riêng nhánh thiếu dHash bằng fixture.",
+      "Đối chiếu kết quả cuối và lựa chọn được giao diện đề nghị."
+    ],
+    "expected": "Đánh giá sản phẩm mong đợi không gợi ý coi hai giao dịch là bản thay thế tương đương. Nếu bị gom chung, ghi FP theo quy ước và phân tích giới hạn nội dung, không sửa nhãn để phù hợp mô hình.",
+    "evidence": "Ảnh tổng hợp, nhãn, config, nhóm cuối và trạng thái lựa chọn dọn.",
+    "mode": "Thiết bị thử và fixture quy tắc",
+    "priority": "Cao",
+    "checks": [
+      "Dùng giao dịch tổng hợp, không có tài khoản thật.",
+      "Ghi tín hiệu có sẵn, không coi thiếu hash là hash bằng nhau.",
+      "Nhánh thiếu dHash được tách khỏi nhánh có dữ liệu.",
+      "Nếu gợi ý thay thế sai, ghi FP; không sửa nhãn theo mô hình."
+    ],
+    "shots": [],
+    "diagram": [
+      "Hai giao dịch khác tiền, mã, ngày",
+      "So ảnh có cùng bố cục",
+      "Không coi là bản thay thế tương đương"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-GROUP-02",
+        "file": "TC-GROUP-02-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-02",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 28,
+        "caption": "Hình 5.28. Sơ đồ điều kiện kiểm tra của TC-GROUP-02."
+      }
+    ],
+    "figure_numbers": [
+      28
+    ]
+  },
+  {
+    "group": "Chất lượng và quy tắc gom nhóm",
+    "id": "TC-GROUP-03",
+    "title": "Đổi mức gom nhóm nhiều lần liên tiếp",
+    "context": "Người dùng muốn xem kết quả nhạy hơn hoặc chặt hơn sau lần quét.",
+    "pre": "Phiên có đủ đặc trưng và nhiều nhóm; cố định dữ liệu, ghi giá trị ngưỡng ban đầu.",
+    "steps": [
+      "Lần lượt chọn ba mức Rộng, Vừa và Chặt; ghi các giá trị cấu hình thực nhận.",
+      "Thực hiện lần thay tiếp theo khi kết quả trước còn đang gom lại.",
+      "Đợi trạng thái ổn định và mở nhóm.",
+      "Chạy lại độc lập với cấu hình cuối để đối chiếu."
+    ],
+    "expected": "Kết quả hiển thị tương ứng cấu hình cuối; ID không lỗi hoặc lặp. Ghi rõ tham số nào thực sự thay đổi; không yêu cầu tất cả ngưỡng nội bộ cùng thay. Kết quả cũ không được ghi đè kết quả mới.",
+    "evidence": "Chuỗi ngưỡng, thời điểm áp dụng và nhóm ở cấu hình cuối.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi lần lượt mức Rộng/Vừa/Chặt và giá trị thực dùng.",
+      "Theo dõi thứ tự yêu cầu và cấu hình đang gom lại.",
+      "Kết quả ổn định thuộc yêu cầu cuối; không lặp ID.",
+      "Lần đối chiếu độc lập có cùng dữ liệu và cấu hình cuối."
+    ],
+    "shots": [
+      [
+        17,
+        [
+          40,
+          940,
+          790,
+          1355
+        ]
+      ],
+      [
+        18,
+        [
+          40,
+          940,
+          790,
+          1355
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A17 hiển thị mức Vừa với 0,80; A18 hiển thị Chặt với 0,90. Đây là các nút chọn theo mức trong ảnh, không phải thanh kéo. Ảnh không ghi lại thao tác đổi nhanh hoặc kết quả của cùng tập dữ liệu dưới ngưỡng cuối.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-GROUP-03",
+        "file": "TC-GROUP-03-01.png",
+        "title": "Đối chiếu A17, A18 cho TC-GROUP-03",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 852,
+        "sources": [
+          {
+            "source": "A17",
+            "source_sha256": "38c15bcefc5e6b3d0e2678ad2c0f28d93b9e037dff93bedbbb2480430c856756",
+            "crop": [
+              40,
+              940,
+              790,
+              1355
+            ],
+            "boxes": 1
+          },
+          {
+            "source": "A18",
+            "source_sha256": "09f28ca2038731243a10745bd24776f17e4bd0ae7e389e75032a0d1574cb74ac",
+            "crop": [
+              40,
+              940,
+              790,
+              1355
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 29,
+        "caption": "Hình 5.29. Đối chiếu A17, A18 cho TC-GROUP-03."
+      }
+    ],
+    "figure_numbers": [
+      29
+    ]
+  },
+  {
+    "group": "Chất lượng và quy tắc gom nhóm",
+    "id": "TC-GROUP-04",
+    "title": "Loạt ảnh chân dung khác biểu cảm",
+    "context": "Người dùng chụp liên tiếp để chọn một ảnh, nhưng mỗi biểu cảm có thể vẫn có giá trị giữ lại.",
+    "pre": "Loạt 6 ảnh được phép sử dụng, thời gian chụp liên tiếp; nhãn nhóm và quy ước giữ ảnh được ghi trước.",
+    "steps": [
+      "Quét loạt ảnh trong tập hỗn hợp.",
+      "Mở nhóm được tìm thấy và xem từng ảnh.",
+      "Kiểm ảnh đại diện, chọn lại ảnh muốn giữ.",
+      "Đánh dấu bảo vệ thêm một ảnh rồi kiểm danh sách đề nghị dọn."
+    ],
+    "expected": "Chất lượng nhóm được đánh giá theo nhãn; quyền quyết định giữ ảnh thuộc người dùng. Ảnh đại diện không được diễn giải là ảnh đẹp nhất chỉ vì độ phân giải lớn. Đổi ảnh giữ không tự thay đổi nội dung nguồn.",
+    "evidence": "Nhãn loạt chụp, nhóm cuối, tiêu chí đại diện và ID ảnh giữ/bảo vệ.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Nhãn đã được xác định trước khi xem kết quả.",
+      "Mỗi biểu cảm được xem riêng, không mặc định là ảnh bỏ đi.",
+      "Ảnh giữ do người dùng chọn, không gọi là đẹp nhất theo kích thước.",
+      "Ảnh bảo vệ không nằm trong tập đề nghị dọn."
+    ],
+    "shots": [],
+    "diagram": [
+      "Sáu ảnh chân dung; khác biểu cảm",
+      "Gom nhóm; chọn giữ; bảo vệ",
+      "Kiểm chất lượng nhóm và quyền giữ ảnh"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-GROUP-04",
+        "file": "TC-GROUP-04-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-04",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 30,
+        "caption": "Hình 5.30. Sơ đồ điều kiện kiểm tra của TC-GROUP-04."
+      }
+    ],
+    "figure_numbers": [
+      30
+    ]
+  },
+  {
+    "group": "Chất lượng và quy tắc gom nhóm",
+    "id": "TC-GROUP-05",
+    "title": "Cùng địa điểm nhưng chụp ở hai dịp khác nhau",
+    "context": "Hai ảnh cùng một địa điểm du lịch có bố cục gần nhau nhưng ghi lại những kỷ niệm riêng.",
+    "pre": "Hai loạt ảnh cùng địa điểm, cách xa thời gian; người gán nhãn xác định quan hệ riêng trước khi xem kết quả.",
+    "steps": [
+      "Đưa hai loạt vào cùng tập đánh giá.",
+      "Quét với cấu hình thời gian và cosine thực tế.",
+      "Ghi các cặp hoặc nhóm nối qua hai dịp.",
+      "Phân tích nếu nhóm sai bằng đặc trưng và các nhánh vượt điều kiện thời gian."
+    ],
+    "expected": "Đánh giá theo nhãn và công bố trường hợp gom nhầm. Không mặc định cứ khác ngày là chắc chắn bị tách vì thuật toán có nhánh tương đồng mạnh; cần kiểm điều kiện đã dẫn đến quyết định cuối.",
+    "evidence": "Thời điểm chụp, nhãn độc lập, config và cặp nối giữa hai loạt.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi rõ hai dịp, thời gian và nhãn muốn giữ riêng.",
+      "Giữ nguyên cấu hình và kiểm các nhánh tương đồng mạnh.",
+      "Lưu các ID nối qua hai dịp để gán FP nếu sai.",
+      "Giải thích bằng điều kiện thật, không suy đơn giản chỉ từ ngày."
+    ],
+    "shots": [],
+    "diagram": [
+      "Cùng nơi; hai dịp chụp khác nhau",
+      "Quét với cấu hình thời gian cố định",
+      "Đếm và giải thích cặp nối sai"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-GROUP-05",
+        "file": "TC-GROUP-05-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-05",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 31,
+        "caption": "Hình 5.31. Sơ đồ điều kiện kiểm tra của TC-GROUP-05."
+      }
+    ],
+    "figure_numbers": [
+      31
+    ]
+  },
+  {
+    "group": "Chất lượng và quy tắc gom nhóm",
+    "id": "TC-GROUP-06",
+    "title": "Ảnh xoay và cắt xén so với ảnh gốc",
+    "context": "Người dùng có nhiều phiên bản của ảnh sau chỉnh sửa hoặc nhận lại từ ứng dụng nhắn tin.",
+    "pre": "Một ảnh gốc, các bản xoay 90/180/270 độ, một bản cắt và một ảnh khác nội dung; đặt ID riêng.",
+    "steps": [
+      "Quét trọn tập trên thiết bị với nhánh thử xoay được ghi nhận.",
+      "Đợi hoàn tất cả các bước sau gom nhóm ban đầu.",
+      "Đối chiếu nhóm cuối với nhãn.",
+      "So riêng evaluator trên đặc trưng sẵn có và giải thích chênh lệch nếu có."
+    ],
+    "expected": "Không kết luận pipeline đạt chỉ từ evaluator bỏ qua bước xoay. Nếu bỏ sót hoặc gom ảnh đối chứng, ghi FN/FP tương ứng; việc chọn góc không được làm mất liên kết ID của ảnh khác.",
+    "evidence": "Manifest biến đổi, config ảnh xoay, nhóm cuối và phạm vi từng công cụ.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Các phiên bản có ID riêng và góc xoay xác định.",
+      "Đợi phân hoạch cuối sau các bước xử lý bổ sung.",
+      "Ảnh đối chứng không bị nhận nhầm; ghi bỏ sót từng biến thể.",
+      "Evaluator và pipeline đầy đủ được báo riêng phạm vi."
+    ],
+    "shots": [],
+    "diagram": [
+      "Gốc + xoay + cắt + ảnh đối chứng",
+      "Chạy đủ các bước sau gom ban đầu",
+      "Đối chiếu phân hoạch cuối; ghi FP/FN"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-GROUP-06",
+        "file": "TC-GROUP-06-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-GROUP-06",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 32,
+        "caption": "Hình 5.32. Sơ đồ điều kiện kiểm tra của TC-GROUP-06."
+      }
+    ],
+    "figure_numbers": [
+      32
+    ]
+  },
+  {
+    "group": "Chất lượng và quy tắc gom nhóm",
+    "id": "TC-EXACT-01",
+    "title": "Quan hệ trùng tuyệt đối đi qua các lớp dữ liệu",
+    "context": "Nhóm được tạo ở lõi có thể thay đổi ý nghĩa khi đi qua bộ dựng nhóm và getter phục vụ giao diện.",
+    "pre": "Fixture A/B có contentHash bằng nhau; một ảnh đối chứng hash khác; không giả định scanner đã tính hash.",
+    "steps": [
+      "Chạy lõi với fixture và ghi nhóm chỉ số.",
+      "Dựng nhóm cho giao diện bằng mapper thực tế.",
+      "Kiểm cờ exact của ảnh đại diện, allExact và tập dọn an toàn.",
+      "Đối chiếu toàn chuỗi với hợp đồng trùng tuyệt đối dự kiến."
+    ],
+    "expected": "Các lớp phải bảo toàn ý nghĩa đã xác định; phát hiện nếu đại diện exact=false làm nhóm bị loại ngoài dự kiến. Test này chỉ chứng minh hợp đồng với hash được cung cấp, không chứng minh đầu vào quét có mã băm.",
+    "evidence": "Giá trị từng getter, ID và cờ exact xuyên lớp.",
+    "mode": "Kiểm thử tích hợp bằng fixture",
+    "priority": "Cao",
+    "checks": [
+      "Hash được cấp bởi fixture; không giả vờ scanner đã tính.",
+      "Theo dõi ID và quan hệ từ lõi đến mapper thật.",
+      "Kiểm cả ảnh đại diện và getter dùng để chọn dọn.",
+      "Không thay bằng kiểm cosine; báo phạm vi test có hash giả lập."
+    ],
+    "shots": [],
+    "diagram": [
+      "A/B có hash bằng nhau; C khác",
+      "Lõi → bộ dựng nhóm → giao diện",
+      "Giữ ý nghĩa exact; không suy từ cosine"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-EXACT-01",
+        "file": "TC-EXACT-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-EXACT-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 33,
+        "caption": "Hình 5.33. Sơ đồ điều kiện kiểm tra của TC-EXACT-01."
+      }
+    ],
+    "figure_numbers": [
+      33
+    ]
+  },
+  {
+    "group": "An toàn khi dọn ảnh",
+    "id": "TC-DELETE-01",
+    "title": "Ảnh được bảo vệ đi qua mọi đường dọn",
+    "context": "Người dùng bảo vệ một ảnh rồi thực hiện dọn từ màn chi tiết thay vì màn thư viện.",
+    "pre": "Nhóm A/B/C; giữ A; bảo vệ thủ công B; C không bảo vệ; tắt chính sách favorite để cô lập biến.",
+    "steps": [
+      "Gọi dọn từ màn thư viện với dịch vụ xóa giả.",
+      "Đặt lại fixture, thực hiện từ màn chi tiết nhóm.",
+      "Thử gọi trực tiếp ranh giới service với B/C.",
+      "Kiểm danh sách gửi API, trạng thái service, màn hình và nguồn giả."
+    ],
+    "expected": "Chỉ C được phép gửi đến API theo chính sách mong đợi. B vẫn tồn tại ở mọi đường thao tác; nếu chỉ một màn lọc đúng thì ca tổng thể chưa đạt. Không sử dụng ảnh cá nhân để xác minh nguy cơ này.",
+    "evidence": "Captured arguments của API, ID còn lại ở hai lớp state và số lần gọi.",
+    "mode": "Widget/integration test với API giả",
+    "priority": "Rất cao",
+    "checks": [
+      "Yêu cầu thư viện chỉ chứa C trong fixture A/B/C.",
+      "Đường chi tiết cũng loại B, không phụ thuộc bộ lọc riêng của màn.",
+      "Service kiểm lại điều kiện trước ranh giới hệ điều hành.",
+      "API giả không nhận A/B; mọi state còn nguyên A/B."
+    ],
+    "shots": [
+      [
+        19,
+        [
+          40,
+          810,
+          405,
+          1395
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A19 có nhãn Được bảo vệ trên ảnh đầu và nút Đã bảo vệ. Ảnh chứng minh trạng thái giao diện, chưa chứng minh mọi đường dọn đều lọc ID đó trước khi gọi hệ điều hành.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-DELETE-01",
+        "file": "TC-DELETE-01-01.png",
+        "title": "Đối chiếu A19 cho TC-DELETE-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1340,
+        "sources": [
+          {
+            "source": "A19",
+            "source_sha256": "7821ad1ec862d189849dbac2b0bc86bc0fef3ff0332a38b6b0194e876eb30e23",
+            "crop": [
+              40,
+              810,
+              405,
+              1395
+            ],
+            "boxes": 2
+          }
+        ],
+        "number": 34,
+        "caption": "Hình 5.34. Đối chiếu A19 cho TC-DELETE-01."
+      }
+    ],
+    "figure_numbers": [
+      34
+    ]
+  },
+  {
+    "group": "An toàn khi dọn ảnh",
+    "id": "TC-DELETE-02",
+    "title": "Hệ điều hành chỉ xóa một trong hai ảnh",
+    "context": "Người dùng xác nhận dọn hai ảnh nhưng hệ điều hành chỉ hoàn thành một phần.",
+    "pre": "Giữ A; B/C được chọn; fake API nhận B/C và chỉ trả [B].",
+    "steps": [
+      "Mở nhóm và xác nhận dọn B/C.",
+      "Cho API giả trả danh sách chỉ có B.",
+      "Kiểm state dịch vụ và state riêng của màn chi tiết.",
+      "Quay lại thư viện, mở C và kiểm thống kê."
+    ],
+    "expected": "Chỉ B bị loại; C vẫn tồn tại và mở được. Thông báo phản ánh một ảnh được xác nhận xóa; thống kê không trừ hai ảnh. Không dùng toàn bộ danh sách yêu cầu làm danh sách đã xóa.",
+    "evidence": "Danh sách yêu cầu, phản hồi [B], ID cuối, ảnh màn hình và thông báo.",
+    "mode": "Kiểm thử tích hợp với API giả",
+    "priority": "Rất cao",
+    "checks": [
+      "Ghi rõ yêu cầu là B/C, khác danh sách thành công.",
+      "Phản hồi chỉ có B, không tự suy C cũng đã xóa.",
+      "Service và màn chi tiết cùng giữ C.",
+      "Mở được C; số ảnh/dung lượng chỉ đổi theo B."
+    ],
+    "shots": [],
+    "diagram": [
+      "Giữ A; yêu cầu xóa B và C",
+      "API giả chỉ xác nhận [B]",
+      "Còn A/C; chỉ B bị loại khỏi trạng thái"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-DELETE-02",
+        "file": "TC-DELETE-02-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-02",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 35,
+        "caption": "Hình 5.35. Sơ đồ điều kiện kiểm tra của TC-DELETE-02."
+      }
+    ],
+    "figure_numbers": [
+      35
+    ]
+  },
+  {
+    "group": "An toàn khi dọn ảnh",
+    "id": "TC-DELETE-03",
+    "title": "Hủy xác nhận hoặc hệ điều hành không xóa ảnh nào",
+    "context": "Người dùng đổi ý ở hộp thoại hoặc hệ điều hành trả kết quả rỗng.",
+    "pre": "Nhóm A/B/C; chuẩn bị bộ đếm API; tách hai lần chạy độc lập.",
+    "steps": [
+      "Lần một: mở xác nhận dọn rồi nhấn hủy.",
+      "Kiểm API chưa được gọi và ảnh còn nguyên.",
+      "Lần hai: xác nhận dọn, cho fake API trả [].",
+      "Kiểm lại nhóm, bộ đếm và thông báo."
+    ],
+    "expected": "Hủy trước API: số lần gọi bằng 0. Phản hồi rỗng: không ID nào bị loại khỏi state. Không hiển thị thành công toàn bộ chỉ vì Future hoàn tất; người dùng có thể tiếp tục thao tác với ảnh còn lại.",
+    "evidence": "Số lần gọi, phản hồi rỗng, danh sách ID trước/sau.",
+    "mode": "Widget/integration test với API giả",
+    "priority": "Rất cao",
+    "checks": [
+      "Nhánh hủy có điều kiện khởi đầu riêng.",
+      "Số lời gọi API bằng 0; A/B/C còn nguyên.",
+      "Yêu cầu đã gửi nhưng không ID nào được xác nhận.",
+      "Không giảm bộ đếm hoặc báo xóa toàn bộ."
+    ],
+    "shots": [],
+    "diagram": [
+      "Nhóm A/B/C còn nguyên",
+      "Nhánh Hủy / API giả trả []",
+      "0 lời gọi khi hủy; 0 ID bị loại khi []"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-DELETE-03",
+        "file": "TC-DELETE-03-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-03",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 36,
+        "caption": "Hình 5.36. Sơ đồ điều kiện kiểm tra của TC-DELETE-03."
+      }
+    ],
+    "figure_numbers": [
+      36
+    ]
+  },
+  {
+    "group": "An toàn khi dọn ảnh",
+    "id": "TC-DELETE-04",
+    "title": "Giữ ảnh yêu thích theo tùy chọn",
+    "context": "Người dùng đã đánh dấu favorite trong thư viện hệ thống và muốn ảnh đó được giữ khi dọn.",
+    "pre": "Nhóm A/B/C; giữ A; B là favorite; C bình thường; không đặt bảo vệ thủ công B.",
+    "steps": [
+      "Bật tùy chọn giữ ảnh yêu thích và yêu cầu dọn nhóm.",
+      "Kiểm danh sách ID gửi API giả.",
+      "Đặt lại fixture, tắt tùy chọn và lặp lại.",
+      "Bật bảo vệ thủ công B trong lần thứ ba để kiểm hai chính sách độc lập."
+    ],
+    "expected": "Khi bật chính sách favorite, B không được xóa. Tắt chính sách không làm mất hiệu lực bảo vệ thủ công nếu B được bảo vệ riêng. Kỳ vọng phải theo cấu hình hiển thị, tránh suy diễn mọi favorite luôn bị chặn bất kể tùy chọn.",
+    "evidence": "Giá trị tùy chọn, favorite, bảo vệ thủ công và captured ID.",
+    "mode": "Kiểm thử service với API giả",
+    "priority": "Rất cao",
+    "checks": [
+      "B là favorite nhưng chưa bảo vệ thủ công để cô lập biến.",
+      "B không có trong yêu cầu khi tùy chọn đang bật.",
+      "Ghi đúng thay đổi do tắt favorite, không giả định mọi policy giống nhau.",
+      "Bảo vệ thủ công tiếp tục có hiệu lực độc lập."
+    ],
+    "shots": [],
+    "diagram": [
+      "A giữ; B yêu thích; C bình thường",
+      "Bật/tắt favorite; thêm bảo vệ B",
+      "Kiểm từng chính sách độc lập"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-DELETE-04",
+        "file": "TC-DELETE-04-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-04",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 37,
+        "caption": "Hình 5.37. Sơ đồ điều kiện kiểm tra của TC-DELETE-04."
+      }
+    ],
+    "figure_numbers": [
+      37
+    ]
+  },
+  {
+    "group": "An toàn khi dọn ảnh",
+    "id": "TC-DELETE-05",
+    "title": "Lỗi API và thử lại sau thất bại",
+    "context": "Hệ điều hành trả lỗi khi người dùng đã xác nhận dọn.",
+    "pre": "Fake API ném lỗi trước khi xác nhận ID nào; nhóm có hai ảnh cần dọn.",
+    "steps": [
+      "Xác nhận dọn và cho API trả lỗi.",
+      "Đọc thông báo, kiểm các ID và trạng thái bận.",
+      "Thay fake API sang trả một ID thành công rồi thử lại.",
+      "Kiểm không có hai yêu cầu đang chạy cùng lúc."
+    ],
+    "expected": "Khi chưa có ID xác nhận, không ảnh nào biến mất khỏi state. Ứng dụng thoát trạng thái chờ và cho thử lại hợp lý. Lần thử sau chỉ cập nhật theo phản hồi của chính lần đó, không nhân đôi số ảnh đã dọn.",
+    "evidence": "Log lỗi, chuỗi lời gọi, state bận và ID sau từng lần.",
+    "mode": "Kiểm thử tích hợp với API giả",
+    "priority": "Rất cao",
+    "checks": [
+      "Lỗi xảy ra trước bất kỳ ID thành công nào.",
+      "Giữ nguyên ID, gỡ trạng thái bận, có phản hồi lỗi.",
+      "Lần thử lại chỉ xác nhận B.",
+      "Không yêu cầu song song hoặc trừ kết quả của lần lỗi."
+    ],
+    "shots": [],
+    "diagram": [
+      "Yêu cầu dọn B/C",
+      "Lần 1 lỗi; lần 2 trả [B]",
+      "Thoát bận; giữ C; không trừ hai lần"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-DELETE-05",
+        "file": "TC-DELETE-05-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-05",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 38,
+        "caption": "Hình 5.38. Sơ đồ điều kiện kiểm tra của TC-DELETE-05."
+      }
+    ],
+    "figure_numbers": [
+      38
+    ]
+  },
+  {
+    "group": "An toàn khi dọn ảnh",
+    "id": "TC-DELETE-06",
+    "title": "Nhấn xác nhận dọn hai lần",
+    "context": "Giao diện phản hồi chậm khiến người dùng chạm nút xác nhận thêm lần nữa.",
+    "pre": "Fake API chờ phản hồi có kiểm soát; danh sách B/C đang được xác nhận.",
+    "steps": [
+      "Nhấn xác nhận lần đầu và giữ phản hồi API chưa hoàn tất.",
+      "Thử nhấn tiếp hoặc mở lại thao tác dọn.",
+      "Trả kết quả [B] cho yêu cầu đầu.",
+      "Kiểm số yêu cầu, số ảnh đã dọn và trạng thái của C."
+    ],
+    "expected": "Không gửi tác vụ trùng ngoài ý muốn hoặc trừ bộ đếm hai lần. C vẫn còn khi chỉ B được xác nhận. Nếu giao diện chặn nút, trạng thái đang xử lý phải quan sát được và được gỡ sau kết thúc.",
+    "evidence": "Số API call, thứ tự hoàn thành và thống kê trước/sau.",
+    "mode": "Widget/integration test với API giả",
+    "priority": "Rất cao",
+    "checks": [
+      "Giữ Future chờ để tái lập thao tác chạm lặp.",
+      "Nút hoặc ranh giới service chặn yêu cầu trùng.",
+      "Chỉ phản hồi đầu xác nhận B.",
+      "Chỉ một lần cập nhật B; C còn nguyên."
+    ],
+    "shots": [],
+    "diagram": [
+      "Yêu cầu đầu đang chờ phản hồi",
+      "Chạm xác nhận thêm lần nữa",
+      "Kiểm số lời gọi; không cập nhật lặp"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-DELETE-06",
+        "file": "TC-DELETE-06-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-DELETE-06",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 39,
+        "caption": "Hình 5.39. Sơ đồ điều kiện kiểm tra của TC-DELETE-06."
+      }
+    ],
+    "figure_numbers": [
+      39
+    ]
+  },
+  {
+    "id": "TC-TOOL-01",
+    "title": "Video lớn và trạng thái không có video trong phạm vi quyền",
+    "context": "Người dùng mở công cụ để xem các video có thể chiếm nhiều dung lượng; quyền giới hạn có thể khiến danh sách trống.",
+    "pre": "Hai tập riêng: phạm vi chỉ có ảnh; phạm vi có ít nhất hai video thử với dung lượng biết trước.",
+    "steps": [
+      "Mở nút cộng, chọn Video lớn và đợi đọc xong danh sách.",
+      "Ở tập chỉ có ảnh, kiểm số 0 và thông báo nói rõ phạm vi quyền.",
+      "Chọn Quản lý mục được chọn; trong lần thử có video, cấp thêm video rồi làm mới.",
+      "Với danh sách có dữ liệu, đối chiếu thứ tự dung lượng và chạm ảnh nhỏ để xem trước; thử quay lại mà không dọn."
+    ],
+    "expected": "Trạng thái rỗng không khẳng định toàn thiết bị không có video. Khi có video được phép, danh sách và thứ tự phù hợp dữ liệu thử; xem trước mở đúng mục. Nhánh dọn video chỉ nghiệm thu riêng bằng nguồn giả hoặc bộ thử đã được cho phép.",
+    "evidence": "Ảnh trước/sau, tập ID hoặc tệp kết quả của từng nhánh; ghi riêng điều kiện và kết quả quan sát.",
+    "mode": "Thiết bị thử; dùng dữ liệu giả ở ranh giới dọn",
+    "priority": "Cao",
+    "checks": [
+      "Có phản hồi khi tải; mở đúng trang Video lớn.",
+      "Thông báo nêu phạm vi quyền, không suy toàn thiết bị rỗng.",
+      "Danh sách mới phản ánh video thực được cấp quyền.",
+      "Thứ tự và xem trước đúng ID; không phát sinh dọn ngoài ý muốn."
+    ],
+    "shots": [
+      [
+        25,
+        [
+          35,
+          1380,
+          670,
+          1600
+        ]
+      ],
+      [
+        26,
+        [
+          30,
+          140,
+          800,
+          510
+        ]
+      ],
+      [
+        38,
+        [
+          35,
+          260,
+          795,
+          920
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A25 mở menu có Video lớn; A26 là màn cũ chỉ nêu chưa có nội dung; A38 là màn mới ghi 0 mục, nút Quản lý mục được chọn và thông báo không có video trong phạm vi được phép đọc. Chưa có video có dữ liệu hoặc ảnh xem trước.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-TOOL-01",
+        "file": "TC-TOOL-01-01.png",
+        "title": "Đối chiếu A25, A26 cho TC-TOOL-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 780,
+        "sources": [
+          {
+            "source": "A25",
+            "source_sha256": "3707f6124952950f8602c04cc850dd76cc7db1bf31ce3c679945d98dafeadfff",
+            "crop": [
+              35,
+              1380,
+              670,
+              1600
+            ],
+            "boxes": 1
+          },
+          {
+            "source": "A26",
+            "source_sha256": "0487f1833d9043c1b7673ca9e326a0945e4effc93be67e2a9786f5354b8e6ae1",
+            "crop": [
+              30,
+              140,
+              800,
+              510
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 40,
+        "caption": "Hình 5.40. Đối chiếu A25, A26 cho TC-TOOL-01."
+      },
+      {
+        "case": "TC-TOOL-01",
+        "file": "TC-TOOL-01-02.png",
+        "title": "Đối chiếu A38 cho TC-TOOL-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1161,
+        "sources": [
+          {
+            "source": "A38",
+            "source_sha256": "26a60d6ce94649c4479e3fb4ae1e970c70342b491ad5e904f9a533a4a6de4999",
+            "crop": [
+              35,
+              260,
+              795,
+              920
+            ],
+            "boxes": 3
+          }
+        ],
+        "number": 41,
+        "caption": "Hình 5.41. Đối chiếu A38 cho TC-TOOL-01."
+      }
+    ],
+    "figure_numbers": [
+      40,
+      41
+    ]
+  },
+  {
+    "id": "TC-TOOL-02",
+    "title": "Ảnh màn hình: xem, chọn, bảo vệ và làm mới",
+    "context": "Ảnh chụp màn hình có thể là giấy tờ hoặc thông tin quan trọng; xuất hiện trong danh sách không đồng nghĩa cần xóa.",
+    "pre": "Phạm vi quyền có ảnh màn hình thử và ảnh đối chứng; ghi ID trước khi thử, chưa xóa dữ liệu.",
+    "steps": [
+      "Mở công cụ Ảnh màn hình, kiểm số mục và từng ảnh so với dữ liệu tham chiếu.",
+      "Khi chưa chọn, kiểm nút Chưa chọn mục nào bị vô hiệu hóa; chạm Xem trên một ảnh.",
+      "Chọn một ảnh, bảo vệ ảnh khác và kiểm tổng chọn/danh sách dự định dọn.",
+      "Bỏ chọn rồi Làm mới; thay đổi phạm vi quyền trong lần riêng và kiểm lại danh sách."
+    ],
+    "expected": "Xem mở đúng ID; chưa chọn không gửi xóa. Ảnh bảo vệ bị loại khỏi yêu cầu dọn. Làm mới phản ánh phạm vi hiện tại và không gợi ý tất cả ảnh màn hình là bản thừa.",
+    "evidence": "Ảnh trước/sau, tập ID hoặc tệp kết quả của từng nhánh; ghi riêng điều kiện và kết quả quan sát.",
+    "mode": "Thiết bị thử; dùng dữ liệu giả ở ranh giới dọn",
+    "priority": "Cao",
+    "checks": [
+      "Đối chiếu phân loại từng mục; số 9 trên ảnh không là nhãn chuẩn.",
+      "0 mục chọn không có yêu cầu xóa; xem đúng ảnh.",
+      "Ảnh bảo vệ không có trong tập gửi dọn dù đã được chọn.",
+      "Bỏ chọn gỡ trạng thái dọn; làm mới nhận phạm vi quyền mới."
+    ],
+    "shots": [
+      [
+        27,
+        [
+          30,
+          140,
+          800,
+          510
+        ]
+      ],
+      [
+        39,
+        [
+          35,
+          195,
+          795,
+          930
+        ]
+      ],
+      [
+        39,
+        [
+          35,
+          940,
+          795,
+          1335
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A27 là màn cũ chưa có nội dung; A39 là màn mới có 9 mục, nút quản lý quyền, nút xóa vô hiệu hóa, Làm mới và Xem/Chọn/Bảo vệ trên từng mục. Bộ ảnh chưa ghi lại trạng thái sau chọn hoặc sau bảo vệ trong công cụ này.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-TOOL-02",
+        "file": "TC-TOOL-02-01.png",
+        "title": "Đối chiếu A27, A39 cho TC-TOOL-02",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1257,
+        "sources": [
+          {
+            "source": "A27",
+            "source_sha256": "f55e47cf33641bf9500500b34229a564cc03e1da3b26463f710f180436f9c0d0",
+            "crop": [
+              30,
+              140,
+              800,
+              510
+            ],
+            "boxes": 1
+          },
+          {
+            "source": "A39",
+            "source_sha256": "fe76eb04341341b873676319eb1f325f99bf4f6511191fb5fe2b6c6a7584bf1e",
+            "crop": [
+              35,
+              195,
+              795,
+              930
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 42,
+        "caption": "Hình 5.42. Đối chiếu A27, A39 cho TC-TOOL-02."
+      },
+      {
+        "case": "TC-TOOL-02",
+        "file": "TC-TOOL-02-02.png",
+        "title": "Đối chiếu A39 cho TC-TOOL-02",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 819,
+        "sources": [
+          {
+            "source": "A39",
+            "source_sha256": "fe76eb04341341b873676319eb1f325f99bf4f6511191fb5fe2b6c6a7584bf1e",
+            "crop": [
+              35,
+              940,
+              795,
+              1335
+            ],
+            "boxes": 2
+          }
+        ],
+        "number": 43,
+        "caption": "Hình 5.43. Đối chiếu A39 cho TC-TOOL-02."
+      }
+    ],
+    "figure_numbers": [
+      42,
+      43
+    ]
+  },
+  {
+    "id": "TC-REPORT-01",
+    "title": "Đọc dung lượng và xuất báo cáo CSV",
+    "context": "Người dùng muốn biết phần có thể xem xét dọn và lưu báo cáo ra tệp để đối chiếu.",
+    "pre": "Có nhóm thử với kích thước từng ảnh đã biết; lần riêng không có nhóm; giữ cấu hình và dữ liệu không đổi.",
+    "steps": [
+      "Mở Bộ nhớ, ghi từng chỉ số cùng đơn vị, phân biệt bộ nhớ thiết bị và ước tính ảnh có thể dọn.",
+      "Chọn Xuất báo cáo CSV trên phiên có dữ liệu; lưu tệp trong vùng thử.",
+      "Mở tệp, kiểm tiếng Việt và các cột Nhóm, Số ảnh, Ảnh đề xuất dọn, Dung lượng dọn (MB); đối chiếu từng dòng.",
+      "Lặp riêng nhánh hủy chia sẻ và nhánh chưa có nhóm; kiểm thông báo, không khẳng định tệp đã lưu khi chưa xác nhận."
+    ],
+    "expected": "Ước tính không được gọi là dung lượng đã giải phóng. Tệp có cấu trúc và số liệu tái tính được từ phiên tương ứng; phạm vi ảnh giữ/bảo vệ cần đối chiếu quy ước báo cáo. Hủy không báo lưu thành công; chưa có dữ liệu được giải thích rõ.",
+    "evidence": "Ảnh trước/sau, tập ID hoặc tệp kết quả của từng nhánh; ghi riêng điều kiện và kết quả quan sát.",
+    "mode": "Thiết bị thử; dùng dữ liệu giả ở ranh giới dọn",
+    "priority": "Vừa",
+    "checks": [
+      "Mỗi con số có đơn vị và nguồn; chưa dọn thì không gọi đã giải phóng.",
+      "Ghi đường dẫn/tệp thật; mở chia sẻ không đồng nghĩa lưu xong.",
+      "Tái tính số ảnh và dung lượng; kiểm chính sách loại ảnh được giữ.",
+      "Mỗi nhánh có biên bản riêng; không báo thành công sau hủy."
+    ],
+    "shots": [
+      [
+        29,
+        [
+          35,
+          690,
+          795,
+          1165
+        ]
+      ],
+      [
+        31,
+        [
+          35,
+          1290,
+          795,
+          1535
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A29/A31 là hai ảnh lặp cùng màn Bộ nhớ: 78%, 42,4/54,1 GB, phần có thể dọn 0,33 GB và nút Xuất báo cáo CSV. Chưa có tệp CSV, ảnh chia sẻ hoặc dung lượng sau khi dọn. Không dùng các nhãn này làm số đo hiệu năng hoặc dung lượng thực giải phóng.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-REPORT-01",
+        "file": "TC-REPORT-01-01.png",
+        "title": "Đối chiếu A29, A31 cho TC-REPORT-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 922,
+        "sources": [
+          {
+            "source": "A29",
+            "source_sha256": "ccf1485928695a6d16f942e9dd3688408979e9b4692382b869c830ad5d1a6269",
+            "crop": [
+              35,
+              690,
+              795,
+              1165
+            ],
+            "boxes": 0
+          },
+          {
+            "source": "A31",
+            "source_sha256": "ccf1485928695a6d16f942e9dd3688408979e9b4692382b869c830ad5d1a6269",
+            "crop": [
+              35,
+              1290,
+              795,
+              1535
+            ],
+            "boxes": 2
+          }
+        ],
+        "number": 44,
+        "caption": "Hình 5.44. Đối chiếu A29, A31 cho TC-REPORT-01."
+      }
+    ],
+    "figure_numbers": [
+      44
+    ]
+  },
+  {
+    "id": "TC-SET-01",
+    "title": "Thông tin ứng dụng và tùy chọn bảo vệ, quét tự động",
+    "context": "Người dùng cần hiểu việc bật một công tắc có ý nghĩa gì, nhất là các lựa chọn có thể tác động việc giữ ảnh.",
+    "pre": "Bản thử có thể đọc cấu hình trước/sau; dùng ảnh giả cho các phép kiểm dọn; chưa có biên bản lịch nền.",
+    "steps": [
+      "Mở Cài đặt và đọc mô hình, riêng tư, phiên bản cùng các tùy chọn bảo vệ.",
+      "Đổi tùy chọn giữ ảnh yêu thích và ưu tiên độ phân giải trên fixture đã biết, kiểm kết quả chọn ảnh.",
+      "Bật/tắt Quét tự động, đóng mở lại để kiểm việc lưu cấu hình.",
+      "Nếu đánh giá lịch tự động, thực hiện một phép thử riêng có log đăng ký lịch, điều kiện chạy và thời điểm tác vụ bắt đầu."
+    ],
+    "expected": "Thông tin hiển thị và cấu hình lưu thống nhất. Ưu tiên độ phân giải không được mô tả là tự chọn ảnh đẹp nhất. Công tắc quét tự động bật chưa đủ chứng minh hệ điều hành đã lập lịch hoặc chạy đúng điều kiện.",
+    "evidence": "Ảnh trước/sau, tập ID hoặc tệp kết quả của từng nhánh; ghi riêng điều kiện và kết quả quan sát.",
+    "mode": "Thiết bị thử; dùng dữ liệu giả ở ranh giới dọn",
+    "priority": "Vừa",
+    "checks": [
+      "Phân biệt thông tin giới thiệu với phép đo hoặc bằng chứng thực thi.",
+      "Thay đổi chính sách được kiểm bằng danh sách ID trên dữ liệu giả.",
+      "Ghi cấu hình lưu, không chỉ trạng thái công tắc đang hiển thị.",
+      "Chỉ kết luận lịch chạy khi có log điều kiện và thời điểm thật."
+    ],
+    "shots": [
+      [
+        22,
+        [
+          40,
+          0,
+          790,
+          565
+        ]
+      ],
+      [
+        22,
+        [
+          40,
+          620,
+          790,
+          1140
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A22 hiển thị các công tắc, thông tin DINOv2 Small/ONNX/chạy trên máy và phiên bản 0.1.0. Công tắc Quét tự động đang bật trên ảnh; chưa có nhật ký lịch nền hay ảnh chứng minh một lần chạy tự động.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-SET-01",
+        "file": "TC-SET-01-01.png",
+        "title": "Đối chiếu A22, A22 cho TC-SET-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1048,
+        "sources": [
+          {
+            "source": "A22",
+            "source_sha256": "e6e0dc1f8ee19d0874e7006a8de66f929c7bae4dda83136307f45659c7a20174",
+            "crop": [
+              40,
+              0,
+              790,
+              565
+            ],
+            "boxes": 0
+          },
+          {
+            "source": "A22",
+            "source_sha256": "e6e0dc1f8ee19d0874e7006a8de66f929c7bae4dda83136307f45659c7a20174",
+            "crop": [
+              40,
+              620,
+              790,
+              1140
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 45,
+        "caption": "Hình 5.45. Đối chiếu A22, A22 cho TC-SET-01."
+      }
+    ],
+    "figure_numbers": [
+      45
+    ]
+  },
+  {
+    "group": "Khôi phục và lưu cục bộ",
+    "id": "TC-RESTORE-01",
+    "title": "Dọn ngay sau khi mở lại phiên đã lưu",
+    "context": "Người dùng không quét lại mà mở nhóm của lần trước để tiếp tục dọn.",
+    "pre": "Snapshot giả có A/B/C và nhóm; danh sách feature chưa nạp; API giả xác nhận xóa B.",
+    "steps": [
+      "Khởi tạo dịch vụ từ snapshot thử.",
+      "Mở nhóm đã lưu và xác nhận dọn B.",
+      "Cho API trả [B].",
+      "Kiểm ngoại lệ, ID còn lại và khả năng mở A/C."
+    ],
+    "expected": "Không RangeError hoặc cập nhật nhầm vì hai danh sách khác chiều dài. A/C còn đúng ID; xóa B không đòi truy cập một feature không tồn tại. Chỉ thử nguồn giả cho tới khi đường này đã được xác minh an toàn.",
+    "evidence": "Snapshot fixture, stack trace nếu có và state trước/sau.",
+    "mode": "Kiểm thử tích hợp với API giả",
+    "priority": "Rất cao",
+    "checks": [
+      "Dữ liệu nhóm tồn tại nhưng feature chưa được nạp.",
+      "Không dựa vào chỉ số feature không còn tương ứng.",
+      "Chỉ B được xác nhận xóa.",
+      "A/C mở đúng ID; không lỗi vượt chỉ số."
+    ],
+    "shots": [],
+    "diagram": [
+      "Phiên đã lưu có A/B/C; thiếu feature",
+      "Mở lại; API giả xác nhận xóa B",
+      "Không lỗi chỉ số; A/C còn đúng ID"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-RESTORE-01",
+        "file": "TC-RESTORE-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-RESTORE-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 46,
+        "caption": "Hình 5.46. Sơ đồ điều kiện kiểm tra của TC-RESTORE-01."
+      }
+    ],
+    "figure_numbers": [
+      46
+    ]
+  },
+  {
+    "group": "Khôi phục và lưu cục bộ",
+    "id": "TC-RESTORE-02",
+    "title": "Tệp phiên bị ghi dang dở hoặc sai định dạng",
+    "context": "Ứng dụng bị kết thúc khi lưu dữ liệu hoặc tệp cục bộ không còn hợp lệ.",
+    "pre": "Bản thử dùng thư mục dữ liệu tạm; có JSON thiếu phần cuối và JSON đúng cú pháp nhưng thiếu trường.",
+    "steps": [
+      "Thay tệp phiên trong thư mục thử bằng JSON dang dở.",
+      "Mở ứng dụng và quan sát khả năng vào màn chủ.",
+      "Lặp lại với JSON thiếu trường hoặc phiên bản không hỗ trợ.",
+      "Tạo phiên hợp lệ mới rồi đóng và mở lại."
+    ],
+    "expected": "Không lỗi lặp khiến ứng dụng không thể mở. Có cơ chế bỏ dữ liệu không hợp lệ hoặc yêu cầu quét lại rõ ràng; không bịa nhóm từ trường thiếu. Phiên hợp lệ mới có thể được lưu và phục hồi.",
+    "evidence": "Fixture tệp lỗi, log đọc tệp và nội dung phiên hợp lệ sau phục hồi.",
+    "mode": "Kiểm thử lưu trữ trong thư mục tạm",
+    "priority": "Cao",
+    "checks": [
+      "Chỉ thay tệp trong thư mục thử, không dữ liệu cá nhân.",
+      "Ứng dụng vẫn vào được trạng thái có thể thao tác.",
+      "Phân biệt lỗi cú pháp với dữ liệu thiếu trường/version.",
+      "Phiên mới được đọc lại; không tái xuất hiện nhóm bịa từ tệp lỗi."
+    ],
+    "shots": [],
+    "diagram": [
+      "JSON dang dở / thiếu trường",
+      "Đọc từ thư mục thử độc lập",
+      "Không kẹt mở app; tạo lại phiên hợp lệ"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-RESTORE-02",
+        "file": "TC-RESTORE-02-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-RESTORE-02",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 47,
+        "caption": "Hình 5.47. Sơ đồ điều kiện kiểm tra của TC-RESTORE-02."
+      }
+    ],
+    "figure_numbers": [
+      47
+    ]
+  },
+  {
+    "group": "Bộ nhớ đệm đặc trưng",
+    "id": "TC-CACHE-01",
+    "title": "Chỉnh sửa ảnh nhưng định danh không đổi",
+    "context": "Người dùng cắt hoặc thay đổi nội dung ảnh bằng ứng dụng hệ thống sau lần quét trước.",
+    "pre": "Một ảnh A đã có cache; ghi ID và nội dung ban đầu; chọn thao tác chỉnh sửa giữ ID trên thiết bị thử.",
+    "steps": [
+      "Quét A để tạo cache và lưu cấu hình.",
+      "Chỉnh sửa đáng kể nội dung A, kiểm ID có giữ nguyên hay không.",
+      "Quét lại khi cache vẫn tồn tại.",
+      "So với lần quét mới không có cache trên cùng nội dung đã sửa."
+    ],
+    "expected": "Nếu ID giữ nguyên, cần xác minh cơ chế làm mới; không nhận cache cũ là hợp lệ một cách mặc định. Sai khác giữa warm và cold sau sửa phải được ghi thành vấn đề freshness. Nếu OS tạo ID mới, ghi ca không kiểm được điều kiện giữ ID và chọn dữ liệu khác.",
+    "evidence": "ID trước/sau, cache hit, đặc trưng và nhóm warm/cold.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi ID, phiên bản model và dấu vết nội dung ban đầu.",
+      "Nếu ID đổi, ghi không đáp ứng tiền điều kiện của nhánh giữ ID.",
+      "Đếm hit/miss, xác minh cache cũ không dùng sai nội dung.",
+      "Đối chiếu với cold scan cùng nội dung sau sửa."
+    ],
+    "shots": [],
+    "diagram": [
+      "A đã có cache; chỉnh nội dung A",
+      "Giữ ID nếu OS hỗ trợ; quét lại",
+      "So với quét mới cùng nội dung đã sửa"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-CACHE-01",
+        "file": "TC-CACHE-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-CACHE-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 48,
+        "caption": "Hình 5.48. Sơ đồ điều kiện kiểm tra của TC-CACHE-01."
+      }
+    ],
+    "figure_numbers": [
+      48
+    ]
+  },
+  {
+    "group": "Bộ nhớ đệm đặc trưng",
+    "id": "TC-CACHE-02",
+    "title": "Cache sai phiên bản hoặc sai cấu trúc",
+    "context": "Ứng dụng đọc dữ liệu đệm cũ hoặc tệp bị hỏng.",
+    "pre": "Cache thử có sai magic, version hoặc chiều vector; không dùng thư mục dữ liệu cá nhân.",
+    "steps": [
+      "Đưa từng fixture lỗi vào thư mục tạm.",
+      "Khởi tạo thành phần cache và bắt đầu quét ảnh hợp lệ.",
+      "Ghi dữ liệu nào bị từ chối và ảnh nào được tính mới.",
+      "Lưu cache hợp lệ rồi đọc lại."
+    ],
+    "expected": "Tệp không tương thích không tạo vector sai chiều cho mô hình nhóm. Ứng dụng không crash kéo dài; tính lại hoặc xử lý theo chính sách có thể kiểm chứng. Cache mới được đọc đúng và không làm thay đổi album hoặc ảnh nguồn.",
+    "evidence": "Header fixture, log loại bỏ cache, số vector tính mới và kết quả đọc lại.",
+    "mode": "Kiểm thử đơn vị và tích hợp lưu trữ",
+    "priority": "Cao",
+    "checks": [
+      "Mỗi lỗi cấu trúc là một fixture và lần chạy riêng.",
+      "Không đưa vector sai chiều vào bộ gom nhóm.",
+      "Ghi từ chối cache hoặc tính mới theo hành vi thật.",
+      "Cache mới đọc đúng, album và ảnh nguồn không bị ảnh hưởng."
+    ],
+    "shots": [],
+    "diagram": [
+      "Cache sai version / chiều vector",
+      "Đọc từng fixture lỗi riêng",
+      "Từ chối hoặc tính lại; không dùng sai"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-CACHE-02",
+        "file": "TC-CACHE-02-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-CACHE-02",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 49,
+        "caption": "Hình 5.49. Sơ đồ điều kiện kiểm tra của TC-CACHE-02."
+      }
+    ],
+    "figure_numbers": [
+      49
+    ]
+  },
+  {
+    "group": "Bộ nhớ đệm đặc trưng",
+    "id": "TC-CACHE-03",
+    "title": "Quét lại thư viện không thay đổi",
+    "context": "Người dùng mở lại và quét cùng thư viện để xem có ảnh cần dọn hay không.",
+    "pre": "Tập 100 ảnh có ID/nội dung cố định; cấu hình và mô hình không đổi.",
+    "steps": [
+      "Chạy phiên đầu khi chưa có feature cache.",
+      "Chạy lại sau khi cache đã lưu hợp lệ.",
+      "Đối chiếu cache hit/miss, số ảnh thành công và nhóm.",
+      "Ghi thời gian cả hai lần nhưng chưa kết luận tối ưu từ một mẫu."
+    ],
+    "expected": "Quan hệ ID–feature được giữ; không xuất hiện ảnh hoặc nhóm thừa do đọc cache. Hai phiên cùng dữ liệu/cấu hình phải được phân tích nếu khác kết quả. Giảm thời gian chỉ được khẳng định sau phép đo lặp đủ và điều kiện tương đương.",
+    "evidence": "Cache hit/miss, manifest, cấu hình, nhóm và thời gian từng lần.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi mốc pha đọc ảnh, suy luận và gom nhóm.",
+      "Giữ nguyên ID, nội dung, model và cấu hình.",
+      "Đúng mapping ID–feature và nhóm, không chỉ nhanh hơn.",
+      "Công bố đủ mẫu trước khi kết luận tối ưu."
+    ],
+    "shots": [],
+    "diagram": [
+      "100 ID/nội dung không đổi",
+      "Quét lạnh rồi quét có cache",
+      "Đúng ID/nhóm; đo lặp trước kết luận nhanh"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-CACHE-03",
+        "file": "TC-CACHE-03-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-CACHE-03",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 50,
+        "caption": "Hình 5.50. Sơ đồ điều kiện kiểm tra của TC-CACHE-03."
+      }
+    ],
+    "figure_numbers": [
+      50
+    ]
+  },
+  {
+    "group": "Album nội bộ",
+    "id": "TC-ALBUM-01",
+    "title": "Thêm ảnh vào album qua nhiều lần",
+    "context": "Người dùng muốn bổ sung ảnh vào album đã có thay vì thay thế toàn bộ.",
+    "pre": "Album đang chứa A/B; thống nhất nghiệp vụ thêm tích lũy trước khi đánh giá.",
+    "steps": [
+      "Thêm B/C vào album A/B.",
+      "Kiểm danh sách ID và mở album.",
+      "Đóng, mở lại ứng dụng để đọc dữ liệu lưu.",
+      "Thêm danh sách rỗng rồi kiểm lại."
+    ],
+    "expected": "Nếu nghiệp vụ tích lũy, album còn A/B/C, không lặp B; thêm rỗng không làm mất ảnh. Việc album là danh sách nội bộ không được diễn giải thành album hệ điều hành đã được tạo.",
+    "evidence": "ID trước/sau, dữ liệu albums.json thử và ảnh hiển thị sau mở lại.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "B đã có sẵn, kiểm hành vi thêm trùng.",
+      "Theo nghiệp vụ tích lũy, tập là A/B/C và chỉ một B.",
+      "Dữ liệu lưu giữ đúng ID sau mở lại.",
+      "Thêm rỗng không xóa danh sách có sẵn."
+    ],
+    "shots": [],
+    "diagram": [
+      "Album nội bộ có A/B",
+      "Thêm B/C; lưu và mở lại",
+      "Nếu thêm tích lũy: A/B/C, không lặp B"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-ALBUM-01",
+        "file": "TC-ALBUM-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-ALBUM-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 51,
+        "caption": "Hình 5.51. Sơ đồ điều kiện kiểm tra của TC-ALBUM-01."
+      }
+    ],
+    "figure_numbers": [
+      51
+    ]
+  },
+  {
+    "group": "Album nội bộ",
+    "id": "TC-ALBUM-02",
+    "title": "Ảnh trong album đã bị xóa bên ngoài",
+    "context": "Người dùng xóa ảnh bằng thư viện hệ thống nhưng album nội bộ vẫn lưu ID.",
+    "pre": "Album có A/B/C; chỉ dùng thư viện thử có thể phục hồi.",
+    "steps": [
+      "Lưu album, thoát Cleanify.",
+      "Xóa B bằng ứng dụng hệ thống trên dữ liệu thử.",
+      "Mở lại album và chạm vị trí từng ảnh.",
+      "Thêm ảnh D rồi mở lại ứng dụng."
+    ],
+    "expected": "Không mở nhầm C thay vị trí B hoặc crash do tham chiếu mất. Ảnh không còn tồn tại được xử lý theo chính sách giao diện; A/C/D không mất theo. Kết quả phải ghi chính sách thực tế, không mặc định đã có tự động dọn ID.",
+    "evidence": "Manifest nguồn, ID album và trạng thái ô ảnh lỗi.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi ID album và ba tham chiếu ảnh ban đầu.",
+      "Chỉ xóa B trong bộ thử đã được phép.",
+      "Không dịch vị trí dẫn tới mở nhầm ảnh khác.",
+      "Ảnh D được thêm mà A/C không bị mất."
+    ],
+    "shots": [],
+    "diagram": [
+      "Album lưu ID A/B/C",
+      "Nguồn thử mất B; thêm D",
+      "Không mở nhầm C; giữ A/C/D"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-ALBUM-02",
+        "file": "TC-ALBUM-02-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-ALBUM-02",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 52,
+        "caption": "Hình 5.52. Sơ đồ điều kiện kiểm tra của TC-ALBUM-02."
+      }
+    ],
+    "figure_numbers": [
+      52
+    ]
+  },
+  {
+    "group": "Album nội bộ",
+    "id": "TC-ALBUM-03",
+    "title": "Tên album có dấu và trùng tên",
+    "context": "Người dùng tạo các album tên tiếng Việt giống nhau hoặc có khoảng trắng đầu cuối.",
+    "pre": "Dữ liệu thử; ghi quy tắc chấp nhận tên của giao diện hiện tại.",
+    "steps": [
+      "Tạo album tên “Kỷ niệm Đà Lạt”.",
+      "Tạo thêm album trùng tên nếu giao diện cho phép.",
+      "Thêm ảnh khác nhau vào từng album.",
+      "Đóng, mở lại và kiểm dữ liệu theo ID album."
+    ],
+    "expected": "Tên tiếng Việt không bị mất dấu. Nếu cho trùng tên, các album vẫn có ID riêng và không trộn ảnh; nếu chặn, thông báo rõ. Không áp yêu cầu cấm trùng tên khi nghiệp vụ chưa quy định.",
+    "evidence": "ID, tên và danh sách ảnh của từng album sau lưu.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Tên tiếng Việt giữ dấu và chuỗi đã chấp nhận.",
+      "Ghi chính sách thật: cho trùng hoặc báo không chấp nhận.",
+      "Nếu tên trùng, ID album và tập ảnh vẫn độc lập.",
+      "Không trộn dữ liệu khi lưu/đọc lại theo tên giống nhau."
+    ],
+    "shots": [],
+    "diagram": [
+      "Tên “Kỷ niệm Đà Lạt”",
+      "Tạo tên trùng, thêm ảnh riêng",
+      "Giữ dấu; phân biệt theo ID album"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-ALBUM-03",
+        "file": "TC-ALBUM-03-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-ALBUM-03",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 53,
+        "caption": "Hình 5.53. Sơ đồ điều kiện kiểm tra của TC-ALBUM-03."
+      }
+    ],
+    "figure_numbers": [
+      53
+    ]
+  },
+  {
+    "group": "Giao diện và điều hướng",
+    "id": "TC-UI-01",
+    "title": "Màn hình nhỏ, chữ lớn và chế độ tối",
+    "context": "Người dùng tăng cỡ chữ để dễ đọc hoặc sử dụng điện thoại màn nhỏ.",
+    "pre": "Thiết bị/emulator có kích thước ghi rõ; hai mức cỡ chữ hệ thống; có kết quả quét thử.",
+    "steps": [
+      "Mở màn chủ, tiến trình, thư viện và chi tiết ở cỡ chữ mặc định.",
+      "Tăng cỡ chữ hệ thống rồi lặp lại.",
+      "Chuyển sáng/tối và kiểm trạng thái ảnh chọn/bảo vệ.",
+      "Mở xác nhận dọn bằng API giả, thử nút hủy và quay lại."
+    ],
+    "expected": "Thông tin chính đọc được; không che nút xác nhận/hủy; không tràn gây mất thao tác. Trạng thái giữ/bảo vệ phân biệt được ở hai theme. Ghi rõ màn và kích thước khi có overflow.",
+    "evidence": "Screenshot Flutter ở từng cấu hình; log overflow nếu có; không dùng preview web thay thế.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi kích thước, cỡ chữ và mọi vùng nút quan trọng.",
+      "Chữ không che thao tác; kiểm cuộn và overflow.",
+      "Ảnh chọn/bảo vệ phân biệt được trên cả hai theme.",
+      "Nút hủy/xác nhận không bị dock hoặc bàn phím che."
+    ],
+    "shots": [
+      [
+        24,
+        [
+          30,
+          140,
+          800,
+          840
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A24 thể hiện trang chủ chế độ tối. Các ảnh A15/A16 ở nhóm so sánh còn cho thấy thanh điều hướng có thể che một phần vùng nút phía dưới. Chưa có thông số màn hình hay ảnh khi tăng cỡ chữ để nghiệm thu khả năng truy cập.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-UI-01",
+        "file": "TC-UI-01-01.png",
+        "title": "Đối chiếu A24 cho TC-UI-01",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 1200,
+        "sources": [
+          {
+            "source": "A24",
+            "source_sha256": "7d65889e4fd7d6d20504b563b15a7863878063af5fce6c4c0c89995dc561ed5a",
+            "crop": [
+              30,
+              140,
+              800,
+              840
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 54,
+        "caption": "Hình 5.54. Đối chiếu A24 cho TC-UI-01."
+      }
+    ],
+    "figure_numbers": [
+      54
+    ]
+  },
+  {
+    "group": "Giao diện và điều hướng",
+    "id": "TC-UI-02",
+    "title": "Chuyển tab trong lúc quét",
+    "context": "Người dùng muốn xem cài đặt hoặc bộ nhớ trong lúc tác vụ đang hoạt động.",
+    "pre": "Tập 100 ảnh mới; đã bắt đầu quét; ghi dịch vụ quét dùng chung.",
+    "steps": [
+      "Chuyển khỏi tiến trình sang tab khác khi đang xử lý.",
+      "Quay lại tiến trình sau một khoảng thời gian.",
+      "Thử nút back và mở lại.",
+      "Đợi hoàn tất rồi xem kết quả."
+    ],
+    "expected": "Không tạo phiên mới chỉ vì dựng lại màn hình. Bộ đếm phản ánh dịch vụ hiện tại; không quay lùi do state màn cũ. Kết quả cuối gắn đúng phiên và không mất khi thay tab.",
+    "evidence": "Số lần quét, instance dịch vụ, video chuyển tab và bộ đếm.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi S1 trước khi đổi tab.",
+      "Bộ đếm thuộc S1, không khởi tạo S2 do dựng lại widget.",
+      "Back rồi mở lại không reset sai trạng thái.",
+      "Kết quả cuối còn nguyên và thuộc đúng dữ liệu S1."
+    ],
+    "shots": [],
+    "diagram": [
+      "Dịch vụ đang quét phiên S1",
+      "Đổi tab; back; mở lại tiến trình",
+      "Vẫn S1; bộ đếm nhất quán"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-UI-02",
+        "file": "TC-UI-02-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-UI-02",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 55,
+        "caption": "Hình 5.55. Sơ đồ điều kiện kiểm tra của TC-UI-02."
+      }
+    ],
+    "figure_numbers": [
+      55
+    ]
+  },
+  {
+    "group": "Giao diện và điều hướng",
+    "id": "TC-UI-03",
+    "title": "Không có nhóm và không phân tích được ảnh",
+    "context": "Hai phiên cùng có danh sách nhóm rỗng nhưng nguyên nhân khác nhau.",
+    "pre": "Fixture một: nhiều ảnh hợp lệ khác nội dung; fixture hai: tất cả ảnh không đọc được.",
+    "steps": [
+      "Chạy phiên một và ghi thông báo kết thúc.",
+      "Chạy phiên hai trong môi trường giả.",
+      "So số ảnh thành công, ảnh lỗi và lời giải thích.",
+      "Thử bắt đầu lại từ mỗi trạng thái."
+    ],
+    "expected": "Không có nhóm ở phiên một có thể là kết quả hợp lệ; phiên hai không được trình bày như đã phân tích đủ và không có ảnh gần giống. Người dùng được cung cấp thông tin đủ để phân biệt và thử lại.",
+    "evidence": "Hai bộ đếm cuối, thông báo và nhóm rỗng tương ứng.",
+    "mode": "Widget/integration test với fixture",
+    "priority": "Cao",
+    "checks": [
+      "Phiên một có số ảnh phân tích thành công lớn hơn 0.",
+      "Phiên hai có lỗi đọc ảnh được kích hoạt có kiểm soát.",
+      "Không có nhóm hợp lệ khác không phân tích được.",
+      "Cả hai nhánh có cách thử lại phù hợp, không kẹt chờ."
+    ],
+    "shots": [
+      [
+        28,
+        [
+          20,
+          130,
+          800,
+          620
+        ]
+      ],
+      [
+        30,
+        [
+          20,
+          130,
+          800,
+          620
+        ]
+      ]
+    ],
+    "diagram": null,
+    "actual": "A28 và A30 cùng một nội dung trang Nhóm ảnh có nút Quét thư viện ảnh. Đây là hai ảnh lặp, không phải hai lần chạy độc lập; cũng chưa chứng minh một phiên đã phân tích xong mà không có nhóm.",
+    "status": "Có ảnh giao diện liên quan; chưa đủ kết luận đạt toàn bộ",
+    "figures": [
+      {
+        "case": "TC-UI-03",
+        "file": "TC-UI-03-01.png",
+        "title": "Đối chiếu A28, A30 cho TC-UI-03",
+        "kind": "ảnh chụp thực tế, trích vùng",
+        "width": 2200,
+        "height": 925,
+        "sources": [
+          {
+            "source": "A28",
+            "source_sha256": "79d5fdf0514f7a70e2ff22f675b6ccfdd88a9b9fe6304d61982967c8528b4a2a",
+            "crop": [
+              20,
+              130,
+              800,
+              620
+            ],
+            "boxes": 1
+          },
+          {
+            "source": "A30",
+            "source_sha256": "79d5fdf0514f7a70e2ff22f675b6ccfdd88a9b9fe6304d61982967c8528b4a2a",
+            "crop": [
+              20,
+              130,
+              800,
+              620
+            ],
+            "boxes": 1
+          }
+        ],
+        "number": 56,
+        "caption": "Hình 5.56. Đối chiếu A28, A30 cho TC-UI-03."
+      }
+    ],
+    "figure_numbers": [
+      56
+    ]
+  },
+  {
+    "group": "Gián đoạn, dữ liệu nguồn và hiệu năng",
+    "id": "TC-LIFE-01",
+    "title": "Chuyển nền, khóa máy và bị kết thúc tiến trình",
+    "context": "Điện thoại chuyển sang cuộc gọi hoặc hệ điều hành thu hồi tài nguyên khi ứng dụng đang quét.",
+    "pre": "Tập 100 ảnh thử; ba lần chạy độc lập: chuyển nền, khóa màn hình, kết thúc tiến trình.",
+    "steps": [
+      "Tại giữa phiên, thực hiện từng loại gián đoạn.",
+      "Quay lại hoặc mở ứng dụng lại theo tình huống.",
+      "Quan sát trạng thái tác vụ, snapshot và tài nguyên.",
+      "Nếu không tiếp tục được, yêu cầu quét mới và kiểm dữ liệu nguồn."
+    ],
+    "expected": "Không giữ “đang quét” vô thời hạn. Phân biệt phục hồi kết quả gần nhất với tiếp tục đúng điểm quét dở. Ảnh nguồn không bị tác động bởi gián đoạn; phiên mới có thể khởi tạo trong điều kiện hợp lệ.",
+    "evidence": "Loại gián đoạn, thời điểm, log vòng đời và trạng thái sau mở lại.",
+    "mode": "Thiết bị thử",
+    "priority": "Cao",
+    "checks": [
+      "Ba loại gián đoạn được chạy riêng, ghi thời điểm.",
+      "Ghi thực tế tiếp tục, bắt đầu lại hoặc chỉ đọc kết quả cũ.",
+      "Không còn session/model mồ côi hoặc trạng thái chạy giả.",
+      "Phiên mới tạo được; không ảnh nguồn bị xóa vì gián đoạn."
+    ],
+    "shots": [],
+    "diagram": [
+      "S1 đang quét dữ liệu thử",
+      "Chuyển nền / khóa / kết thúc app",
+      "Phân biệt kết quả cũ với quét dở"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-LIFE-01",
+        "file": "TC-LIFE-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-LIFE-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 57,
+        "caption": "Hình 5.57. Sơ đồ điều kiện kiểm tra của TC-LIFE-01."
+      }
+    ],
+    "figure_numbers": [
+      57
+    ]
+  },
+  {
+    "group": "Gián đoạn, dữ liệu nguồn và hiệu năng",
+    "id": "TC-DATA-01",
+    "title": "Nguồn thay đổi sau khi lưu phiên",
+    "context": "Kết quả cũ chứa một ảnh đã bị xóa hoặc không còn được cấp quyền.",
+    "pre": "Snapshot A/B/C; thực hiện hai biến thể độc lập: xóa B và thu hẹp quyền bỏ B.",
+    "steps": [
+      "Lưu phiên và đóng ứng dụng.",
+      "Thay đổi nguồn hoặc quyền theo biến thể.",
+      "Mở lại nhóm và thử mở B.",
+      "Quan sát A/C, số lượng và khả năng bắt đầu quét lại."
+    ],
+    "expected": "Snapshot không được dùng như bảo đảm B còn tồn tại. Không mở nhầm ảnh khác hoặc gây lỗi chỉ số. Các ảnh còn hợp lệ được giữ; trạng thái thiếu ảnh được giải thích theo hành vi đã kiểm chứng.",
+    "evidence": "Snapshot, quyền/nguồn hiện tại và log resolve ID.",
+    "mode": "Thiết bị thử",
+    "priority": "Rất cao",
+    "checks": [
+      "Lưu ID nguồn và nội dung snapshot trước thay đổi.",
+      "Tách mất dữ liệu khỏi mất quyền thành hai lần riêng.",
+      "Không mở C khi người dùng chạm tham chiếu B đã mất.",
+      "A/C còn đúng; có thể tạo kết quả mới từ phạm vi hiện tại."
+    ],
+    "shots": [],
+    "diagram": [
+      "Phiên lưu A/B/C",
+      "Xóa B hoặc bỏ quyền B ở lần riêng",
+      "Không mở nhầm; A/C vẫn hợp lệ"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-DATA-01",
+        "file": "TC-DATA-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-DATA-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 58,
+        "caption": "Hình 5.58. Sơ đồ điều kiện kiểm tra của TC-DATA-01."
+      }
+    ],
+    "figure_numbers": [
+      58
+    ]
+  },
+  {
+    "group": "Gián đoạn, dữ liệu nguồn và hiệu năng",
+    "id": "TC-PERF-01",
+    "title": "Quét lạnh, quét có cache và tương tác khi tải lớn",
+    "context": "Người dùng có thư viện lớn và cần tác vụ hoàn tất mà vẫn điều khiển được giao diện.",
+    "pre": "Các tập 100/500/2.000 ảnh; cùng thiết bị, bản dựng và config; chưa chốt ngưỡng đạt thời gian/RAM.",
+    "steps": [
+      "Chạy từng tập chưa có cache, ghi thời gian từng pha và RAM đỉnh.",
+      "Lặp cùng tập khi cache hợp lệ; ghi hit/miss và số ảnh thành công.",
+      "Thử tạm dừng/hủy, cuộn và mở nhóm trong kịch bản tương ứng.",
+      "Lặp tối thiểu năm mẫu cho khảo sát nền và lưu mọi mẫu."
+    ],
+    "expected": "Có số đo tái lập kèm độ đầy đủ xử lý. Không tự gán đạt khi chưa có ngưỡng được thống nhất. Đánh giá riêng chậm UI, lỗi ảnh và thiếu bộ nhớ; không so hai lần có số ảnh thành công khác nhau như cùng khối lượng công việc.",
+    "evidence": "CSV số đo, điều kiện thiết bị, cấu hình, manifest, log lỗi và mốc thao tác.",
+    "mode": "Thiết bị thật với bộ ảnh thử",
+    "priority": "Cao",
+    "checks": [
+      "Ghi đủ thời gian pha, RAM đỉnh và số ảnh đọc được.",
+      "Cache hợp lệ được xác nhận bằng hit/miss.",
+      "Đo độ trễ thao tác riêng với tổng thời gian phiên.",
+      "Lưu tất cả mẫu; chưa đặt đạt nếu chưa chốt ngưỡng."
+    ],
+    "shots": [],
+    "diagram": [
+      "100 / 500 / 2.000 ảnh, cùng máy",
+      "Mỗi điều kiện ít nhất 5 lần đo",
+      "Báo thời gian, RAM, số đọc được và lỗi"
+    ],
+    "actual": "Chưa có ảnh thực thi hoặc nhật ký cho tình huống này trong bộ 40 ảnh. Hình kèm ca là sơ đồ dữ liệu và điều kiện cần kiểm, không phải kết quả quan sát từ ứng dụng.",
+    "status": "Chưa thực hiện; mới có đặc tả và sơ đồ kiểm tra",
+    "figures": [
+      {
+        "case": "TC-PERF-01",
+        "file": "TC-PERF-01-01.png",
+        "title": "Sơ đồ điều kiện kiểm tra của TC-PERF-01",
+        "kind": "sơ đồ đặc tả, chưa thực thi",
+        "width": 2200,
+        "height": 900,
+        "sources": [],
+        "number": 59,
+        "caption": "Hình 5.59. Sơ đồ điều kiện kiểm tra của TC-PERF-01."
+      }
+    ],
+    "figure_numbers": [
+      59
+    ]
+  }
+]

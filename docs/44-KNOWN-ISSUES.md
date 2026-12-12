@@ -22,6 +22,46 @@ Ghi phát hiện khi đọc code, tách lỗi đã quan sát bằng thực nghi�
 
 P0/P1/P2 là mức ưu tiên đề xuất cho triage, không phải thang severity đã được phê duyệt. Với ISS-03, đã thấy màn chi tiết tạo danh sách không lọc bảo vệ; chưa chạy tái hiện hoặc xác nhận mất dữ liệu thực tế. Ưu tiên fake API và fixture trước khi thử ảnh thật.
 
+## Đã sửa trong code ngày 11/12/2026
+
+Sửa code, CHƯA chạy analyze/test/build và chưa tái hiện trên thiết bị trong
+phiên đó (phiên làm việc không có Flutter SDK). Giữ issue ở trạng thái "chờ
+bằng chứng" cho tới khi có log lệnh và kết quả trên bộ ảnh thử.
+
+| ID | Thay đổi | Còn cần gì để đóng |
+| --- | --- | --- |
+| ISS-03 | `ScanService.xoa()` lọc `anhBaoVe` ngay trước khi gọi hệ điều hành; thêm `biChanXoa()` dùng chung cho nhãn nút, số liệu và danh sách gửi đi; chi tiết nhóm, Nhóm ảnh, Thư viện và Dọn an toàn đều đi qua bộ lọc này | TC-DELETE-01 bằng fake API, rồi bộ ảnh thử trên thiết bị |
+| ISS-04 | `Albums.themAnh` dựng tập hợp trước khi `clear()` | Thêm ảnh vào album đã có ids, mở lại app và đối chiếu `albums.json` |
+| ISS-06 | `doiChieuPhien()` đọc lại quyền và thư viện thật sau `khoiPhuc`, thay asset dựng-từ-dữ-liệu-lưu bằng asset thật, bỏ ảnh không còn thấy | Mở lại app sau khi thu hồi quyền, và sau khi xóa ảnh từ app Ảnh của máy |
+| ISS-14 | `dungNhom` không loại ảnh đại diện khỏi điều kiện `exact` | Chỉ có nghĩa khi ISS-09 xong; nay `allExact` vẫn false vì hash còn null |
+| ISS-15 | `xacNhanDon` trả `KetQuaDon`; mọi màn chỉ loại khỏi giao diện đúng id hệ điều hành xác nhận; có thông báo riêng cho hủy / rỗng / một phần / lỗi | TC-DELETE-02 với `[]` và `[B]` |
+| ISS-16 | `xoa()` xóa theo id thay vì `removeAt` song song hai danh sách; phiên khôi phục giữ lại nhóm còn hợp lệ thay vì xóa sạch | TC-RESTORE-01 bằng mock |
+
+| ISS-10 | Video lớn và Ảnh màn hình không còn là `_TrangTrong`: thêm `MediaStore` và hai màn trong `features/congcu`, xóa đi qua cùng `xacNhanDon`/`xoa()` | Chạy trên thiết bị có video và ảnh màn hình thật; kiểm nhánh hủy và xóa một phần |
+| ISS-13 | Màn Ảnh màn hình gọi `coPhaiAnhManHinh` (cờ MediaStore phía Kotlin) rồi mới rơi về `isScreenshotAsset` | Bộ ảnh thử có ảnh màn hình nằm ngoài thư mục Screenshots, kiểm trên Android |
+
+Phát hiện thêm khi rà giao diện quyền truy cập: phần ảnh không có giao diện
+quyền nào. Thiếu quyền chỉ hiện một dòng `s.loi` ở trang chủ; `quyenHanChe`
+được tính trong `ScanService` nhưng không màn nào đọc, nên spec mục 3.2 chưa
+từng được triển khai; `moCaiDatQuyen()` không có caller, nên nhánh
+`chonThemAnh() == false` — chính nhánh mà chú thích của hàm nói "giao diện phải
+chỉ người dùng sang màn Cài đặt" — rơi vào khoảng không. Không màn nào kiểm lại
+quyền khi quay về app. Đã thêm `TrangThaiQuyen`, `kiemQuyen()`/`xinQuyen()`,
+`features/shell/the_quyen.dart` và observer vòng đời ở `CleanifyApp`; cần xác
+nhận trên thiết bị, gồm cả nhánh từ chối quyền lần hai trên iOS.
+
+Phát hiện thêm khi làm hai màn công cụ: trên Android KHÔNG có đường nào mở lớp
+công cụ. `AppDock.toolsOpen` chỉ được bật bởi `_FabButton`, mà `_DockLayer` chỉ
+dựng FAB khi `!Platform.isAndroid`, nên Video lớn, Ảnh màn hình và Chẩn đoán
+đều không với tới được trên Android dù chú thích trong code nói "công cụ mở từ
+nút ở đầu trang". Đã thêm nút đó vào `home_android.dart`; cần xác nhận trên máy
+Android thật.
+
+Còn mở sau lần sửa này: lõi vẫn chưa tính SHA-256 nên không nhóm nào được xác
+nhận trùng từng byte (ISS-09) — tab "Trùng tuyệt đối" nay nói rõ điều đó thay
+vì để trống không giải thích. Bật đường hash là thay đổi pipeline, phải đo thời
+gian quét trước/sau trên thiết bị và đánh giá invalidation cache trước khi chốt.
+
 ## Rủi ro sản phẩm
 
 - Ghép sai có thể dẫn tới lựa chọn dọn sai: tách “tương tự” và “trùng hoàn toàn”, yêu cầu người dùng kiểm tra, đánh giá tập độc lập.

@@ -4,6 +4,7 @@ import 'package:photo_manager/photo_manager.dart';
 import '../../core/scanner/scan_service.dart';
 import '../../theme/pal.dart';
 import '../shell/anh_nho.dart';
+import '../shell/app_toast.dart';
 import 'album_store.dart';
 
 String _ngay(DateTime d) =>
@@ -69,11 +70,8 @@ class AlbumPage extends StatelessWidget {
                                 mainAxisSpacing: 14,
                                 childAspectRatio: .78,
                               ),
-                          itemBuilder: (context, i) => _TheAlbum(
-                            album: ds[i],
-                            service: service,
-                            pal: p,
-                          ),
+                          itemBuilder: (context, i) =>
+                              _TheAlbum(album: ds[i], service: service, pal: p),
                         ),
                 ),
                 const SizedBox(height: 10),
@@ -158,7 +156,8 @@ class AlbumChiTietPage extends StatelessWidget {
                       _NutDen(
                         label: 'Thêm ảnh',
                         pal: p,
-                        onTap: () => _chonAnh(context, a, theoId.values.toList()),
+                        onTap: () =>
+                            _chonAnh(context, a, theoId.values.toList()),
                       ),
                     ],
                   ),
@@ -181,11 +180,8 @@ class AlbumChiTietPage extends StatelessWidget {
                                   crossAxisSpacing: 8,
                                   mainAxisSpacing: 8,
                                 ),
-                            itemBuilder: (_, i) => AnhNho(
-                              anh[i],
-                              canh: 120,
-                              banKinh: 12,
-                            ),
+                            itemBuilder: (_, i) =>
+                                AnhNho(anh[i], canh: 120, banKinh: 12),
                           ),
                   ),
                 ],
@@ -203,11 +199,7 @@ class AlbumChiTietPage extends StatelessWidget {
     List<AssetEntity> nguon,
   ) async {
     if (nguon.isEmpty) {
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        const SnackBar(
-          content: Text('Chưa có ảnh đã quét. Hãy quét thư viện trước.'),
-        ),
-      );
+      AppToast.show('Chưa có ảnh đã quét. Hãy quét thư viện trước.');
       return;
     }
     final chon = await showModalBottomSheet<Set<String>>(
@@ -267,12 +259,11 @@ class _ChonAnhSheetState extends State<_ChonAnhSheet> {
             Expanded(
               child: GridView.builder(
                 itemCount: widget.nguon.length,
-                gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 4,
-                      crossAxisSpacing: 6,
-                      mainAxisSpacing: 6,
-                    ),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
+                  crossAxisSpacing: 6,
+                  mainAxisSpacing: 6,
+                ),
                 itemBuilder: (_, i) {
                   final a = widget.nguon[i];
                   final da = widget.daCo.contains(a.id);
@@ -294,7 +285,9 @@ class _ChonAnhSheetState extends State<_ChonAnhSheet> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(
-                              da ? Icons.check_circle : Icons.check_circle_outline,
+                              da
+                                  ? Icons.check_circle
+                                  : Icons.check_circle_outline,
                               color: Colors.white,
                             ),
                           ),
@@ -336,8 +329,7 @@ class _TheAlbum extends StatelessWidget {
     return GestureDetector(
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) =>
-              AlbumChiTietPage(service: service, albumId: album.id),
+          builder: (_) => AlbumChiTietPage(service: service, albumId: album.id),
         ),
       ),
       child: Column(

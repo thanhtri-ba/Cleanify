@@ -60,10 +60,7 @@ class Albums {
       if (f == null || !await f.exists()) return;
       final list = (jsonDecode(await f.readAsString()) as List)
           .cast<Map<String, dynamic>>();
-      value.value = [
-        for (final m in list)
-          if (Album.fromJson(m) case final a?) a,
-      ];
+      value.value = [for (final m in list) ?Album.fromJson(m)];
     } catch (_) {}
   }
 
@@ -88,9 +85,13 @@ class Albums {
   }
 
   static Future<void> themAnh(Album a, Iterable<String> ids) async {
+    // Dựng tập hợp TRƯỚC khi xóa. Trong một cascade, `clear()` chạy xong rồi
+    // mới tới `{...a.ids, ...ids}`, nên a.ids lúc đó đã rỗng và album mất hết
+    // id cũ — thêm ảnh biến thành thay ảnh (ISS-04).
+    final gop = <String>{...a.ids, ...ids};
     a.ids
       ..clear()
-      ..addAll({...a.ids, ...ids});
+      ..addAll(gop);
     value.value = [...value.value];
     await _luu();
   }

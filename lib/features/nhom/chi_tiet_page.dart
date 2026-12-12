@@ -9,14 +9,6 @@ import 'nhom_chung.dart';
 
 String _sp(double x, [int d = 1]) => x.toStringAsFixed(d).replaceAll('.', ',');
 
-String _nhanBang(double c) {
-  if (c >= .99) return 'Rất giống';
-  if (c >= .94) return 'Giống';
-  if (c >= .90) return 'Khá giống';
-  if (c >= .73) return 'Hơi giống';
-  return 'Khác biệt';
-}
-
 /// Chi tiết một nhóm: ảnh lớn, dải chọn, bảng so sánh, và nút dọn.
 class GroupDetailPage extends StatefulWidget {
   const GroupDetailPage({
@@ -39,6 +31,9 @@ class _GroupDetailPageState extends State<GroupDetailPage> {
   int _dang = 0;
   int _giu = 0;
 
+  /// Đang gửi yêu cầu dọn: nút bị vô hiệu để nhấn nhiều lần không gửi lặp.
+  bool _dangDon = false;
+
   DuplicateItem get _keeper => _anh[_giu];
 
   double _cos(DuplicateItem it) => it.modelCosine ?? it.similarity ?? 1;
@@ -47,7 +42,9 @@ class _GroupDetailPageState extends State<GroupDetailPage> {
     if (i == _giu) return 'ảnh giữ lại';
     if (it.exact) return 'trùng từng byte (SHA-256)';
     final c = _cos(it);
-    return '${c.toStringAsFixed(3).replaceAll('.', ',')}  ·  ${_nhanBang(c)}';
+    // cosineBand của lõi, không chép ngưỡng sang đây: bản chép tay còn mức
+    // 0,73 trong khi mức "Vừa" của lõi đã là 0,80.
+    return '${c.toStringAsFixed(3).replaceAll('.', ',')}  ·  ${cosineBand(c)}';
   }
 
   String _chupSau(DuplicateItem it) {
@@ -59,19 +56,33 @@ class _GroupDetailPageState extends State<GroupDetailPage> {
   }
 
   Future<void> _don() async {
+    if (_dangDon) return;
+    final s = widget.service;
+    // Ảnh được bảo vệ bị loại khỏi yêu cầu ngay tại đây; trước đây màn này gửi
+    // MỌI ảnh trừ ảnh giữ lại (ISS-03).
     final ds = [
       for (var i = 0; i < _anh.length; i++)
-        if (i != _giu) _anh[i],
+        if (i != _giu && !s.biChanXoa(_anh[i].asset)) _anh[i],
     ];
-    final ok = await xacNhanDon(context, widget.service, [
-      for (final it in ds) it.asset,
-    ]);
-    if (!ok || !mounted) return;
-    final daXoa = ds.map((e) => e.asset.id).toSet();
+    if (ds.isEmpty) return;
+    final giuId = _anh[_giu].asset.id;
+    setState(() => _dangDon = true);
+    final kq = await xacNhanDon(context, s, [for (final it in ds) it.asset]);
+    if (!mounted) return;
     setState(() {
-      _anh = _anh.where((e) => !daXoa.contains(e.asset.id)).toList();
-      _giu = 0;
-      _dang = 0;
+      _dangDon = false;
+      // CHỈ loại những ảnh hệ điều hành xác nhận đã xóa. Trước đây màn này loại
+      // mọi ảnh đã yêu cầu, nên hủy hoặc xóa một phần làm ảnh còn nguyên trên
+      // máy biến mất khỏi giao diện (ISS-15).
+      if (kq == null || kq.daXoa.isEmpty) return;
+      _anh = [
+        for (final e in _anh)
+          if (!kq.daXoa.contains(e.asset.id)) e,
+      ];
+      // Giữ nguyên lựa chọn "ảnh giữ lại" theo id, không nhảy về ảnh đầu.
+      final i = _anh.indexWhere((e) => e.asset.id == giuId);
+      _giu = i < 0 ? 0 : i;
+      _dang = _giu;
     });
     if (_anh.length < 2 && mounted) Navigator.of(context).maybePop();
   }
@@ -86,7 +97,14 @@ class _GroupDetailPageState extends State<GroupDetailPage> {
       for (var i = 0; i < _anh.length; i++)
         if (i != _giu) _anh[i],
     ];
-    final tongMb = khac.fold<int>(
+    // Phần ĐỦ ĐIỀU KIỆN dọn: ảnh được bảo vệ không vào nhãn nút, không vào
+    // dung lượng ước tính và không vào yêu cầu xóa.
+    final donDuoc = [
+      for (final it in khac)
+        if (!s.biChanXoa(it.asset)) it,
+    ];
+    final chan = khac.length - donDuoc.length;
+    final tongMb = donDuoc.fold<int>(
       0,
       (n, it) => n + (s.kichThuoc(it.asset.id) ?? 0),
     );
@@ -152,6 +170,25 @@ class _GroupDetailPageState extends State<GroupDetailPage> {
                       fit: StackFit.expand,
                       children: [
                         AnhNho(_anh[i].asset, canh: 72, banKinh: 14),
+                        if (s.duocBaoVe(_anh[i].asset.id))
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            top: 0,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(vertical: 2),
+                              alignment: Alignment.center,
+                              color: p.chip,
+                              child: Text(
+                                'Bảo vệ',
+                                style: TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w700,
+                                  color: p.ink,
+                                ),
+                              ),
+                            ),
+                          ),
                         if (i != _giu)
                           Positioned(
                             left: 0,
@@ -198,12 +235,21 @@ class _GroupDetailPageState extends State<GroupDetailPage> {
         ),
         const SizedBox(height: 20),
         PrimaryBtn(
-          label: khac.isEmpty
-              ? 'Không còn ảnh để xóa'
-              : 'Xóa ${khac.length} ảnh còn lại · ${_sp(tongMb / (1024 * 1024), 2)} MB',
+          label: _dangDon
+              ? 'Đang dọn…'
+              : donDuoc.isEmpty
+              ? 'Không còn ảnh đủ điều kiện xóa'
+              : 'Xóa ${donDuoc.length} ảnh còn lại · ${_sp(tongMb / (1024 * 1024), 2)} MB',
           icon: 'thung',
-          onTap: khac.isEmpty ? null : _don,
+          onTap: _dangDon || donDuoc.isEmpty ? null : _don,
         ),
+        if (chan > 0) ...[
+          const SizedBox(height: 10),
+          Text(
+            '$chan ảnh trong nhóm đang được bảo vệ nên không bị xóa.',
+            style: TextStyle(fontSize: 12, height: 1.5, color: p.mute),
+          ),
+        ],
         if (_dang != _giu) ...[
           const SizedBox(height: 12),
           GhostBtn(
@@ -211,6 +257,15 @@ class _GroupDetailPageState extends State<GroupDetailPage> {
             onTap: () => setState(() => _giu = _dang),
           ),
         ],
+        const SizedBox(height: 12),
+        GhostBtn(
+          // doiBaoVe gọi notifyListeners, nhưng màn này không bọc
+          // ListenableBuilder nên phải setState để vẽ lại nhãn.
+          label: s.duocBaoVe(dang.asset.id)
+              ? 'Bỏ bảo vệ ảnh này'
+              : 'Bảo vệ ảnh này',
+          onTap: () => setState(() => s.doiBaoVe(dang.asset.id)),
+        ),
         const SizedBox(height: 14),
         Text(
           'Ảnh giữ lại mặc định là bản có chất lượng tốt nhất trong nhóm. Bạn có thể đổi trước khi dọn.',

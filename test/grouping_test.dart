@@ -64,12 +64,14 @@ void main() {
     expect(groups, isEmpty);
   });
 
-  test('ảnh màn hình chụp liền nhau vào cùng nhóm dù nội dung khác hẳn', () {
-    // Hai ảnh màn hình cách nhau 5 giây: cùng một việc, dù cosine bằng 0.
+  test('ảnh màn hình chụp liền nhau vào cùng nhóm dù nội dung khác nhau', () {
+    // Hai ảnh màn hình cách nhau 5 giây: cùng một việc. 50 độ cho cosine 0,64
+    // — DƯỚI ngưỡng chuỗi của ảnh camera (0,65) nên chỉ luật thời gian của ảnh
+    // màn hình mới gom được cặp này, mà vẫn trên sàn nội dung 0,50.
     expect(
       groupPhotos([
         photo('a', 0, screenshot: true),
-        photo('b', 90, screenshot: true, seconds: 5),
+        photo('b', 50, screenshot: true, seconds: 5),
       ]),
       [
         [0, 1],
@@ -91,6 +93,23 @@ void main() {
       [
         [0, 1],
       ],
+    );
+  });
+
+  test('ảnh màn hình chụp liền nhau nhưng nội dung khác hẳn thì không gom', () {
+    // Sàn nội dung của luật thời gian — GroupingConfig.screenshotSessionCosine.
+    // Chụp màn hình liên tục khi thử app tạo ra một chuỗi dài, mà nối chuỗi có
+    // tính bắc cầu và nhóm ảnh màn hình không bị _prune cắt, nên không có sàn
+    // thì cả chuỗi kéo vào một nhóm: người dùng báo thấy ảnh giống 25% nằm
+    // chung nhóm (19/11/2026).
+    //
+    // 90 độ cho cosine 0, dưới sàn 0,50, dù chỉ cách nhau 5 giây.
+    expect(
+      groupPhotos([
+        photo('a', 0, screenshot: true),
+        photo('b', 90, screenshot: true, seconds: 5),
+      ]),
+      isEmpty,
     );
   });
 
@@ -119,18 +138,41 @@ void main() {
   });
 
   test('ảnh màn hình và ảnh camera không chung nhóm', () {
+    // 20 độ cho cosine 0,94: rất giống, chụp cách nhau 2 giây, nhưng hai bên
+    // ranh giới camera / ảnh màn hình nên không gom. Cố ý để DƯỚI
+    // anyTimeStrongCosine, vì từ mức đó trở lên thì nhapCheoCo nối qua ranh
+    // giới — xem test ngay dưới.
     final groups = groupPhotos([
       photo('a', 0),
-      photo('b', 0, screenshot: true, seconds: 2),
+      photo('b', 20, screenshot: true, seconds: 2),
     ]);
     expect(groups, isEmpty);
   });
 
+  test('cặp gần như trùng vẫn nối qua ranh giới camera / ảnh màn hình', () {
+    // Cờ `screenshot` trên Android suy từ đường dẫn nên không đáng tin: đo trên
+    // máy thật, một cặp cosine 0,9979 bị tách chỉ vì một tấm bị nhận là ảnh màn
+    // hình. Từ anyTimeStrongCosine trở lên thì nối, bất kể cờ và thời gian.
+    //
+    // 2 độ cho cosine 0,9994.
+    final groups = groupPhotos([
+      photo('a', 0),
+      photo('b', 2, screenshot: true, seconds: 86400),
+    ]);
+    expect(groups, [
+      [0, 1],
+    ]);
+  });
+
   test('nhóm ảnh màn hình không bị sàn tâm nhóm cắt', () {
+    // 0 / 50 / 100 độ: mỗi bước liền kề cho cosine 0,64, trên sàn nội dung 0,50
+    // nên chuỗi thời gian nối cả ba. Tâm nhóm nằm ở 50 độ, nên hai ảnh đầu và
+    // cuối chỉ giống tâm 0,64 — DƯỚI memberFloor 0,65, tức _prune sẽ cắt cả hai
+    // nếu đây là ảnh camera. Nhóm ảnh màn hình được miễn, nên vẫn đủ ba.
     final groups = groupPhotos([
       photo('a', 0, screenshot: true),
-      photo('b', 90, screenshot: true, seconds: 4),
-      photo('c', 180, screenshot: true, seconds: 8),
+      photo('b', 50, screenshot: true, seconds: 4),
+      photo('c', 100, screenshot: true, seconds: 8),
     ]);
     expect(groups, [
       [0, 1, 2],

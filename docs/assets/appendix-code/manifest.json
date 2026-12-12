@@ -1,0 +1,62 @@
+[
+  {
+    "file": "code-01.png",
+    "text": "flutter doctor\nflutter --version\nflutter pub get\nflutter devices",
+    "width": 1150,
+    "height": 370
+  },
+  {
+    "file": "code-02.png",
+    "text": "flutter run -d <device-id>",
+    "width": 1150,
+    "height": 205
+  },
+  {
+    "file": "code-03.png",
+    "text": "flutter analyze\nflutter test",
+    "width": 1150,
+    "height": 260
+  },
+  {
+    "file": "code-04.png",
+    "text": "flutter build apk --release\nflutter build ios --release --no-codesign",
+    "width": 1150,
+    "height": 260
+  },
+  {
+    "file": "code-05.png",
+    "text": "const int dinoSize = 168;\nconst String dinoV2Asset = 'assets/models/dinov2-small.onnx';\nconst int dinoV2Dim = 384;",
+    "width": 1563,
+    "height": 315
+  },
+  {
+    "file": "code-06.png",
+    "text": "void huy() {\n  _huy = true;\n  tamDung = false;\n  notifyListeners();\n}\n\nvoid doiTamDung() {\n  tamDung = !tamDung;\n  notifyListeners();\n}",
+    "width": 1150,
+    "height": 700
+  },
+  {
+    "file": "code-07.png",
+    "text": "bool biChanXoa(AssetEntity a) =>\n    duocBaoVe(a.id) || (baoVeYeuThich && a.isFavorite);",
+    "width": 1425,
+    "height": 260
+  },
+  {
+    "file": "code-08.png",
+    "text": "if (_dangXoa) {\n  return const KetQuaDon(\n    yeuCau: 0,\n    daXoa: <String>{},\n    trungLap: true,\n  );\n}",
+    "width": 1150,
+    "height": 535
+  },
+  {
+    "file": "code-09.png",
+    "text": "traVe = await PhotoManager.editor.deleteWithIds(\n  gui.keys.toList(),\n);",
+    "width": 1264,
+    "height": 315
+  },
+  {
+    "file": "code-10.png",
+    "text": "static const int _magic = 0x434c4659;\nstatic const int _version = 6;",
+    "width": 1150,
+    "height": 260
+  }
+]

@@ -9,6 +9,8 @@ import '../../core/scanner/scan_service.dart';
 import '../../theme/paper.dart';
 import '../../theme/pal.dart';
 import '../shell/app_dock.dart';
+import '../shell/app_toast.dart';
+import '../shell/hop_thoai.dart';
 import '../shell/page_kit.dart';
 
 String _sp(double x, [int d = 1]) => x.toStringAsFixed(d).replaceAll('.', ',');
@@ -30,8 +32,19 @@ class BoNhoPage extends StatelessWidget {
 
   final ScanService service;
 
-  Future<void> _xuatCsv(BuildContext context) async {
+  Future<void> _xuatCsv() async {
     final s = service;
+    // Không có dữ liệu thì PHẢI nói ra. Trước đây nút chỉ đổi sang hàm rỗng
+    // nên bấm vào không thấy gì xảy ra.
+    if (s.nhom.isEmpty) {
+      await hopThoaiTB(
+        tieuDe: 'Chưa có dữ liệu để xuất',
+        than:
+            'Báo cáo CSV lấy từ kết quả của phiên quét hiện tại. Hãy quét '
+            'thư viện trước khi xuất báo cáo.',
+      );
+      return;
+    }
     final rows = <List<String>>[
       ['Nhóm', 'Số ảnh', 'Ảnh đề xuất dọn', 'Dung lượng dọn (MB)'],
     ];
@@ -49,14 +62,16 @@ class BoNhoPage extends StatelessWidget {
       ]);
     }
     final csv = '﻿${rows.map((r) => r.map(_csvO).join(',')).join('\r\n')}';
-    final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/cleanify-bao-cao.csv');
-    await file.writeAsString(csv);
-    final ok = await FileShare.share(file.path);
-    if (!ok && context.mounted) {
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        const SnackBar(content: Text('Không mở được bảng chia sẻ.')),
-      );
+    try {
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/cleanify-bao-cao.csv');
+      await file.writeAsString(csv);
+      final ok = await FileShare.share(file.path);
+      // Hủy hộp thoại chia sẻ KHÔNG được báo là đã lưu thành công, nên chỉ
+      // nói khi không mở được bảng chia sẻ.
+      if (!ok) AppToast.show('Không mở được bảng chia sẻ.', warn: true);
+    } catch (e) {
+      AppToast.show('Không tạo được tệp báo cáo: $e', warn: true);
     }
   }
 
@@ -168,10 +183,7 @@ class BoNhoPage extends StatelessWidget {
                   style: TextStyle(fontSize: 13, height: 1.5, color: p.mute),
                 ),
               const SizedBox(height: 12),
-              GhostBtn(
-                label: 'Xuất báo cáo CSV',
-                onTap: service.nhom.isEmpty ? () {} : () => _xuatCsv(context),
-              ),
+              GhostBtn(label: 'Xuất báo cáo CSV', onTap: _xuatCsv),
             ],
           );
         },

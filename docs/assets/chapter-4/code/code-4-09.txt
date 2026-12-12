@@ -1,0 +1,19 @@
+Uint8List dHashBits(img.Image source) {
+  final small = img.copyResize(
+    img.grayscale(source),
+    width: 17,
+    height: 16,
+    interpolation: img.Interpolation.average,
+  );
+  final bits = Uint8List(32);
+  var index = 0;
+  for (var y = 0; y < 16; y++) {
+    for (var x = 0; x < 16; x++) {
+      if (small.getPixel(x + 1, y).r > small.getPixel(x, y).r) {
+        bits[index >> 3] |= 1 << (index & 7);
+      }
+      index++;
+    }
+  }
+  return bits;
+}

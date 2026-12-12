@@ -111,3 +111,79 @@ Thứ tự: unit/fake cho rủi ro dữ liệu → thiết bị với tập 24 �
 ## Điều kiện không vượt phạm vi
 
 Tất cả work package trên là nội dung kế hoạch để review. Việc viết chi tiết không tự cho phép sửa ứng dụng, xóa ảnh thật, thêm dịch vụ hoặc phát hành. Task tài liệu có thể tiếp tục; implementation cần chỉ dẫn người dùng theo phạm vi cụ thể.
+
+## CH3-DIAGRAMS-01 — Sơ đồ minh họa Chương 3
+
+Tài liệu được giao: tạo 7 PNG/SVG cho ca sử dụng, quy trình quét, tuần tự, kiến trúc, lớp, dữ liệu và hợp đồng xóa ảnh; chỉ thay tài liệu. Đầu ra tại `docs/assets/chapter-3/diagrams/`, có hướng dẫn phạm vi và vị trí chèn. Kiểm hình, XML và gói ZIP; không thay code ứng dụng.
+
+## CH4-CODE-01 — Ảnh mã nguồn cho báo cáo
+
+Xuất 12 trích đoạn từ mã Cleanify thành PNG có tô màu và số dòng; kèm TXT, manifest, ZIP và Word riêng. Chỉ bổ sung tài liệu, không thay code ứng dụng. Kiểm font tiếng Việt, đối chiếu trích đoạn và render toàn bộ Word.
+
+## CH4-DOCX-01 — Bổ sung Chương 4 vào báo cáo
+
+Theo yêu cầu, viết và ghép Chương 4 vào bản sao LTTTBMB.2.docx: nội dung 4.1–4.8, 12 ảnh mã nguồn và một sơ đồ trình tự, cập nhật mục lục/danh mục hình. Giữ nguồn và nội dung chương trước; không dùng preview web làm screenshot Flutter. Kiểm render, liên kết ảnh, thứ tự nội dung và số trang.
+
+## CH5-DOCX-01 — Bổ sung Chương 5 và sơ đồ kiểm thử
+
+Bổ sung bản Word Chương 1–5 từ bản Chương 1–4; mở rộng ca kiểm thử Cleanify, thêm sơ đồ tự dựng và các bảng đặc tả, cập nhật mục lục/danh mục hình theo bản render. Giữ nguồn và chương trước; không thay code hoặc chạy xóa ảnh. Phân biệt phương pháp, phát hiện đọc mã và kết quả thực nghiệm chưa thu. Kiểm toàn bộ bố cục và tính toàn vẹn nội dung cũ trước giao.
+
+CH5-DOCX-01 hoàn thành phần tài liệu: nguồn đã được người dùng lưu/đổi tên thành LTTTBMB-1,4.docx trong lúc làm; dùng bản mới đó. Đầu ra có 19 trang Chương 5, 7 sơ đồ, 4 bảng, 22 ca; đã render và đối chiếu nội dung trước, số trang mục lục. Không đồng nghĩa các ca kiểm thử ứng dụng đã được thực thi hoặc nghiệm thu.
+
+## CH5-CASES-02 — Đặc tả test case thực tế chi tiết
+
+Mở rộng Word Chương 1–5 bằng mục 5.2.7 mô tả từng ca: bối cảnh, tiền điều kiện/dữ liệu, bước kiểm tra, kết quả mong đợi và bằng chứng. Giữ 22 ca tổng hợp làm bảng tra cứu, bổ sung kịch bản thực tế và ca xuyên lớp; cập nhật mục lục/số trang. Chỉ viết đặc tả, không sửa ứng dụng hay xóa ảnh thật. Giữ bản nguồn, kiểm nội dung cũ và render kết quả.
+
+CH5-CASES-02 hoàn thành đặc tả: 41 ca, 164 bước trong Word riêng; giữ nội dung cũ, cập nhật mục lục/danh mục hình và kiểm bản render 123 trang. Các ca chưa được thực thi; không thay đổi mã ứng dụng.
+
+## CH5-EVIDENCE-03 — Minh chứng giao diện từ 29 ảnh người dùng
+
+Bổ sung mục 5.8 vào bản Word riêng, giữ nội dung các chương trước: sắp 29 ảnh thành 18 hình; đánh dấu đỏ vùng thao tác/kết quả bằng lớp đồ họa, giữ ảnh gốc; mô tả các nhánh thực tế và năm kịch bản bổ sung chưa có bằng chứng. Đối chiếu giới hạn trang Video lớn/Ảnh màn hình với mã nguồn. Chỉ sửa tài liệu; không chạy xóa ảnh hoặc sửa ứng dụng. Kiểm cấu trúc, nội dung giữ lại, mục lục và bản render trước khi giao.
+
+CH5-EVIDENCE-03, điều chỉnh trình bày theo phản hồi: thay vòng tròn bằng khung chữ nhật khớp ô/nút, đường dẫn và ghi chú có số đặt ngoài ảnh; thiết kế bốn thông báo bổ sung, ghi rõ minh họa đề xuất. Tạo bản Word mới và gói ảnh thiết kế lại; giữ ảnh gốc và phiên bản trước. Không triển khai thông báo vào ứng dụng.
+
+CH5-EVIDENCE-03 hoàn thành phần tài liệu: bản thiết kế lại dùng mục 5.9 để giữ mục 5.8 Tổng kết chương; 159 trang, 29 ảnh thật kèm ghi chú và 4 mẫu thông báo đề xuất. Đã kiểm cấu trúc giữ nguyên thân báo cáo, số trang tra cứu và bản render. Không đồng nghĩa hoàn thành hoặc nghiệm thu tính năng ứng dụng.
+
+## CH5-EVIDENCE-04 — Chữ ghi chú lớn và thông báo trong khung app
+
+Theo phản hồi người dùng, tăng chữ ghi chú từ 27 lên 38 px, giảm chiều rộng cột ghi chú và bỏ nền cột cao trống; đặt bốn thông báo đề xuất trong màn hình Cleanify. Tạo bộ ảnh và Word phiên bản riêng; giữ nội dung, số thứ tự và ảnh gốc. Kiểm ảnh, nội dung giữ lại và render Word. Không sửa code ứng dụng.
+
+CH5-EVIDENCE-04 hoàn thành: 31 ảnh cập nhật, Word riêng 159 trang và ZIP; kiểm nội dung/số trang giữ nguyên và hình không tràn. Không triển khai giao diện vào ứng dụng.
+
+## CH5-EVIDENCE-05 — Bộ 40 ảnh thực tế, test case và hướng dẫn sử dụng
+
+Dùng 40 ảnh người dùng cung cấp, đánh số A01–A40, khung chữ nhật sát từng điều khiển/kết quả và ghi chú chữ lớn. Phân biệt bộ ảnh trước với các ảnh mới về quyền giới hạn, Video lớn và Ảnh màn hình; giữ ảnh lặp nhưng ghi rõ không phải lần chạy độc lập. Tạo ZIP ảnh và cập nhật mục minh chứng Chương 5 trong bản Word riêng, bổ sung luồng sử dụng và ca đối chiếu thực tế. Giữ thay đổi mã nguồn có sẵn, không sửa ứng dụng; kiểm tọa độ, nguồn ảnh, cấu trúc Word và bản render.
+
+CH5-EVIDENCE-05 hoàn thành phần tài liệu: 40 ảnh A01–A40 có khung chữ nhật, đường dẫn và ghi chú; 10 bước hướng dẫn sử dụng và 18 ca TC-MC với 72 bước đối chiếu. Word riêng giữ thân báo cáo trước mục 5.9 và các bảng; ZIP gồm ảnh gốc, ảnh đánh dấu, manifest và ca kiểm thử. Kiểm cấu trúc, nguồn ảnh, tọa độ, mục lục và bản render; không thực thi ca trên ứng dụng, không xóa ảnh thật. A28/A30 và A29/A31 là ảnh lặp; chưa có bằng chứng đầy đủ cho xóa ảnh, CSV hoặc video có dữ liệu.
+
+## CH5-DETAIL-06 — Viết lại chương kiểm thử có hình theo từng ca
+
+Theo yêu cầu, tổ chức lại toàn bộ Chương 5: giải thích Cleanify cho người mới, cách chuẩn bị dữ liệu/môi trường, hướng dẫn theo luồng, ca kiểm thử gắn hình tại chỗ, cách đọc kết quả và đánh giá giới hạn. Giữ mã/ngữ nghĩa 41 ca kỹ thuật đã có; bổ sung ca các công cụ và giao diện trong ảnh mới. Ảnh chụp minh họa giao diện; ca nội bộ chưa có ảnh thực thi dùng sơ đồ giải thích riêng, ghi rõ không là kết quả chạy. Giữ Chương 1–4 và tài liệu tham khảo trong bản Word mới; chỉ sửa tài liệu. Kiểm nội dung, ánh xạ ca–hình, nguồn ảnh, cấu trúc và render, mục lục/số trang.
+
+CH5-DETAIL-06 hoàn thành tài liệu: viết lại toàn Chương 5 với khoảng 22.000 từ theo cách đếm khoảng trắng, 10 mục hướng dẫn và 50 ca/200 bước, kèm 59 hình ngay trong các ca (26 hình trích vùng ảnh thực tế, 33 sơ đồ đặc tả). Giữ ý nghĩa 41 mã kỹ thuật; bổ sung 9 ca giao diện/công cụ. Word 163 trang; Chương 5 từ trang in 84–159. Đã render, rà bố cục mới, kiểm số trang ổn định qua hai lần render, 261 đích tra cứu, nguồn ảnh/crop, ZIP và liên kết. Giữ nguyên XML Chương 1–4/tài liệu tham khảo cùng styles/section/header/footer. Không sửa ứng dụng, không thực thi ca Flutter hoặc xóa ảnh. Kết quả chạy và số đo chưa có vẫn ghi chưa kiểm chứng.
+
+## CH5-DIAGRAM-07 — Thiết kế lại 33 sơ đồ test case
+
+Theo phản hồi về ba ô trống lớn: thay 33 hình sơ đồ bằng bố cục mô tả đúng tình huống (trạng thái quyền, tập ID xóa, quan hệ ảnh, pipeline, cache, album, vòng đời và đo lặp). Bỏ tiêu đề/đoạn cảnh báo đỏ dài trong hình; giữ phân biệt đặc tả với kết quả chạy bằng chú thích phù hợp. Giữ toàn bộ nội dung, ảnh chụp và kích thước hình trong bản Word mới; chỉ thay ảnh nhúng. Kiểm đủ 33 hình, nội dung không đổi, render và phân trang; cung cấp PNG/SVG và ZIP riêng. Không sửa mã ứng dụng.
+
+Phạm vi bổ sung theo phản hồi tiếp: thiết kế lại cả 26 hình giao diện, dùng ảnh đầy đủ trong khung thiết bị thay các mảnh cắt; căn đều, khung đánh dấu tiết chế, ghi chú tách rõ. Giữ nguyên nội dung ảnh thật, không dựng giao diện hoặc kết quả chạy giả. Kích thước hình giao diện có thể thay đổi để đọc được; cập nhật lại phân trang/mục lục sau khi thay.
+
+CH5-DIAGRAM-07 hoàn thành: 33 sơ đồ tình huống thay bố cục ba ô lớn, 26 hình giao diện thay mảnh cắt bằng màn hình đầy đủ và khung thiết bị. Có 59 PNG, 59 SVG, manifest và ZIP; ảnh gốc và bản trước giữ nguyên. Word mới 178 trang, Chương 5 trang in 84–174, đã cập nhật và xác minh 261 đích tra cứu. Giữ 50 ca/200 bước và tất cả bảng; chỉ điều chỉnh một đoạn mô tả cách trình bày hình cùng một caption A22 trùng. Đã kiểm kích thước/tỷ lệ ảnh nhúng, nguồn SHA-256, SVG/XML và biên chữ, bố cục render, phân trang ổn định, ZIP/liên kết và diff. Không sửa ứng dụng hoặc chạy ca thực nghiệm.
+
+## CH5-CALLOUT-08 — Đường chỉ dẫn ngoài ảnh, công dụng và cơ chế
+
+Theo yêu cầu, bổ sung thẻ chú thích ngoài ảnh cho từng vùng UI đánh dấu, nối bằng đường dẫn có số. Mỗi thẻ ghi tên điều khiển, Công dụng và Cơ chế bằng ngôn ngữ dễ hiểu; giữ ảnh nguyên màn hình và các sơ đồ mới. Đối chiếu cơ chế với code đang được import và phân biệt điều khiển hệ điều hành/giao diện cũ. Tách các ảnh ghép thành phần hình có ghi nguồn để chữ không quá nhỏ. Tạo Word mới và bộ PNG/SVG/JSON; giữ 50 ca, bảng, chương trước và ảnh gốc. Kiểm nguồn, đường nối, biên chữ, nội dung giữ lại, phân trang và tra cứu. Chỉ sửa tài liệu; không triển khai code hoặc xóa ảnh.
+
+Hoàn thành tài liệu CH5-CALLOUT-08: 38 bảng hình chú thích, 39 phần giao diện trong Word, giữ 33 sơ đồ. Đã đối chiếu bảng/văn bản thân, render 191 trang ổn định, kiểm 261 đích mục lục/hình, liên kết và ZIP; rà bố cục phần thay đổi. Không thay đổi trạng thái triển khai ứng dụng hoặc kết quả thực thi kiểm thử.
+
+## REPORT-APPENDIX-09 — Bổ sung phụ lục A–H vào bản M1
+
+Người dùng đã yêu cầu chèn bản phụ lục đã đọc vào Word mới nhất trên Desktop. Phạm vi: tạo bản Word riêng trong docs/report, thêm tám phụ lục sau tài liệu tham khảo, cập nhật mục lục và kiểm tra phân trang; giữ nội dung, hình và bảng gốc. Không bổ sung lời mở đầu/cảm ơn trong nhiệm vụ này, không sửa mã ứng dụng. Kiểm tra: đối chiếu nội dung trước/sau, số ảnh/bảng, render và đích mục lục.
+
+REPORT-APPENDIX-09 hoàn thành: bản Word riêng 206 trang, tám phụ lục và 11 bảng mới; 66 bảng/100 hình gốc giữ nguyên. Đã render, kiểm 269 đích tra cứu và rà bố cục; không triển khai hoặc nghiệm thu tính năng ứng dụng.
+
+## REPORT-CODE-IMAGE-10 — Đoạn mã phụ lục dạng ảnh
+
+Theo yêu cầu, chuyển 10 khối lệnh/mã trong Phụ lục F–G thành PNG rõ nét, tô cú pháp, nền sáng để đọc/in trong Word; giữ nguyên nội dung mã và phần giải thích. Cây thư mục H giữ dạng văn bản. Tạo Word mới, giữ các chương trước, cập nhật mục lục và kiểm render. Không chỉnh mã ứng dụng.
+
+REPORT-CODE-IMAGE-10 hoàn thành: 10 PNG thay khối mã F–G, 110 hình nhúng, 77 bảng giữ nguyên, render 207 trang và 269 đích mục lục được kiểm tra. Đã rà chữ/khung và liên kết tiêu đề với ảnh.

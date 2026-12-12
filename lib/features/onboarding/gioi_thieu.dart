@@ -587,11 +587,22 @@ class _TrangVideoState extends State<_TrangVideo> {
   void initState() {
     super.initState();
     _vc.addListener(_theoDoi);
-    _vc.initialize().then((_) {
-      if (!mounted) return;
-      setState(() {});
-      _vc.play();
-    });
+    // Video chỉ là phần trang trí của màn chào, nên dựng không được thì đi tiếp.
+    //
+    // Thiếu nhánh lỗi thì một lần initialize() thất bại — thiếu codec, asset
+    // hỏng, hoặc nền chưa đăng ký plugin — vừa ném lỗi ra ngoài, vừa TREO màn
+    // chào vĩnh viễn: onDone chỉ được gọi từ _theoDoi khi video chạy tới hết,
+    // mà video không bao giờ chạy. Người dùng ngồi trước màn đen, không đường ra.
+    _vc
+        .initialize()
+        .then((_) {
+          if (!mounted) return;
+          setState(() {});
+          _vc.play();
+        })
+        .catchError((Object _) {
+          if (mounted) _ketThuc();
+        });
   }
 
   void _theoDoi() {
@@ -621,22 +632,22 @@ class _TrangVideoState extends State<_TrangVideo> {
     final v = _vc.value;
     return SizedBox.expand(
       child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: _ketThuc,
-      child: ColoredBox(
-        color: const Color(0xFF1B4D63),
-        child: v.isInitialized
-            ? FittedBox(
-                fit: BoxFit.cover,
-                clipBehavior: Clip.hardEdge,
-                child: SizedBox(
-                  width: v.size.width,
-                  height: v.size.height,
-                  child: VideoPlayer(_vc),
-                ),
-              )
-            : const SizedBox.shrink(),
-      ),
+        behavior: HitTestBehavior.opaque,
+        onTap: _ketThuc,
+        child: ColoredBox(
+          color: const Color(0xFF1B4D63),
+          child: v.isInitialized
+              ? FittedBox(
+                  fit: BoxFit.cover,
+                  clipBehavior: Clip.hardEdge,
+                  child: SizedBox(
+                    width: v.size.width,
+                    height: v.size.height,
+                    child: VideoPlayer(_vc),
+                  ),
+                )
+              : const SizedBox.shrink(),
+        ),
       ),
     );
   }

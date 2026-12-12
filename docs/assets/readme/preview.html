@@ -243,6 +243,10 @@ flutter run -d &lt;device-id&gt;
 </thead>
 <tbody>
 <tr>
+<td>Tra quy tắc phát triển và vận hành dự án</td>
+<td><a href="docs/45-PROJECT-RULEBOOK.md">Rulebook</a> · <a href="docs/rulebook/Cleanify-Project-Rulebook-v1.1.docx">Bản Word</a></td>
+</tr>
+<tr>
 <td>Hiểu mục tiêu và phạm vi sản phẩm</td>
 <td><a href="docs/01-PROJECT-OVERVIEW.md">Tổng quan</a> · <a href="docs/04-REQUIREMENTS.md">Yêu cầu nghiệp vụ</a></td>
 </tr>
@@ -722,6 +726,10 @@ flutter test
 <td>Logo, icon, poster, screenshot và nguồn thiết kế README</td>
 </tr>
 <tr>
+<td><a href="docs/45-PROJECT-RULEBOOK.md">Project Rulebook</a></td>
+<td>16 chương và 48 quy tắc được diễn giải bằng văn xuôi, có bản Word 1.1 và phụ lục thực hành</td>
+</tr>
+<tr>
 <td><a href="AGENTS.md">AGENTS</a></td>
 <td>Hướng dẫn agent và giới hạn phạm vi</td>
 </tr>
@@ -1099,6 +1107,12 @@ flutter test
 <li>
 <p>Mở rộng preview thành 8 tab; thêm CODE_OF_CONDUCT.md, SECURITY.md và liên kết từ README.</p>
 </li>
+<li>
+<p>Biên soạn Cleanify Project Rulebook 1.0: 16 chương, 48 quy tắc, 5 phụ lục, bản Word và Markdown; tham khảo cách trình bày của papers.docx theo xác nhận người dùng.</p>
+</li>
+<li>
+<p>Viết lại Rulebook 1.1 theo văn xuôi: mở rộng lý do, cách áp dụng và hệ quả của cả 48 quy tắc; giảm cấu trúc nhãn checklist trong phần chính, giữ bản 1.0 để đối chiếu.</p>
+</li>
 </ul>
 <h3>Giới hạn</h3>
 <p>Chỉ cập nhật tài liệu. Chưa có thay đổi code ứng dụng, số đo hiệu năng mới hoặc kết quả test thiết bị trong phiên này. Xem <a href="docs/42-PROJECT-STATUS.md">trạng thái dự án</a>.</p>
@@ -1242,4 +1256,10 @@ flutter test
 <p>Bổ sung tab README / Contributing theo ảnh người dùng, render nội dung thật từ hai file Markdown ở gốc. Thêm <code>tool/preview_readme.py</code> để xuất lại preview; có trạng thái active, điều khiển bàn phím và theme theo hệ thống. Không nhúng tab giả vào Markdown GitHub. Bản preview local và README hiện có dùng cùng nội dung nguồn.</p>
 <h2>Mở rộng các tab tài liệu</h2>
 <p>Theo yêu cầu thêm các mục ngoài README/Contributing, preview hiện có 8 tab: README, Contributing, Code of Conduct, Security, Tài liệu, Roadmap, Changelog và Tiến độ. Tạo <code>CODE_OF_CONDUCT.md</code> và <code>SECURITY.md</code> với nội dung phù hợp Cleanify; không tự đặt email hỗ trợ, SLA, bug bounty hoặc giấy phép chưa được chọn. Các tab còn lại render từ tài liệu có sẵn. Đã chuẩn hóa liên kết tương đối theo từng file và prefix heading ID để tránh trùng anchor giữa panel. Giữ điều hướng phím và thanh tab cuộn ngang trên màn nhỏ.</p>
+<h2>Rulebook dự án Cleanify</h2>
+<p>Người dùng xác nhận papers.docx chỉ là tham khảo trình bày; nội dung rulebook dành cho Cleanify. Tạo <code>docs/45-PROJECT-RULEBOOK.md</code> và <code>docs/rulebook/Cleanify-Project-Rulebook-v1.0.docx</code>: 16 chương, 48 quy tắc, 5 phụ lục, trạng thái dự thảo để review. Mỗi quy tắc có ID, mức áp dụng, nội dung, cách kiểm và ví dụ theo source. Không sửa file papers.docx hoặc code ứng dụng. Rulebook không chứng nhận các vấn đề đang mở đã xử lý. Kiểm ID/nguồn, mục lục/bookmark và render bản Word; không chạy test ứng dụng cho task tài liệu.</p>
+<p>Kiểm tra cuối rulebook: bản Word render 25 trang, đã mở xem đủ 25 trang; mục lục đúng vị trí 16 chương và 5 phụ lục, bookmark nội bộ hợp lệ, 48 ID quy tắc duy nhất và đường dẫn source tồn tại. File papers.docx giữ nguyên SHA-256.</p>
+<h2>Rulebook 1.1, bản diễn giải văn xuôi</h2>
+<p>Theo phản hồi người dùng, viết lại phần chính thành văn xuôi với bối cảnh, lập luận, cách áp dụng và ví dụ cho cả 48 quy tắc. Giữ 16 chương và mã quy tắc, bổ sung khoảng 30.000 ký tự giải thích, giảm các nhãn kiểm/ví dụ lặp lại; checklist và mẫu thực hành chủ yếu ở phụ lục. Tạo bản Word v1.1, giữ v1.0 để đối chiếu, cập nhật Markdown nguồn và liên kết README/index. Chỉ thay tài liệu; không thay code ứng dụng.</p>
+<p>Kiểm tra bản rulebook 1.1: đã render và mở xem đủ 41 trang; đối chiếu 48 mã quy tắc duy nhất, đích bookmark, số trang mục lục chương/phụ lục và đường dẫn nguồn. File papers.docx gốc giữ nguyên. <code>git diff --check</code> đạt.</p>
 </article></main><script>const tabs=[...document.querySelectorAll('[role=tab]')];const pages=[["readme", "README", "README.md"], ["contributing", "Contributing", "CONTRIBUTING.md"], ["conduct", "Code of Conduct", "CODE_OF_CONDUCT.md"], ["security", "Security", "SECURITY.md"], ["docs", "Tài liệu", "docs/00-DOCUMENTATION-INDEX.md"], ["roadmap", "Roadmap", "docs/37-IMPLEMENTATION-PLAN.md"], ["changelog", "Changelog", "CHANGELOG.md"], ["status", "Tiến độ", "docs/42-PROJECT-STATUS.md"]];let active='readme';function select(name){if(!tabs.some(t=>t.dataset.panel===name))name='readme';active=name;tabs.forEach(t=>{const on=t.dataset.panel===name;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});const t=tabs.find(t=>t.dataset.panel===name);document.title=t.textContent.trim()+' · Cleanify';t.scrollIntoView({block:'nearest',inline:'nearest'});}tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t.dataset.panel));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();select(tabs[n].dataset.panel);tabs[n].focus();});});document.querySelectorAll('article').forEach(panel=>{const seen={};panel.querySelectorAll('h1,h2,h3,h4').forEach(h=>{let slug=h.textContent.toLowerCase().replace(/[^\p{L}\p{N}_\s-]/gu,'').replace(/ /g,'-');let n=seen[slug]||0;seen[slug]=n+1;h.dataset.anchor=slug+(n?'-'+n:'');h.id=panel.id+'--'+h.dataset.anchor;});});select(new URLSearchParams(location.search).get('tab')||'readme');document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const raw=a.getAttribute('href');if(!raw)return;const url=new URL(raw,document.baseURI);const page=pages.find(p=>new URL(p[2],document.baseURI).pathname===url.pathname);if(!page)return;e.preventDefault();select(page[0]);if(url.hash){const anchor=decodeURIComponent(url.hash.slice(1));const target=[...document.getElementById('panel-'+active).querySelectorAll('[data-anchor]')].find(h=>h.dataset.anchor===anchor);if(target){target.closest('details')?.setAttribute('open','');target.scrollIntoView();}}else window.scrollTo(0,0);});</script></html>

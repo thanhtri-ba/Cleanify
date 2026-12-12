@@ -108,10 +108,15 @@ List<DuplicateGroup> dungNhom(
       final cos = m == rep
           ? 1.0
           : embeddingCosine(f.embedding, repFeat.embedding);
+      // Ảnh đại diện trùng chính nó, nên điều kiện duy nhất là CÓ hash để đối
+      // chiếu. Điều kiện `m != rep` cũ làm `allExact` không bao giờ đúng, kéo
+      // theo nhóm "Trùng tuyệt đối" và "Dọn an toàn" luôn rỗng (ISS-14).
+      //
+      // Lõi hiện tại CHƯA tính contentHash (ISS-09) nên hash còn null và exact
+      // vẫn là false: sửa ở đây để khi đường hash được bật thì phân loại đúng,
+      // không phải để quảng bá kết quả trùng từng byte ngay bây giờ.
       final exact =
-          m != rep &&
-          f.contentHash != null &&
-          f.contentHash == repFeat.contentHash;
+          f.contentHash != null && f.contentHash == repFeat.contentHash;
       items.add(
         DuplicateItem(
           assets[m],

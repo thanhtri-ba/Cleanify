@@ -1,0 +1,7 @@
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/branding/
+    - assets/scenes/
+    - assets/intro/
+    - assets/models/dinov2-small.onnx

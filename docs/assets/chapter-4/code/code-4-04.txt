@@ -1,0 +1,7 @@
+final quyen = await PhotoManager.requestPermissionExtend();
+if (!quyen.hasAccess) {
+  throw StateError('Cần cấp quyền đọc ảnh trong phần Cài đặt.');
+}
+// `hasAccess` đúng cho cả `limited`, nên quét vẫn chạy — chỉ là chạy trên
+// tập ảnh đã chọn. Gắn cờ ngay tại đây, trước khi đọc số lượng.
+quyenHanChe = quyen == PermissionState.limited;

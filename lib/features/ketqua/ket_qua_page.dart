@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/scanner/scan_service.dart';
 import '../../theme/paper.dart';
 import '../../theme/pal.dart';
+import '../nhom/nhom_chung.dart' show dungLuong;
 import '../nhom/nhom_page.dart';
 import '../shell/page_kit.dart';
 

@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "A01",
+    "source": "1796924990843_38381531713802407_8779131640071435514_8e097ee2a37e441a4810a293001c0828.jpg",
+    "sha256": "049486febe23e192fc32d5b86f8bb2b34b84ab4e358c609c78cb8f7a2515d40f",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "CHUYỂN CẢNH",
+    "rects": [],
+    "notes": [
+      "Khung hình chuyển cảnh khi mở ứng dụng. Giữ nguyên để minh họa trình tự khởi động."
+    ]
+  },
+  {
+    "id": "A02",
+    "source": "1796924990878_38381531713802407_8779131640071435514_a88e3b9061e57dab7b3370c656267e58.jpg",
+    "sha256": "bfab62400720b388ffe7a304eb0c5919cecf94c5a3da739a82b1b429c0333dcb",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "KHỞI ĐỘNG",
+    "rects": [],
+    "notes": [
+      "Khung hình mở đầu của ứng dụng. Không có nút cần thao tác trong ảnh này."
+    ]
+  },
+  {
+    "id": "A03",
+    "source": "1796924990900_38381531713802407_8779131640071435514_7ac80010d0d799bd8515a8deb0aa8316.jpg",
+    "sha256": "ba20c1004eefeea991160a55dd3f71a287f4f36c6e404640be1c1bf3ecb4031b",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "GIỚI THIỆU, BƯỚC 1",
+    "rects": [
+      [
+        56,
+        1575,
+        773,
+        1685
+      ]
+    ],
+    "notes": [
+      "Chọn Tiếp tục. Trang kế tiếp trình bày chức năng quét và tìm ảnh gần giống ở A04."
+    ]
+  },
+  {
+    "id": "A04",
+    "source": "1796924990920_38381531713802407_8779131640071435514_3a064d01f2c9e5ae922449c8fb0496f1.jpg",
+    "sha256": "8c021ff561d8c89f6ff7e5837ba116587ab990b76c8271a8cc19a93a4e52c1c8",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "GIỚI THIỆU, BƯỚC 2",
+    "rects": [
+      [
+        284,
+        1575,
+        773,
+        1685
+      ]
+    ],
+    "notes": [
+      "Chọn Tiếp tục để chuyển sang trang giới thiệu cuối. Ảnh A05 minh họa trang tiếp theo."
+    ]
+  },
+  {
+    "id": "A05",
+    "source": "1796924990939_38381531713802407_8779131640071435514_0d1b2ac69cd78a779fe9310533de3c6e.jpg",
+    "sha256": "e403fed8852e926a2d09d1f5213886cd03e4ff4f880a9cb597305ccd2e951e10",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "BẮT ĐẦU SỬ DỤNG",
+    "rects": [
+      [
+        284,
+        1575,
+        773,
+        1685
+      ]
+    ],
+    "notes": [
+      "Chọn Bắt đầu để vào ứng dụng. Màn trang chủ trước khi quét được minh họa ở A06."
+    ]
+  },
+  {
+    "id": "A06",
+    "source": "1796924990954_38381531713802407_8779131640071435514_1573ec0cf4be065715bac17f71527976.jpg",
+    "sha256": "d18d8fdbc94a831fc36f931d0002ed7c9903e6740bee033d0aa65644cb16c045",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "BẮT ĐẦU QUÉT",
+    "rects": [
+      [
+        48,
+        692,
+        780,
+        800
+      ]
+    ],
+    "notes": [
+      "Chọn Quét ảnh. Nếu chưa có quyền truy cập, hệ điều hành có thể hiển thị hộp thoại ở A07."
+    ]
+  },
+  {
+    "id": "A07",
+    "source": "1796924990967_38381531713802407_8779131640071435514_f220ce844496103aa6cd7ccfe81ba1a0.jpg",
+    "sha256": "eaf25d8d4627d4d16630e3b181c4b008175cf0850f6c43ec9dc6924f333c14f0",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "CÁC NHÁNH CẤP QUYỀN",
+    "rects": [
+      [
+        126,
+        1238,
+        703,
+        1334
+      ],
+      [
+        126,
+        1352,
+        703,
+        1448
+      ],
+      [
+        126,
+        1464,
+        703,
+        1558
+      ]
+    ],
+    "notes": [
+      "Chọn ảnh: chỉ cấp quyền cho các ảnh được chọn. Cần kiểm tra phạm vi truy cập.",
+      "Truy cập đầy đủ: đọc thư viện theo quyền mà hệ điều hành cấp.",
+      "Từ chối: không cấp quyền đọc. A12 minh họa trạng thái thiếu quyền."
+    ]
+  },
+  {
+    "id": "A08",
+    "source": "1796924990979_38381531713802407_8779131640071435514_d88953adca8c5f431827c3c249ab68f0.jpg",
+    "sha256": "06d852233101bd4fb17ec534a5d177fdf8df469e8347e12c44278c14c1361d04",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "TIẾN TRÌNH BAN ĐẦU",
+    "rects": [
+      [
+        133,
+        728,
+        331,
+        790
+      ],
+      [
+        42,
+        1283,
+        523,
+        1385
+      ]
+    ],
+    "notes": [
+      "Kết quả đang hiển thị: 0/494 ảnh và tiến trình 0%. Đây là trạng thái bắt đầu, chưa phải hoàn tất.",
+      "Chọn Tạm dừng để kiểm tra dừng tạm thời. Trạng thái có nút Tiếp tục xuất hiện ở A10."
+    ]
+  },
+  {
+    "id": "A09",
+    "source": "1796924990990_38381531713802407_8779131640071435514_453472e5181bcba07d0f2d3aff099c0e.jpg",
+    "sha256": "f59fb565b61bc9eb6cc7c2b93c6b56116d9b3cae2a6c85ea8ae2b159e6095cda",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "KẾT QUẢ TRONG LÚC QUÉT",
+    "rects": [
+      [
+        40,
+        864,
+        228,
+        965
+      ],
+      [
+        540,
+        1493,
+        785,
+        1544
+      ]
+    ],
+    "notes": [
+      "Tiến trình đang hiển thị 2%, tương ứng 8/494 ảnh trong bộ ảnh này.",
+      "Vùng kết quả đã hiển thị 1 nhóm. Số nhóm còn có thể thay đổi trong khi tiếp tục xử lý."
+    ]
+  },
+  {
+    "id": "A10",
+    "source": "1796924991002_38381531713802407_8779131640071435514_0789d0c4ff6acfd5946793f80bed6388.jpg",
+    "sha256": "90bb5cb95aa6fdb783ccd89e8c7cd025763b4b82c712bac5d6d3230030b62de3",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "TIẾP TỤC PHIÊN QUÉT",
+    "rects": [
+      [
+        42,
+        1283,
+        523,
+        1385
+      ]
+    ],
+    "notes": [
+      "Nút đang hiển thị Tiếp tục. Chọn nút này để kiểm tra tiếp tục phiên; cần ảnh sau thao tác để xác minh tiến trình tăng."
+    ]
+  },
+  {
+    "id": "A11",
+    "source": "1796924991013_38381531713802407_8779131640071435514_c57f7bd9e56de97d40089a4c609be47f.jpg",
+    "sha256": "cd22bcdc4e0ac3dd39b4d985feef220134bd5504fd3a98a62c25925d3ab1c3da",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "DANH SÁCH NHÓM ĐANG TÌM",
+    "rects": [
+      [
+        44,
+        274,
+        784,
+        313
+      ]
+    ],
+    "notes": [
+      "Kết quả đang hiển thị 9 nhóm. Có thể cuộn để xem các cặp ảnh; đây chưa phải ảnh hoàn tất phiên quét."
+    ]
+  },
+  {
+    "id": "A12",
+    "source": "1796924991024_38381531713802407_8779131640071435514_4a37a5c89753b0165b29e0e7595fa2a9.jpg",
+    "sha256": "51d7b5a380255125c4b8c5def9b912f6180e2fa0fe486d402fcc1252a1c20136",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "TRẠNG THÁI THIẾU QUYỀN",
+    "rects": [
+      [
+        46,
+        825,
+        775,
+        873
+      ]
+    ],
+    "notes": [
+      "Ứng dụng hiển thị yêu cầu cấp quyền đọc ảnh trong Cài đặt. Chưa xác định do từ chối lần đầu hay thu hồi quyền sau đó."
+    ]
+  },
+  {
+    "id": "A13",
+    "source": "1796924991035_38381531713802407_8779131640071435514_be2b43fc705e5ca48553f779c797aa87.jpg",
+    "sha256": "0be4723d34b699d92eb759e113f06d69ab69f485d79ef17f62ab3bf6166e1e48",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "CHỌN BẢN THỪA",
+    "rects": [
+      [
+        42,
+        627,
+        787,
+        729
+      ]
+    ],
+    "notes": [
+      "Chọn Chọn bản thừa để xem những ảnh được đề xuất dọn. A14 minh họa trạng thái có danh sách đã chọn."
+    ]
+  },
+  {
+    "id": "A14",
+    "source": "1796924991047_38381531713802407_8779131640071435514_c32910d67ccbb924b08d0e6d35372116.jpg",
+    "sha256": "60e320e2b0fc29fad32a839007121f2e1d9463f3301fca57b6ffeb6dac290231",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "DANH SÁCH ĐÃ CHỌN",
+    "rects": [
+      [
+        303,
+        627,
+        787,
+        730
+      ],
+      [
+        263,
+        965,
+        482,
+        1011
+      ]
+    ],
+    "notes": [
+      "Nút Xóa 235 ảnh thể hiện số ảnh đang chọn. Ảnh này không chứng minh đã thực hiện xóa.",
+      "Chọn Xem ảnh trùng để kiểm tra chi tiết nhóm trước khi quyết định. A15 minh họa nhóm 41."
+    ]
+  },
+  {
+    "id": "A15",
+    "source": "1796924991058_38381531713802407_8779131640071435514_0ba2d6c98d63c0f0c02ba159285b5900.jpg",
+    "sha256": "6044211fcc71553fcb9e88e55662c6351efc73cb35509b29073a327b2708dfb0",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "CHI TIẾT NHÓM 41",
+    "rects": [
+      [
+        42,
+        1041,
+        184,
+        1183
+      ],
+      [
+        43,
+        1648,
+        785,
+        1757
+      ]
+    ],
+    "notes": [
+      "Chạm ảnh thu nhỏ để xem và đối chiếu từng ảnh. Nhãn Giữ lại cho biết trạng thái ảnh đang được giữ.",
+      "Lưu ý bố cục: thanh điều hướng nổi che một phần nút xóa. Cần kiểm khả năng thao tác thực tế."
+    ]
+  },
+  {
+    "id": "A16",
+    "source": "1796924991069_38381531713802407_8779131640071435514_1f261599aff6d26bce1db67551c60294.jpg",
+    "sha256": "858d9e15ceed40b4593e9544e71dd5958a51d0feb98fd8901c48a7183b503d12",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "CHI TIẾT NHÓM 40",
+    "rects": [
+      [
+        207,
+        1047,
+        337,
+        1183
+      ],
+      [
+        43,
+        1648,
+        785,
+        1757
+      ]
+    ],
+    "notes": [
+      "Hai ảnh cánh cửa khác nhau về nội dung. Điểm 0,69 là độ tương đồng hiển thị, không chứng minh trùng từng byte.",
+      "Lưu ý bố cục: nút xóa phía dưới bị thanh điều hướng che một phần. Không suy ra đã xóa thành công."
+    ]
+  },
+  {
+    "id": "A17",
+    "source": "1796924991081_38381531713802407_8779131640071435514_b0eb4416f9f3431bcf118022874888d8.jpg",
+    "sha256": "38c15bcefc5e6b3d0e2678ad2c0f28d93b9e037dff93bedbbb2480430c856756",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "CẤU HÌNH MỨC VỪA",
+    "rects": [
+      [
+        303,
+        1065,
+        525,
+        1138
+      ]
+    ],
+    "notes": [
+      "Mức Vừa đang được chọn, giá trị hiển thị 0,80. Có thể chọn Chặt để đối chiếu trạng thái A18."
+    ]
+  },
+  {
+    "id": "A18",
+    "source": "1796924991092_38381531713802407_8779131640071435514_4932e031717183429864cc8d15d18097.jpg",
+    "sha256": "09f28ca2038731243a10745bd24776f17e4bd0ae7e389e75032a0d1574cb74ac",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "CẤU HÌNH MỨC CHẶT",
+    "rects": [
+      [
+        524,
+        1065,
+        749,
+        1140
+      ]
+    ],
+    "notes": [
+      "Mức Chặt đang được chọn, giá trị hiển thị 0,90. Cần cùng bộ dữ liệu để đánh giá tác động lên kết quả gom nhóm."
+    ]
+  },
+  {
+    "id": "A19",
+    "source": "1796924991103_38381531713802407_8779131640071435514_d0e916ff7f16d351c50f33cad0bac523.jpg",
+    "sha256": "7821ad1ec862d189849dbac2b0bc86bc0fef3ff0332a38b6b0194e876eb30e23",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "ẢNH ĐƯỢC BẢO VỆ",
+    "rects": [
+      [
+        69,
+        838,
+        205,
+        880
+      ],
+      [
+        58,
+        1315,
+        384,
+        1374
+      ]
+    ],
+    "notes": [
+      "Nhãn Được bảo vệ đang hiển thị trên ảnh đầu tiên trong danh sách.",
+      "Nút chuyển thành Đã bảo vệ. Cần kiểm thêm danh sách yêu cầu xóa để xác nhận chính sách bảo vệ."
+    ]
+  },
+  {
+    "id": "A20",
+    "source": "1796924991115_38381531713802407_8779131640071435514_e91f98e48e7449483b7cfb6ffc9f36c5.jpg",
+    "sha256": "8f8b3f2a7c82a19f2e15e5448ce6ba4656cfedba1e169a814571ad9ca28c0f98",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "SO SÁNH NHÓM BA ẢNH",
+    "rects": [
+      [
+        207,
+        1047,
+        337,
+        1183
+      ]
+    ],
+    "notes": [
+      "Chạm từng ảnh thu nhỏ để so sánh ba ảnh lớp học. Các điểm 0,93 và 0,90 là độ tương đồng được giao diện hiển thị."
+    ]
+  },
+  {
+    "id": "A21",
+    "source": "1796924991125_38381531713802407_8779131640071435514_e83ad53a52e1cbf0d710577e695c3d9c.jpg",
+    "sha256": "6fae33ad6122e0a0020293a377bbb4ce5bd64c61116a3c5505472caf2acf2906",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "NHÓM ẢNH ĐÃ CHỌN",
+    "rects": [
+      [
+        657,
+        208,
+        760,
+        276
+      ]
+    ],
+    "notes": [
+      "Thẻ Đã chọn cho biết trạng thái lựa chọn trong nhóm ở phần danh sách đang cuộn. Không phải thông báo đã xóa."
+    ]
+  },
+  {
+    "id": "A22",
+    "source": "1796924991136_38381531713802407_8779131640071435514_bdc563cc7094dbfc1299a30617b5f371.jpg",
+    "sha256": "e6e0dc1f8ee19d0874e7006a8de66f929c7bae4dda83136307f45659c7a20174",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "THÔNG TIN MÔ HÌNH",
+    "rects": [
+      [
+        76,
+        683,
+        752,
+        777
+      ]
+    ],
+    "notes": [
+      "Màn hình ghi DINOv2 Small, ONNX, chạy trên máy. Phiên bản ứng dụng hiển thị phía dưới là 0.1.0."
+    ]
+  },
+  {
+    "id": "A23",
+    "source": "1796924991147_38381531713802407_8779131640071435514_514d5515702056d89dc85e675a8a561f.jpg",
+    "sha256": "b859b8ddb5d78c21ec69d01c83d0f1f3d6d81f2faa74f7d7d6e7309f92a389eb",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "TÙY CHỌN THƯ VIỆN",
+    "rects": [
+      [
+        240,
+        342,
+        794,
+        436
+      ],
+      [
+        241,
+        525,
+        795,
+        608
+      ],
+      [
+        241,
+        696,
+        795,
+        786
+      ]
+    ],
+    "notes": [
+      "Nhập tên ảnh để kiểm tra tìm kiếm. Chưa có ảnh kết quả sau nhập.",
+      "Lọc Tất cả, Ảnh trùng hoặc Đã bảo vệ.",
+      "Sắp xếp A–Z đang được chọn. Có thể đổi theo dung lượng hoặc thời điểm nhập."
+    ]
+  },
+  {
+    "id": "A24",
+    "source": "1796924991158_38381531713802407_8779131640071435514_d21bb00bea567eca80e1e972bb963d6c.jpg",
+    "sha256": "7d65889e4fd7d6d20504b563b15a7863878063af5fce6c4c0c89995dc561ed5a",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "TRANG CHỦ CHẾ ĐỘ TỐI",
+    "rects": [
+      [
+        44,
+        308,
+        787,
+        461
+      ]
+    ],
+    "notes": [
+      "Giao diện hiển thị 235 bản trùng và 342 MB có thể dọn. Đây là ước tính, không phải dung lượng đã giải phóng."
+    ]
+  },
+  {
+    "id": "A25",
+    "source": "1796924991170_38381531713802407_8779131640071435514_43a34614d5e3fb5f6d427f47539cc751.jpg",
+    "sha256": "3707f6124952950f8602c04cc850dd76cc7db1bf31ce3c679945d98dafeadfff",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "MENU CÔNG CỤ",
+    "rects": [
+      [
+        42,
+        1384,
+        659,
+        1593
+      ]
+    ],
+    "notes": [
+      "Chọn Video lớn, Ảnh màn hình hoặc Chẩn đoán. A26 và A27 minh họa hai trang công cụ đang trống."
+    ]
+  },
+  {
+    "id": "A26",
+    "source": "1796924991181_38381531713802407_8779131640071435514_ad5c804f546b6818d4a20d57775603d7.jpg",
+    "sha256": "0487f1833d9043c1b7673ca9e326a0945e4effc93be67e2a9786f5354b8e6ae1",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "VIDEO LỚN",
+    "rects": [
+      [
+        42,
+        269,
+        787,
+        493
+      ]
+    ],
+    "notes": [
+      "Ảnh cũ: trang Video lớn hiển thị chưa có nội dung. Đối chiếu giao diện mới có phạm vi quyền tại A38."
+    ]
+  },
+  {
+    "id": "A27",
+    "source": "1796924991192_38381531713802407_8779131640071435514_b8fd65095d8d5433b6d6af03f2e243bc.jpg",
+    "sha256": "f55e47cf33641bf9500500b34229a564cc03e1da3b26463f710f180436f9c0d0",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "ẢNH MÀN HÌNH",
+    "rects": [
+      [
+        42,
+        269,
+        787,
+        493
+      ]
+    ],
+    "notes": [
+      "Ảnh cũ: trang Ảnh màn hình đang trống. A39 là ảnh mới có danh sách thực tế hiển thị 9 mục."
+    ]
+  },
+  {
+    "id": "A28",
+    "source": "1796924991202_38381531713802407_8779131640071435514_961ab15a0f7d836e2e60635b25aff706.jpg",
+    "sha256": "79d5fdf0514f7a70e2ff22f675b6ccfdd88a9b9fe6304d61982967c8528b4a2a",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "TRANG NHÓM ẢNH",
+    "rects": [
+      [
+        79,
+        463,
+        748,
+        569
+      ]
+    ],
+    "notes": [
+      "Chọn Quét thư viện ảnh để kiểm tra luồng tìm nhóm. Trạng thái này chưa chứng minh dữ liệu đầu vào rỗng."
+    ]
+  },
+  {
+    "id": "A29",
+    "source": "1796924991213_38381531713802407_8779131640071435514_b794aceb64a134372e0e6931bd4523f2.jpg",
+    "sha256": "ccf1485928695a6d16f942e9dd3688408979e9b4692382b869c830ad5d1a6269",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "BỘ NHỚ VÀ BÁO CÁO",
+    "rects": [
+      [
+        42,
+        1297,
+        787,
+        1404
+      ],
+      [
+        42,
+        1430,
+        787,
+        1534
+      ]
+    ],
+    "notes": [
+      "Chọn Dọn 0,33 GB ảnh trùng để đi tới bước dọn. Chưa có bằng chứng thao tác xóa và dung lượng sau xóa.",
+      "Chọn Xuất báo cáo CSV để kiểm tra xuất tệp. Cần tệp CSV thật để đối chiếu các cột và số liệu."
+    ]
+  },
+  {
+    "id": "A30",
+    "source": "1796952958868_38381531713802407_8779131640071435514_2a7b054ca9905433fee7a713665f6b24.jpg",
+    "sha256": "79d5fdf0514f7a70e2ff22f675b6ccfdd88a9b9fe6304d61982967c8528b4a2a",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "TRANG NHÓM ẢNH, ẢNH LẶP",
+    "rects": [
+      [
+        79,
+        463,
+        748,
+        569
+      ]
+    ],
+    "notes": [
+      "Nút Quét thư viện ảnh. Nội dung lặp với A28; không tính thành một lần kiểm thử độc lập."
+    ]
+  },
+  {
+    "id": "A31",
+    "source": "1796952958907_38381531713802407_8779131640071435514_17f48d9b6858db4bbcdd0d481974998f.jpg",
+    "sha256": "ccf1485928695a6d16f942e9dd3688408979e9b4692382b869c830ad5d1a6269",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "BỘ NHỚ, ẢNH LẶP",
+    "rects": [
+      [
+        42,
+        1297,
+        787,
+        1404
+      ],
+      [
+        42,
+        1430,
+        787,
+        1534
+      ]
+    ],
+    "notes": [
+      "Nút dọn và số liệu đang hiển thị. Nội dung lặp với A29; chưa có kết quả sau dọn.",
+      "Chọn Xuất báo cáo CSV để kiểm tra xuất tệp. Bộ ảnh chưa có tệp CSV thực tế."
+    ]
+  },
+  {
+    "id": "A32",
+    "source": "1796952958931_38381531713802407_8779131640071435514_2b60c34bf83fd8721fdd92262612de96.jpg",
+    "sha256": "bced7e6f163959be240a29d71033f7d7f9e866fa39221ebc9945ba6900fb4399",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "THIẾU QUYỀN, GIAO DIỆN MỚI",
+    "rects": [
+      [
+        48,
+        929,
+        780,
+        1037
+      ],
+      [
+        48,
+        1057,
+        780,
+        1165
+      ]
+    ],
+    "notes": [
+      "Chọn Cấp quyền để yêu cầu quyền đọc ảnh. Kết quả cần đối chiếu với hộp thoại hệ điều hành.",
+      "Chọn Mở Cài đặt để quản lý quyền truy cập. A33–A35 minh họa các trạng thái trong Cài đặt."
+    ]
+  },
+  {
+    "id": "A33",
+    "source": "1796952958949_38381531713802407_8779131640071435514_c992f78648e6712e4faea205b603df73.jpg",
+    "sha256": "9e99baeda5624ebe5b310780a6ffc402c6b793ba3a241d680a70abe540382eb7",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "XÁC NHẬN TRUY CẬP ĐẦY ĐỦ",
+    "rects": [
+      [
+        126,
+        1270,
+        702,
+        1363
+      ],
+      [
+        126,
+        1380,
+        702,
+        1477
+      ]
+    ],
+    "notes": [
+      "Chọn Cho phép truy cập đầy đủ nếu muốn cấp phạm vi toàn thư viện. Chưa có ảnh ngay sau lựa chọn này.",
+      "Chọn Hủy để bỏ thay đổi trong hộp thoại. Không đồng nghĩa đã thu hồi quyền đang có."
+    ]
+  },
+  {
+    "id": "A34",
+    "source": "1796952958966_38381531713802407_8779131640071435514_cfcfa6d5e99c1c21194f3f96bdcef3ee.jpg",
+    "sha256": "7a5ac6469652ebd56607502b7c3ec9b1f5cde2dd0bf78fbc7b2d158426b7d99c",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "CHỌN ẢNH ĐƯỢC PHÉP TRUY CẬP",
+    "rects": [
+      [
+        698,
+        203,
+        791,
+        294
+      ],
+      [
+        39,
+        203,
+        131,
+        294
+      ]
+    ],
+    "notes": [
+      "Chọn ảnh cần cho phép trong lưới, sau đó nhấn dấu xác nhận. Bộ ảnh này chưa ghi rõ mọi ảnh đã chọn.",
+      "Nhấn dấu X để đóng bộ chọn. Kiểm lại phạm vi quyền sau khi quay về ứng dụng."
+    ]
+  },
+  {
+    "id": "A35",
+    "source": "1796952958982_38381531713802407_8779131640071435514_63d70592b9508975f77eaa871b2200e2.jpg",
+    "sha256": "23a1e417d5ef7d2b1e89051925c7ea847a98321f918bbd41b4f2e61b8e879cac",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "QUYỀN TRUY CẬP GIỚI HẠN",
+    "rects": [
+      [
+        78,
+        452,
+        748,
+        606
+      ],
+      [
+        40,
+        916,
+        787,
+        1026
+      ],
+      [
+        78,
+        655,
+        748,
+        752
+      ]
+    ],
+    "notes": [
+      "Dấu chọn tại Truy cập giới hạn là bằng chứng trạng thái quyền trên màn hình Cài đặt.",
+      "Chọn Sửa các ảnh được chọn để quản lý phạm vi cho phép; đối chiếu bộ chọn tại A34.",
+      "Truy cập đầy đủ là lựa chọn khác. Số 518 ảnh, 1 video là phạm vi hệ thống hiển thị, không phải số ảnh app đã quét."
+    ]
+  },
+  {
+    "id": "A36",
+    "source": "1796952958994_38381531713802407_8779131640071435514_848cf6d5d875acb12bdab5b001b47489.jpg",
+    "sha256": "720f5b22db3b60fcf3a6ede0bfd6be9ff37a15898fbf704f6f0de6ddeb269a8e",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "THÊM ẢNH HOẶC GIỮ PHẠM VI CŨ",
+    "rects": [
+      [
+        126,
+        929,
+        702,
+        1026
+      ],
+      [
+        126,
+        1041,
+        702,
+        1137
+      ]
+    ],
+    "notes": [
+      "Chọn Chọn thêm ảnh để mở phần quản lý các ảnh được phép truy cập.",
+      "Chọn Giữ lựa chọn hiện tại để tiếp tục với phạm vi đang cấp. Chưa có ảnh ghi lại lựa chọn thực hiện."
+    ]
+  },
+  {
+    "id": "A37",
+    "source": "1796952959006_38381531713802407_8779131640071435514_f1200f5c9e4568b58c74c7b292b74d98.jpg",
+    "sha256": "d0546f218b61a0492661771f37a42a4f7d104617014cbe478ceadaad83016b87",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "PHÂN TÍCH TRONG PHẠM VI GIỚI HẠN",
+    "rects": [
+      [
+        41,
+        262,
+        787,
+        502
+      ],
+      [
+        41,
+        524,
+        787,
+        618
+      ],
+      [
+        42,
+        890,
+        787,
+        1130
+      ]
+    ],
+    "notes": [
+      "Thông báo nêu rõ chỉ xử lý các ảnh được cho phép. Không suy rộng kết quả cho toàn bộ thư viện.",
+      "Chọn Quản lý ảnh được chọn để điều chỉnh phạm vi quyền.",
+      "Tiến trình đang hiển thị 67%, 9 ảnh đang phân tích và 4 bản trùng. Đây chưa phải kết quả cuối."
+    ]
+  },
+  {
+    "id": "A38",
+    "source": "1796952959018_38381531713802407_8779131640071435514_9e33792e58afcfb72f9b9ae0bedae455.jpg",
+    "sha256": "26a60d6ce94649c4479e3fb4ae1e970c70342b491ad5e904f9a533a4a6de4999",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "VIDEO LỚN TRONG PHẠM VI QUYỀN",
+    "rects": [
+      [
+        77,
+        410,
+        205,
+        448
+      ],
+      [
+        40,
+        598,
+        787,
+        692
+      ],
+      [
+        40,
+        721,
+        787,
+        912
+      ]
+    ],
+    "notes": [
+      "Danh sách đang hiển thị 0 mục trong phạm vi được phép đọc. Không kết luận toàn thiết bị không có video.",
+      "Chọn Quản lý mục được chọn để điều chỉnh phạm vi truy cập.",
+      "Thông báo không có video trong phạm vi được phép đọc. Chưa có bằng chứng xem trước hoặc xóa video."
+    ]
+  },
+  {
+    "id": "A39",
+    "source": "1796952959029_38381531713802407_8779131640071435514_afa98030af5be0bd58e02af2df56aacb.jpg",
+    "sha256": "fe76eb04341341b873676319eb1f325f99bf4f6511191fb5fe2b6c6a7584bf1e",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "DANH SÁCH ẢNH MÀN HÌNH MỚI",
+    "rects": [
+      [
+        40,
+        684,
+        787,
+        788
+      ],
+      [
+        594,
+        971,
+        761,
+        1027
+      ],
+      [
+        594,
+        1038,
+        761,
+        1091
+      ]
+    ],
+    "notes": [
+      "Chưa chọn mục nào: nút xóa đang vô hiệu hóa. Danh sách phía trên ghi 9 mục.",
+      "Chọn Chọn trên từng ảnh để đưa ảnh vào lựa chọn dọn; ảnh chụp màn hình không mặc nhiên nên xóa.",
+      "Chọn Bảo vệ để giữ ảnh. Có thể nhấn Xem trên ảnh thu nhỏ và Làm mới danh sách."
+    ]
+  },
+  {
+    "id": "A40",
+    "source": "1796952959040_38381531713802407_8779131640071435514_cbbad4866eb42fb7cbe11cbd22b67fb7.jpg",
+    "sha256": "bd07076890d1f2e28481388abd18497d5080f30b6756a81165540d71df4a9329",
+    "size": [
+      828,
+      1792
+    ],
+    "title": "KẾT QUẢ QUÉT VÀ ẢNH ĐƯỢC GIỮ",
+    "rects": [
+      [
+        41,
+        171,
+        787,
+        377
+      ],
+      [
+        69,
+        746,
+        205,
+        787
+      ],
+      [
+        460,
+        1332,
+        599,
+        1377
+      ]
+    ],
+    "notes": [
+      "Màn hình hiển thị 9 ảnh đã quét và 5 bản trùng trong phiên đang xem. Cần dữ liệu tham chiếu để đánh giá độ chính xác.",
+      "Nhãn Được bảo vệ xuất hiện trên ảnh đầu. Nút bên dưới là Đã bảo vệ.",
+      "Nhãn Bản giữ lại xuất hiện ở ảnh khác. Nhãn giao diện chưa chứng minh mọi đường xóa đều giữ đúng ảnh."
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+{
+ "thong-bao-3": [
+  {
+   "ma": "TB05",
+   "loai": "Thẻ trong màn hình",
+   "kichHoat": "Hiện khi quyền ảnh ở chế độ giới hạn.",
+   "tieuDe": "Quyền truy cập giới hạn",
+   "than": "Cleanify chỉ có thể xử lý những ảnh bạn đã cho phép truy cập, nên kết quả không nói gì về phần thư viện còn lại.",
+   "trangThai": "Đã có trong app — thẻ trong màn Thư viện và Cài đặt"
+  },
+  {
+   "ma": "TB06",
+   "loai": "Hộp thoại",
+   "kichHoat": "Hiện khi quay lại app và quyền đã bị thu hồi.",
+   "tieuDe": "Quyền đọc ảnh đã bị thu hồi",
+   "than": "Kết quả của lần quét trước không còn đối chiếu được với thư viện. Cấp lại quyền trong Cài đặt rồi quét lại.",
+   "trangThai": "Đã có trong app — thông báo nhanh khi quay lại app"
+  }
+ ],
+ "thong-bao-4": [
+  {
+   "ma": "TB07",
+   "loai": "Trạng thái trong màn hình",
+   "kichHoat": "Hiện khi quét xong mà không nhóm nào đạt mức gom hiện tại.",
+   "tieuDe": "Chưa tìm thấy nhóm ảnh gần giống",
+   "than": "Chưa có nhóm nào với mức gom hiện tại. Đây không phải kết luận rằng thư viện của bạn không có ảnh trùng.",
+   "trangThai": "Đã có trong app — dòng chữ trong màn Nhóm ảnh, chưa có nút"
+  },
+  {
+   "ma": "TB08",
+   "loai": "Hộp thoại",
+   "kichHoat": "Hiện khi số ảnh trong thư viện vượt giới hạn một lần quét.",
+   "tieuDe": "Thư viện vượt giới hạn xử lý",
+   "than": "Bản thử nghiệm xử lý tối đa N ảnh mỗi lần quét. Thư viện của bạn nhiều hơn, nên lần quét này chưa bao phủ toàn bộ.",
+   "trangThai": "Đề xuất — hiện mới chỉ là một dòng chữ lỗi"
+  }
+ ],
+ "thong-bao-5": [
+  {
+   "ma": "TB09",
+   "loai": "Thông báo nhanh",
+   "kichHoat": "Hiện sau khi hệ điều hành xác nhận đã xóa.",
+   "tieuDe": "Đã dọn N mục",
+   "than": "N là số mục hệ điều hành xác nhận đã xóa, không phải số mục đã gửi đi. Dung lượng trống thực tế do hệ điều hành quyết định.",
+   "trangThai": "Đã có trong app — thông báo nhanh"
+  },
+  {
+   "ma": "TB10",
+   "loai": "Hộp thoại",
+   "kichHoat": "Hiện khi hệ điều hành chỉ xóa được một phần danh sách.",
+   "tieuDe": "Xóa chưa hết danh sách",
+   "than": "Hệ điều hành xác nhận đã xóa N trong M mục. Số mục còn lại vẫn nằm trong danh sách để bạn kiểm tra hoặc thử lại.",
+   "trangThai": "Đã có trong app — thông báo nhanh"
+  }
+ ],
+ "thong-bao-6": [
+  {
+   "ma": "TB11",
+   "loai": "Hộp thoại",
+   "kichHoat": "Hiện khi mọi mục đang chọn đều được bảo vệ.",
+   "tieuDe": "Không gửi yêu cầu xóa",
+   "than": "Tất cả mục đang chọn đều được bảo vệ nên không mục nào đủ điều kiện dọn. Bỏ bảo vệ trước nếu bạn thực sự muốn xóa.",
+   "trangThai": "Đã có trong app — thông báo nhanh"
+  },
+  {
+   "ma": "TB12",
+   "loai": "Hộp thoại",
+   "kichHoat": "Hiện khi một lần đọc dữ liệu không hoàn tất.",
+   "tieuDe": "Không đọc được danh sách",
+   "than": "Lần đọc vừa rồi không hoàn tất. Dữ liệu đang hiển thị được giữ nguyên, chưa mục nào bị thay đổi.",
+   "trangThai": "Đã có trong app — màn Video lớn và Ảnh màn hình"
+  }
+ ],
+ "thong-bao-7": [
+  {
+   "ma": "TB13",
+   "loai": "Hộp thoại",
+   "kichHoat": "Hiện khi bấm xuất CSV mà phiên quét chưa có dữ liệu.",
+   "tieuDe": "Chưa có dữ liệu để xuất",
+   "than": "Báo cáo CSV lấy từ kết quả của phiên quét hiện tại. Hãy quét thư viện trước khi xuất báo cáo.",
+   "trangThai": "Đã có trong app — thông báo nhanh"
+  },
+  {
+   "ma": "TB14",
+   "loai": "Hộp thoại",
+   "kichHoat": "Hiện khi người dùng dừng phiên quét giữa chừng.",
+   "tieuDe": "Đã dừng phiên quét",
+   "than": "Phiên quét dừng theo yêu cầu của bạn. Phần hiển thị chỉ gồm những ảnh đã xử lý xong trước khi dừng.",
+   "trangThai": "Đề xuất — hủy quét hiện không báo gì"
+  }
+ ]
+}

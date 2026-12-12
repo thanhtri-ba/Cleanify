@@ -7,8 +7,18 @@ import '../../theme/pal.dart';
 import '../onboarding/gioi_thieu.dart';
 import 'chuyen_ngay_dem.dart';
 import '../shell/page_kit.dart';
+import '../shell/the_quyen.dart';
 
 String _sp(double x, [int d = 1]) => x.toStringAsFixed(d).replaceAll('.', ',');
+
+/// Một câu nói rõ app đang đọc được tới đâu, để người dùng không phải đoán.
+String _moTaQuyen(TrangThaiQuyen q) => switch (q) {
+  TrangThaiQuyen.daCap => 'Đã cấp cho toàn bộ thư viện.',
+  TrangThaiQuyen.hanChe => 'Chỉ đọc được những ảnh bạn đã chọn.',
+  TrangThaiQuyen.chuaHoi => 'Chưa hỏi lần nào.',
+  TrangThaiQuyen.chuaCap => 'Chưa được cấp.',
+  TrangThaiQuyen.chuaBiet => 'Đang kiểm tra…',
+};
 
 /// Hộp chọn khung cảnh trượt từ trái, giống `.scenery-picker`.
 Future<void> moChonKhungCanh(BuildContext context) {
@@ -405,6 +415,27 @@ class _CaiDatPageState extends State<CaiDatPage> {
                 ],
               ),
             ),
+            const SectionLabel('Quyền truy cập'),
+            _Hop(
+              p: p,
+              children: [
+                _Dong('Quyền đọc ảnh', _moTaQuyen(s.trangThaiQuyen), null, p),
+              ],
+            ),
+            // Chỗ cố định để xem và sửa quyền, thay vì chỉ hiện khi có chuyện
+            // ở trang chủ. Trang chủ không còn khối này nữa.
+            if (s.thieuQuyen) ...[
+              const SizedBox(height: 12),
+              TheQuyen(
+                gon: true,
+                noi: 'Cleanify cần quyền đọc ảnh để quét thư viện.',
+                service: s,
+                sauKhiCap: () => s.quet(),
+              ),
+            ] else if (s.trangThaiQuyen == TrangThaiQuyen.hanChe) ...[
+              const SizedBox(height: 12),
+              GhiChuHanChe(gon: true, service: s),
+            ],
             const SectionLabel('Bảo vệ'),
             _Hop(
               p: p,

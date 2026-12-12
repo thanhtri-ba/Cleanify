@@ -1,0 +1,11 @@
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Ba thứ lưu trên đĩa quyết định giao diện lần mở này: chế độ sáng/tối,
+  // khung cảnh của trang chủ và việc đã xem màn chào chưa.
+  await Appearance.load();
+  await Sceneries.load();
+  await Onboarding.load();
+  await LanQuet.load();
+  await Albums.load();
+  runApp(const CleanifyApp());
+}
